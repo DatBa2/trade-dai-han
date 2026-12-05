@@ -108,7 +108,9 @@ tầng đầu, sổ tay / quy tắc còn dẫn làm nguồn số liệu nên gi�
   `so_tay_den.py` → chạy lại 2 script kiểm bot_v5, phải PASS. Model biết giá tới ~06/2026 → T < 2026-07-01 phải in cảnh báo.
 - **Giờ VN (UTC+7)**, `YYYY-MM-DD HH:MM`. H4 đóng 03/07/11/15/19/23h; D1 07:00; tuần 07:00 thứ Hai.
   Ghi 3 trường riêng `gio_live`, `gio_cat`, `gio_phat_hanh` (DESIGN.md "Quy ước giờ").
-- **Khi chạy `/nhan-dinh`**: không subagent, không WebSearch/WebFetch, không đọc file cấm ở `NHAP_VAI.md` §1.4
+- **Khi chạy `/nhan-dinh`**: T quá khứ → không subagent; hỏi LIVE (giờ hiện tại − T ≤ 4h; user chốt 05/12/2026) → được
+  giao agent phụ đọc web chụp và làm các mã ngoài mã đầu tiên, theo đúng mục "Agent phụ khi hỏi LIVE" của lệnh — lập luận
+  mã đầu tiên luôn do phiên chính làm, phiên chính soát lại mọi kết quả. Luôn: không WebSearch/WebFetch, không đọc file cấm ở `NHAP_VAI.md` §1.4
   (`bot_v5/so_tay/` gốc, `so_tay/SO_TAY_TINH_HOA.md`, `transcripts/`, `phieu/`, `moc/`, `bang_chung/`, `hoc_v5/`, `thi/`,
   `so_tay/ghi_chu/`, `so_tay/khung/`, `nhan_dinh_bot/`, `doi_chieu/`, `bot_v5/doi_chieu/`) — đọc là thấy đáp án.
 - **File khoá sha256 — không sửa** (sửa = kết quả cũ mất hiệu lực); cần đổi thì báo user, làm bản mới:

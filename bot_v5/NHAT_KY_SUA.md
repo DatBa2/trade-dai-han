@@ -507,3 +507,9 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
   nhiêu"): không thêm Hyblock vào danh sách chụp. `NHAP_VAI.md` §1.5 + §7 và `MAU_TRA_LOI.md` mục 9: độ lệch phe đông lấy
   từ Coinglass (thanh lý mở short phía trên / long phía dưới, cụm lớn, long/short 24h, long/short ratio); hỏi live có các
   file đó thì không ghi "không có dữ liệu Hyblock". Cách dùng theo [ST1 C10] giữ nguyên: chỉ để HOÃN lệnh, không đổi hướng.
+- **Nới luật "không subagent" cho hỏi LIVE** (user 05/12: "dùng agent để ra kết quả nhanh hơn" → "sửa đi"). Lý do cấm cũ là
+  chống lộ đáp án ở T quá khứ; hỏi live thì repo không có gì sau T. Từ nay khi giờ hiện tại − T ≤ 4h: được giao (a) một
+  agent đọc web chụp, (b) mỗi mã ngoài mã đầu tiên một agent, sau khi phiên chính đã tự chốt mã đầu tiên; phiên chính soát
+  lại và chịu trách nhiệm cuối. T quá khứ giữ nguyên cấm. Sửa `.claude/commands/nhan-dinh.md` (mục "Agent phụ khi hỏi
+  LIVE") và `CLAUDE.md` mục Bất biến. Cần theo dõi: nhận định của mã do agent làm có lệch chất lượng so với phiên chính
+  không (bộ chấm tách theo mã sẵn).

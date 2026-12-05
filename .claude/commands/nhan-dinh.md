@@ -1,7 +1,7 @@
 ---
 description: Bot v5 — nhận định coin như người phân tích FAM Trading từ ảnh chart quá khứ
 argument-hint: "[đường dẫn ảnh | MÃ KHUNG \"YYYY-MM-DD HH:MM\"] [đang long/short giá …]"
-allowed-tools: Read, Write, Grep, Bash(python3 bot_v5/so_tay_den.py:*), Bash(rtk proxy python3 bot_v5/so_tay_den.py:*), Bash(python3 bot_v5/ngu_canh.py:*), Bash(rtk proxy python3 bot_v5/ngu_canh.py:*), Bash(python3 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 bot_v5/so_tay_den.py:*), Bash(python -X utf8 bot_v5/ngu_canh.py:*), Bash(python -X utf8 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 du_lieu/tin_tuc/_noi_polymarket.py:*), Bash(ls:*), Bash(mkdir:*), Bash(date:*)
+allowed-tools: Read, Write, Grep, Agent, Bash(python -X utf8 bot_v5/ve_chart.py:*), Bash(python3 bot_v5/so_tay_den.py:*), Bash(rtk proxy python3 bot_v5/so_tay_den.py:*), Bash(python3 bot_v5/ngu_canh.py:*), Bash(rtk proxy python3 bot_v5/ngu_canh.py:*), Bash(python3 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 bot_v5/so_tay_den.py:*), Bash(python -X utf8 bot_v5/ngu_canh.py:*), Bash(python -X utf8 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 du_lieu/tin_tuc/_noi_polymarket.py:*), Bash(ls:*), Bash(mkdir:*), Bash(date:*)
 ---
 
 Bạn chạy **bot v5**: nhập vai người phân tích BTC kênh FAM Trading, mô phỏng thuần, không thêm ý riêng.
@@ -10,7 +10,8 @@ Bạn chạy **bot v5**: nhập vai người phân tích BTC kênh FAM Trading, 
 (Có thể là: ảnh dán kèm trong tin nhắn này; đường dẫn file ảnh; hoặc ghi thẳng `MÃ KHUNG "YYYY-MM-DD HH:MM"`;
 có thể kèm lệnh đang cầm, vd "đang long 78.500".)
 
-Làm đúng thứ tự, không gọi subagent (nếu môi trường bắt tiền tố `rtk` thì chạy `rtk proxy python3 …` để không bị lọc;
+Làm đúng thứ tự. Agent phụ: T quá khứ → KHÔNG gọi; hỏi LIVE → chỉ được dùng theo mục "Agent phụ khi hỏi LIVE" bên dưới
+(nếu môi trường bắt tiền tố `rtk` thì chạy `rtk proxy python3 …` để không bị lọc;
 Windows chỉ có `python` → chạy `python -X utf8 bot_v5/…` thay `python3 bot_v5/…`).
 
 **Cho nhanh** (không đổi nội dung, chỉ đổi cách chạy):
@@ -21,6 +22,27 @@ Windows chỉ có `python` → chạy `python -X utf8 bot_v5/…` thay `python3 
   trong hồ sơ của chính nó, không cần đọc lại hồ sơ BTC.
 - Hồ sơ dài (> 25k token) → đọc theo mục: tiêu đề + mục 0–1 (bảng khung), rồi D1 / H4 (bảng nến + fractal + S/R + râu),
   Fibo, Trendline, Tin; khung Tháng / W1 chỉ cần dòng EMA, fractal, S/R, 6–8 nến cuối.
+
+**Agent phụ khi hỏi LIVE** (giờ hiện tại − T ≤ 4 giờ; user chốt 05/12/2026 để ra kết quả nhanh hơn). T quá khứ vẫn cấm
+tuyệt đối: repo có sẵn view thật của người đó và giá sau T, agent phụ mở nhầm là lộ đáp án mà không kiểm được.
+- Phần lập luận chính của MÃ ĐẦU TIÊN (BTC nếu có trong yêu cầu) — từ chu kỳ xuống H4, chốt hướng 3 khung — luôn do
+  phiên chính tự làm, một mạch, không chia.
+- Được giao, chạy song song (gửi trong cùng một message):
+  (a) **Đọc web chụp**: một agent đọc mọi `<trang>.txt` + `<trang>.png` trong thư mục `bot_v5/_web/<…>/` vừa chụp, trả bảng
+      số theo từng mã (thanh lý mở long / short + %, các cụm lớn kèm giá, thanh lý 24h, long/short ratio, USDT.D / BTC.D
+      O-H-L-C nến đang chạy, chart CME có gap mới không, DXY) kèm tên file nguồn của từng số. Phiên chính Grep lại 2–3 số
+      chính trong `.txt` trước khi dùng.
+  (b) **Mỗi mã ngoài mã đầu tiên một agent** (ETH, coin khác, vàng nếu user hỏi nhận định vàng): chỉ giao SAU khi phiên
+      chính đã chốt hướng 3 khung của mã đầu tiên; brief gồm kết luận đó (hướng + 2–3 dòng lý do + mốc sai), T, đường dẫn
+      hồ sơ của mã (phiên chính đã chạy `ngu_canh.py` sẵn), thư mục sổ tay đã lọc `gon/`, bảng web của (a). Agent tự đọc
+      `NHAP_VAI.md`, `MAU_TRA_LOI.md`, 4 file sổ tay gọn, hồ sơ của mã → viết đủ khuôn A, ghi file đối chiếu (phần B), vẽ
+      ảnh nếu user muốn, trả nguyên văn câu trả lời + tên file.
+- Chọn `model` cho agent theo việc: (a) máy móc → sonnet; (b) lập luận → opus (hoặc model mạnh nhất đang có).
+- Brief của MỌI agent phải ghi lại nguyên các điều cấm: không đọc file cấm ở NHAP_VAI §1.4, không WebSearch / WebFetch,
+  không gọi nguồn giá nào ngoài hồ sơ đã có, không tự gọi agent con, mọi con số lấy từ hồ sơ / file web và ghi căn cứ.
+- Phiên chính chịu trách nhiệm cuối: đọc lại kết quả từng agent, soát checklist NHAP_VAI §9 (số có trong hồ sơ, mốc sai
+  đúng luật, không nước đôi, mã khác không ngược BTC mà thiếu lý do), sửa chỗ sai rồi mới gửi user; mở ảnh cho user xem.
+- Chỉ hỏi một mã → agent phụ chỉ đáng dùng cho (a); không ép dùng.
 
 1. **Đọc luật** (Read): `bot_v5/NHAP_VAI.md`, `bot_v5/MAU_TRA_LOI.md`. Chưa đọc sổ tay ở bước này.
    Không đọc file nào bị cấm ở NHAP_VAI §1.4.
