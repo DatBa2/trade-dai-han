@@ -12,7 +12,7 @@ livestream 06/01 → 30/10/2026) nhưng **chấm bằng thị trường**: từ 
 **Base để phát triển: bot v5** (`bot_v5/`, lệnh `/nhan-dinh`). v1, v2, v3 (bộ thi `thi/`), v4 đã gỡ khỏi repo ngày
 02/11/2026 — đừng dựng lại; cần tra thì `git show c19482b:<đường dẫn>`. Của v3 chỉ còn `thi/du_lieu/btc_*_bo_sung.csv`
 (nến bổ sung `cong_cu/dieu_kien.py` đọc) và `thi/dap_an_v2/nhan/` (nhãn T7–T10 mà `hoc_v5/kiem_nhan.py` so) — không xoá.
-`AGENTS.md` là hướng dẫn cũ cho Codex, đã lỗi thời.
+`AGENTS.md` (cho Codex / agent khác) chỉ trỏ về file này + nhắc các điều cấm.
 
 ## Môi trường Windows
 
@@ -112,6 +112,10 @@ tầng đầu, sổ tay / quy tắc còn dẫn làm nguồn số liệu nên gi�
   - `hoc_v5/KHOA_NHAN.md` (bộ nhãn), `hoc_v5/giu_lat/LUAT_KHOA.md` (gồm `dac_trung.py`, `phan_tich.py`).
   - `cong_cu/cham_dich.py`, `cong_cu/dieu_kien.py`, `thi/dap_an_v2/nhan/` (từng khoá trong `thi/KHOA_CHAM.md` đã gỡ;
     kết quả `hoc_v5/giu_lat/` dựa vào chúng).
+  - `cong_cu/chi_bao.py` (sha256 ghi trong 4 file `hoc_v5/{thi_truong,mau_d1,nguoc_h4,lenh_may}/KHOA_THIET_KE.md`) và
+    `cong_cu/trendline.py` (sha256 ghi trong `hoc_v5/trendline/CHON.md`) — không sửa kể cả comment / docstring; mọi
+    `hoc_v5/*/KHOA_THIET_KE.md`. Mã băm tính trên bản LF trong git (`git show HEAD:<file> | sha256sum`), bản trên đĩa
+    Windows là CRLF nên băm khác.
 - **Trung thực, không chỉnh theo kết quả**: thiết kế/luật chốt trước khi chạy; luật sổ tay phải có nguồn là lời/hành vi
   người đó. Phản biện độc lập bằng Codex: prompt `GUI_CODEX_*.md`, kết quả `CODEX_NHAN_XET.md`, `kiem_cheo/`.
 - **Thu transcript** (`cong_cu/lay_transcript.py`): giữ giãn cách 60 giây/lần gọi YouTube, dừng khi bị chặn, Whisper

@@ -460,7 +460,8 @@ def _tl_nen(khung, ds):
 
 def _nhan_neo(khung, s_utc_mo):
     mo = NG.tu_s_utc(s_utc_mo)
-    return vn(mo + TL.GIAY[khung]) if khung == "H4" else NG.utc_dt(mo).strftime("%Y-%m-%d")
+    # D1: ngày chứa giây cuối của nến — nến ngày Yahoo đóng 17:00 ET nên "giờ đóng − 1 ngày" rơi sang hôm trước
+    return vn(mo + TL.GIAY[khung]) if khung == "H4" else NG.utc_dt(mo + TL.GIAY[khung] - 1).strftime("%Y-%m-%d")
 
 
 def trendline_tai(h4, d1, t, rut_gon=False):

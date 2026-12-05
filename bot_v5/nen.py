@@ -20,7 +20,7 @@
 Mỗi nến = NenGia(mo, dong, o, h, l, c, v, nhan): mo/dong = giây epoch UTC; nhan = nhãn hiển thị giờ VN
 (khung trong ngày: giờ ĐÓNG VN "YYYY-MM-DD HH:MM"; 1D: ngày; 1W: ngày thứ Hai; 1M: "YYYY-MM").
 """
-import calendar, csv, datetime as dt, json, os, time, urllib.error, urllib.parse, urllib.request
+import calendar, contextlib, csv, datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import namedtuple
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -32,6 +32,8 @@ VN = dt.timezone(dt.timedelta(hours=7))
 NY = ZoneInfo("America/New_York")
 NGAY = 86400
 NGHI = 0.12  # giây giữa 2 lần gọi OKX (giới hạn 20 lần / 2 giây)
+YAHOO_1D_NGAY = 9 * 365  # Yahoo 1d chỉ trả 10 năm tính từ lúc TẢI → cửa sổ 1D / 1W / 1M lấy 9 năm tính từ T cho khỏi phụ thuộc ngày tải
+KHOA_CU = 180   # giây: file .lock cũ hơn mức này là của lần chạy bị ngắt
 TRE_CHOT = 120  # giây sau giờ đóng mới coi nến là đã chốt: Binance không có cờ "confirm", đồng hồ máy có thể lệch sàn
 
 NenGia = namedtuple("NenGia", "mo dong o h l c v nhan")
@@ -167,6 +169,34 @@ def _ghi_csv(p, ra):
     _thay(tam, p)
 
 
+@contextlib.contextmanager
+def _khoa(p):
+    """Khoá liên tiến trình quanh đoạn đọc – tải – ghi của một file cache sàn. Không khoá thì hai tiến trình tải hai khoảng
+    khác nhau của cùng file có thể ghi chồng: meta báo khoảng X đã phủ nhưng csv mất nến của X, và không bao giờ tải lại."""
+    k = p.with_name(p.name + ".lock")
+    han = time.time() + KHOA_CU
+    while True:
+        try:
+            fd = os.open(k, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except (FileExistsError, PermissionError):
+            try:
+                if time.time() - k.stat().st_mtime > KHOA_CU:
+                    k.unlink()
+                    continue
+            except OSError:
+                pass
+            if time.time() > han:
+                raise LoiDuLieu(f"cache {p.name} đang bị tiến trình khác giữ quá {KHOA_CU} giây ({k.name})")
+            time.sleep(0.2)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        with contextlib.suppress(OSError):
+            k.unlink()
+
+
 def _doc_meta(p):
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
@@ -267,18 +297,27 @@ def _chuoi_san(ten, tai, khung, t, cache_dir, offline, them_meta):
     phu = _gop_khoang(meta.get("phu", []))
     a, b = t - CUA_SO[khung], mo_nen_chua(t, khung)  # cần mọi nến mở trong [a, b) (đều đóng ≤ t)
     thieu = _thieu(phu, a, b)
-    if thieu and not offline:
-        tran = mo_nen_chua(int(time.time()) - TRE_CHOT, khung)  # mọi nến mở trước mốc này đã đóng lúc tải
-        for x, y in thieu:
-            y = min(y, tran)
-            if y <= x:
-                continue
-            ra.update(tai(x, y))
-            phu = _gop_khoang(phu + [[x, y]])
-        _ghi_csv(p_csv, ra)
-        meta["phu"] = phu
-        meta.update(them_meta)
-        _ghi_meta(p_meta, meta)
+    if thieu and offline:
+        print(f"(cảnh báo offline: cache {ten} chưa tải đủ cửa sổ của T — thiếu {len(thieu)} khoảng, kết quả có thể hụt nến)",
+              file=sys.stderr)
+    elif thieu:
+        with _khoa(p_csv):
+            ra, meta = _doc_csv(p_csv), _doc_meta(p_meta)  # đọc lại trong khoá: tiến trình khác có thể vừa ghi
+            phu = _gop_khoang(meta.get("phu", []))
+            tran = mo_nen_chua(int(time.time()) - TRE_CHOT, khung)  # mọi nến mở trước mốc này đã đóng lúc tải
+            moi = False
+            for x, y in _thieu(phu, a, b):
+                y = min(y, tran)
+                if y <= x:
+                    continue
+                ra.update(tai(x, y))
+                phu = _gop_khoang(phu + [[x, y]])
+                moi = True
+            if moi:
+                _ghi_csv(p_csv, ra)
+                meta["phu"] = phu
+                meta.update(them_meta)
+                _ghi_meta(p_meta, meta)
     nen = []
     for mo in sorted(ra):
         mo_, dong, o, h, l, c, v = ra[mo]
@@ -396,6 +435,8 @@ def _gop(nhom, nhan_fn):
 def _chuoi_yahoo(ma, khung, t, cache_dir, offline):
     sym, gio = YAHOO[ma]
     a = t - CUA_SO[khung]
+    if khung in ("1D", "1W", "1M"):
+        a = max(a, t - YAHOO_1D_NGAY * NGAY)
     if khung == "15m":
         goc = _yahoo_goc(ma, "15m", t, cache_dir, offline)
         nen = [NenGia(*x, s_vn(x[1])) for x in goc if x[1] <= t and x[0] >= a]

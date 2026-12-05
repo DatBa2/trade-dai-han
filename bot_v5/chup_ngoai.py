@@ -87,6 +87,10 @@ def main():
         except subprocess.TimeoutExpired:
             r = subprocess.CompletedProcess([], 1, "", f"quá {cho / 1000 + 90:.0f} giây không xong")
         ok = r.returncode == 0 and (ra / f"{ten}.png").exists()
+        chu = ra / f"{ten}.txt"
+        if ok and chu.exists() and "Sign in to view" in chu.read_text(encoding="utf-8", errors="replace"):
+            ok = False  # ảnh chụp được nhưng là trang đòi đăng nhập → không có số liệu
+            r = subprocess.CompletedProcess([], 1, "", "mất phiên đăng nhập — đăng nhập lại trong cửa sổ Chrome cổng 9333")
         return ten, url, ok, r, dt.datetime.now(VN).strftime("%Y-%m-%d %H:%M")
 
     # Mỗi trang một tab riêng (chup_web.mjs mở /json/new) nên chụp song song được; thời gian chủ yếu là chờ trang vẽ

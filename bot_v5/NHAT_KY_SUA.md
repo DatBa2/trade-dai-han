@@ -455,9 +455,12 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
   `kiem_can_cu.py`, `truy_fibo.py`, `truy_nguoc.py` (+ `du_lieu/cme_btc_1h.csv`), `ve_sinh_moc.py`, `chon_moc.py`,
   `gan_bang_chung.py` (+ `bang_chung/`), `soat_lam_sach.py`, `hoc_v5/_lo/` (21 lô đọc lại), `transcripts_clean.zip` (nguồn
   gốc 131 buổi). `cong_cu/chi_bao.py` không sửa cả docstring: sha256 của nó khoá trong 4 file `KHOA_THIET_KE.md`.
-- **Còn lại chưa sửa** (lượt rà nêu, đã xác nhận có thật, ít gặp): offline không kiểm `phu`; cửa sổ Yahoo 1W / 1M dài hơn
-  10 năm Yahoo trả (chỉ còn DXY dùng); hai tiến trình tải hai khoảng khác nhau của cùng một file có thể làm lệch csv / meta;
-  nhãn mốc neo trendline D1 của DXY lệch 1 ngày; `chup_web.mjs` báo ok cả khi trang là trang đăng nhập.
+- **Sửa nốt các điểm lượt rà nêu** (đợt 2, 05/12; 7 hồ sơ offline giống hệt từng byte trước / sau): `nen.py` khoá liên
+  tiến trình `<file>.lock` quanh đoạn đọc – tải – ghi của cache sàn (thử 4 tiến trình tải 100 khoảng chồng nhau: 0 nến
+  bị mất, không sót file khoá); offline mà cache chưa đủ cửa sổ thì in cảnh báo; cửa sổ Yahoo 1D / 1W / 1M rút còn 9 năm
+  tính từ T (Yahoo chỉ trả 10 năm tính từ lúc tải; chỉ DXY bị ảnh hưởng); nhãn ngày mốc neo trendline D1 lấy theo ngày
+  của nến (DXY hết lệch 1 ngày, crypto không đổi); `chup_ngoai.py` báo ✗ khi trang chụp được là trang đòi đăng nhập
+  ("Sign in to view…"). `AGENTS.md` viết lại thành bản trỏ về `CLAUDE.md`; `CACH_DUNG.md` thêm mục chấm tự động.
 - **Lịch tin 2027** (Opus nhập, chỉ từ nguồn chính thức, HTML / PDF gốc lưu ở `du_lieu/tin_tuc/_goc/`): `lich_kinh_te_2027.csv`
   80 sự kiện — 8 kỳ FOMC + họp báo (trang Fed bản cập nhật 18/11/2026: 27/01, 17/03, 28/04, 09/06, 28/07, 15/09, 27/10,
   17/11 giờ ET; năm 2027 không còn kỳ tháng 12), CPI / PPI / NFP / ECI (lịch OMB PFEI 2027, giờ 08:30 ET theo thông lệ vì

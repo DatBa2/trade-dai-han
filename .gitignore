@@ -11,3 +11,7 @@ __pycache__/
 
 # Âm thanh tải tạm để Whisper chép lời (lớn, tải lại được)
 transcripts/whisper/*.m4a
+
+# File khoá / file tạm của cache khi lần chạy bị ngắt giữa chừng
+bot_v5/cache/*.lock
+bot_v5/cache/*.tmp

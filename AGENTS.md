@@ -1,41 +1,18 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+The up-to-date guide for any coding agent is [`CLAUDE.md`](CLAUDE.md) (Vietnamese): project goal, architecture, commands,
+invariants and locked files. Read it first; this file only repeats what an agent must not get wrong.
 
-This project collects Vietnamese FAM Trading livestream transcripts for a planned BTC analysis bot. `DESIGN.md` records the intended behavior, evaluation approach, and unresolved decisions; consult it before changing scope. The bot itself is not implemented yet.
-
-- `cong_cu/lay_transcript.py`: Python downloader, subtitle converter, and Whisper fallback.
-- `transcripts/phu_de/`: YouTube subtitles and converted text.
-- `transcripts/whisper/`: generated Whisper output, created when needed.
-- `transcripts/_cu/`: legacy transcript archive.
-- `transcripts/danh_sach.tsv`: processing index keyed by video ID.
-
-## Build, Test, and Development Commands
-
-Run from the repository root. Prefix shell commands with `rtk`, as required by `/Users/badat/.codex/RTK.md`; use `rtk proxy` for unfiltered execution.
-
-- `rtk proxy python3 cong_cu/lay_transcript.py --help`: inspect CLI options without downloading.
-- `rtk proxy python3 cong_cu/lay_transcript.py --them 1`: stop after fetching one new video (subtitles or queued for Whisper); it still contacts YouTube, updates files, and then runs any pending Whisper jobs.
-- `rtk proxy python3 cong_cu/lay_transcript.py --tu-ngay YYYY-MM-DD`: collect back to a different cutoff (default `2026-09-16`).
-- `rtk proxy python3 cong_cu/lay_transcript.py --chuyen-lai`: offline; rebuild `.txt` from existing `.vtt` without contacting YouTube.
-- `rtk proxy python3 cong_cu/lay_transcript.py`: collect transcripts back to the configured cutoff and process pending Whisper jobs.
-- Options are exactly those printed by `--help` (`--tu-ngay`, `--them`, `--chuyen-lai`); there is no `--toi-da` flag (fixed 31/10).
-- `rtk proxy python3 -m py_compile cong_cu/lay_transcript.py`: check Python syntax.
-
-There is no build system or dependency manifest. Install `yt-dlp`, `ffmpeg`, and `whisper-cli` separately. Whisper expects the model and VAD files configured under `~/.cache/whisper/` in the script.
-
-## Coding Style & Naming Conventions
-
-Use four-space Python indentation, `snake_case` functions and variables, and uppercase constants. Follow the existing Vietnamese identifiers, comments, and documentation. Preserve UTF-8 text and the TSV column schema. Transcript pairs use `YYYY-MM-DD_HHMM_VIDEOID.txt` and `.vtt`, with timestamps in Vietnam time (UTC+7). No formatter or linter is configured.
-
-## Testing Guidelines
-
-No automated test suite or coverage threshold exists. For script changes, run the syntax and help checks above. Validate conversion changes with a local VTT sample, checking timestamp removal, adjacent duplicate suppression, and Vietnamese text preservation. Verify TSV round trips and video-ID skipping when changing index handling. Keep routine validation offline; use bounded downloads deliberately.
-
-## Commit & Pull Request Guidelines
-
-The Git repository has no commits, so no established message convention exists. Use short, imperative subjects such as `Fix duplicate subtitle handling`. Keep code and bulk transcript imports in separate commits. PRs should describe behavior changes, validation performed, and any transcript or TSV changes; link relevant issues when available.
-
-## Collection Constraints
-
-Preserve the 60-second YouTube request spacing, stop-on-block behavior, and Whisper `--vad` option. Keep raw subtitle provenance and the legacy archive intact.
+- Windows, Python 3.11 standard library only. Always run `python -X utf8 <script>` from the repository root.
+- No look-ahead: every data source is cut at candles CLOSED at or before T. After touching `bot_v5/nen.py`,
+  `bot_v5/ngu_canh.py` or `bot_v5/so_tay_den.py`, both `bot_v5/kiem_tra_ngu_canh.py` and `bot_v5/kiem_tra_so_tay_den.py`
+  must print `KẾT QUẢ: PASS hết`.
+- Hash-locked files are never edited, not even comments: `cong_cu/chi_bao.py`, `cong_cu/trendline.py`, `cong_cu/cham_dich.py`,
+  `cong_cu/dieu_kien.py`, `hoc_v5/KHOA_NHAN.md`, `hoc_v5/giu_lat/` (`LUAT_KHOA.md`, `dac_trung.py`, `phan_tich.py`),
+  `thi/dap_an_v2/nhan/`, every `hoc_v5/*/KHOA_THIET_KE.md`.
+- Rule files (`bot_v5/NHAP_VAI.md`, `bot_v5/MAU_TRA_LOI.md`, the notebooks) change only on the owner's request, with a
+  source in the analyst's own words or measured behaviour; every change is logged in `bot_v5/NHAT_KY_SUA.md`.
+- Transcript collection (`cong_cu/lay_transcript.py`): keep the 60-second YouTube spacing, stop when blocked, Whisper
+  always with `--vad`; never touch `transcripts/_cu/`, raw subtitles or the `transcripts/danh_sach.tsv` schema.
+- Commits: short imperative English subject; code and bulk data imports in separate commits; commit or push only when
+  the owner asks.

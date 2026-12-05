@@ -19,7 +19,7 @@ Mẹo:
 
 ## 2. Câu lệnh
 
-Trong Claude Code, mở ở thư mục `trade_dai_han`:
+Trong Claude Code, mở ở thư mục `trade-dai-han`:
 
 | Cách | Gõ |
 |---|---|
@@ -28,10 +28,12 @@ Trong Claude Code, mở ở thư mục `trade_dai_han`:
 | Không có ảnh, ghi thẳng | `/nhan-dinh ETH 4H "2026-08-14 11:00"` |
 | Kèm lệnh đang có | `/nhan-dinh ~/Desktop/btc.png đang long 78.500` |
 
-Chạy tay phần dữ liệu (không cần Claude):
+Chạy tay phần dữ liệu (không cần Claude; Windows chỉ có `python`, luôn kèm `-X utf8`):
 ```
-python3 bot_v5/ngu_canh.py BTC 4H "2026-08-14 11:00"
+python -X utf8 bot_v5/ngu_canh.py BTC 4H "2026-08-14 11:00"
 ```
+Mã ngoài crypto: `VANG`, `DAU`, `NASDAQ` (perp OKX), `DXY` (Yahoo). Hỏi live (T = nến vừa đóng) thì chờ 2 phút sau giờ
+đóng nến — sớm hơn sẽ báo "chưa qua 120 giây chờ sàn chốt".
 
 ## 3. Bot trả lời gì
 
@@ -56,4 +58,14 @@ Mỗi lần nhận định, bot tự lưu `bot_v5/doi_chieu/<ngày của T>_<MÃ
      bot sai ở đâu.
 
 Không chấm theo 24 giờ — hạn là vài ngày tới 2 tuần (theo đích bot ghi).
+
+## 5. Chấm tự động bằng giá thật
+
+Thước đo chính (chốt 24/11/2026) là **đúng hướng sau 72h** kể từ giờ bot trả lời, so với luôn TĂNG / luôn GIẢM / giữ view:
+```
+python -X utf8 bot_v5/cham_thi_truong.py            # mọi nhận định đã lưu; --ma BTC · --tu 2026-11-30 · --csv <file>
+```
+In ra: tỉ lệ đúng + lãi sau phí của bot và từng mốc, lãi/lỗ nếu vào lệnh đúng theo "Chỗ VÀO" của bot, và mục "Theo dõi
+mốc sai" — mốc "view sai khi…" nào của nhận định mới nhất đã bị nến đóng qua. Script chỉ đọc tới hết mục "Tóm tắt để
+chấm" của mỗi file, không dùng phần "Kết quả thật" bạn ghi tay.
 Bot **không đọc** các file đối chiếu cũ khi nhận định (vì có kết quả thật bạn đã ghi).

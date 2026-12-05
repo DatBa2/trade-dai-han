@@ -4,6 +4,9 @@
 > 180 file mốc (`moc/`, 3.368 mốc), 232 ảnh khung chart trích từ video (`so_tay/khung/`), sổ tay tinh hoa, bộ thi v3
 > (`thi/`, đang phản biện), bot v4 luật máy đang làm (`bot_v4/`). Các yêu cầu user đã chốt bên dưới giữ nguyên.
 > Mọi bổ sung của user ghi tiếp vào đây.
+> **Hiện trạng 05/12/2026:** v1–v4 và bộ thi đã gỡ (02/11); nền là bot v5 (`bot_v5/`, lệnh `/nhan-dinh`). Thước đo chính
+> đã có công cụ chấm tự động `bot_v5/cham_thi_truong.py`; kết quả mới nhất và mọi lần sửa ở `bot_v5/NHAT_KY_SUA.md`. Nguồn
+> giá: sàn (Binance perp, OKX perp cho vàng / dầu / Nasdaq — user chốt 05/12: ưu tiên dữ liệu sàn, bỏ nguồn cũ và chậm).
 > **Đổi mục tiêu 24/11/2026 (user chốt):** thắng thị trường là thước đo chính; độ giống người đó chỉ còn là phụ (xem
 > "Mục tiêu", "Thước đo thành công").
 
