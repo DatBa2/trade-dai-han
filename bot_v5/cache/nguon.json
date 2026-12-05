@@ -10,5 +10,17 @@
  "SOL": [
   "binance_fapi",
   "SOLUSDT"
+ ],
+ "ZEC": [
+  "binance_fapi",
+  "ZECUSDT"
+ ],
+ "BNB": [
+  "binance_fapi",
+  "BNBUSDT"
+ ],
+ "OKB": [
+  "okx",
+  "OKB-USDT"
  ]
 }
