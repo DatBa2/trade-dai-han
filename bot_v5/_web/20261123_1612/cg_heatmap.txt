@@ -1,0 +1,244 @@
+Legend
+NEW
+EARLY BLACK FRIDAY
+Up to 50% off CoinGlass API
+Ends in
+8
+d
+1
+4
+h
+4
+7
+6
+m
+5
+4
+6
+5
+s
+See the deals →
+×
+24h Volume
+$146,411,037,769
++9.02%
+Open Interest
+$105,542,946,241
++1.94%
+24h Liquidation
+$264,890,343
+-36.55%
+24h Long/Short
+50.35%/49.65%
+API
+Download APP
+English
+Market
+Stocks
+Exchanges
+Open Interest
+Funding Rate
+Liquidation
+Data
+Supercharts
+Legend
+Watchlist
+More
+Search
+/
+Login
+Binance BTCUSDT Liquidation Heatmap
+Model 1
+Model 2
+Model 3
+Pair
+Coin
+BTCUSDT
+Binance
+Back to the old version
+FAQ
+Range
+1 week
+Layout
+Single chart
+Pan
+Measure
+—
+Screenshot
+Lens
+Heat
+Colours
+Viridis
+Default
+Intensity
+≥ 0%
+–
+≤ 100%
+Display
+Sign in to view the liquidation heatmap
+Sign in
+Key liquidation levels
+From price
+—
+Market overview
+—
+Related tools
+
+The heatmap shows where liquidations are stacked; the tools below follow up from the liquidation distribution, real resting orders and taker trades.
+
+Liquidations
+Liquidation Map
+
+Estimated liquidation intensity at each price above and below, with the cumulative totals.
+
+Liquidations
+Liquidation Levels
+
+Long and short liquidation price lines drawn by leverage.
+
+Liquidations
+Liquidation Max Pain
+
+Where long and short liquidations cluster most, and the odds of reaching them within 24 hours.
+
+Order flow
+Order Book Heatmap
+
+Resting orders over time and price: are there real orders near the liquidation zones?
+
+Order flow
+Large Orders
+
+Bid and ask walls, large trades and pulled orders.
+
+Order flow
+CVD
+
+Cumulative taker buys minus sells: who is pushing the price.
+
+Liquidation heatmaps of other coins
+Ethereum (ETH)
+Liquidation Heatmap
+Solana (SOL)
+Liquidation Heatmap
+Hyperliquid (HYPE)
+Liquidation Heatmap
+XRP
+Liquidation Heatmap
+Zcash (ZEC)
+Liquidation Heatmap
+BNB
+Liquidation Heatmap
+Dogecoin (DOGE)
+Liquidation Heatmap
+NEAR
+Liquidation Heatmap
+Sui
+Liquidation Heatmap
+Chainlink (LINK)
+Liquidation Heatmap
+Uniswap (UNI)
+Liquidation Heatmap
+Cardano (ADA)
+Liquidation Heatmap
+ASTER
+Liquidation Heatmap
+TRON (TRX)
+Liquidation Heatmap
+Avalanche (AVAX)
+Liquidation Heatmap
+Litecoin (LTC)
+Liquidation Heatmap
+WLFI
+Liquidation Heatmap
+Ethena (ENA)
+Liquidation Heatmap
+AAVE
+Liquidation Heatmap
+LIT
+Liquidation Heatmap
+FAQ
+
+How to read the liquidation heatmap, what the colours and marks mean, and where the data comes from.
+
+What is a liquidation heatmap?
+
+Futures are traded with leverage. When price moves far enough against a position, the exchange closes it by force: the position is liquidated. A liquidation heatmap estimates, from the open positions at each price and common leverage settings, how much would be liquidated if price got there. The brighter the colour, the more positions could be liquidated at that price.
+
+Time runs left to right and price bottom to top. Above the current price sit short liquidations, triggered only if price rises; below sit long liquidations, triggered only if it falls. Each column is the estimate at that moment, so you can see when a liquidation zone built up and when it was swept.
+
+These levels matter in two ways. Mass liquidations turn into market orders, so price tends to speed up when it reaches them; and large players like to push price through them to take that liquidity before reversing. The chart is an estimate, not resting orders: once a zone is swept, it darkens and disappears.
+
+For example: a bright band sits above BTC around 66,500, with an estimated short liquidation leverage of 300M. A wick spikes up, the shorts are liquidated into market buys, the band is gone, and price soon falls back.
+
+66,000
+65,000
+64,000
+63,000
+65,400
+Short liquidation band ≈ 300M
+Wick to 66,650
+The band disappears
+Long liquidation band ≈ 180M
+A wick to 66,650 sweeps the short liquidation band of about 300M around 66,500, and that band breaks off at that column; the shorts higher up at 66,900 and the long zones below are still there.
+Reading the chart
+What does a brighter colour mean?
+
+Brighter means more positions are estimated to be liquidated if price reaches that level. Brightness is scaled to the liquidation leverage in the current range, the brightest being about the top 0.5% of cells, so compare relative strength within one chart rather than absolute brightness across coins.
+
+Hover over the chart and the tooltip opens a small grid around the cell: three price levels above and below and two columns either side (one of each on a small chart), each in the chart’s colour with its estimated liquidation leverage; the right-hand column is price and the row under the pointer is highlighted. Below the grid are the short and long totals of those cells in this column, then this cell’s liquidation leverage and its distance from the current price.
+
+What is the difference between the zones above and below?
+Why does a bright band suddenly disappear?
+How do I read the liquidation map on the right?
+What are the red and green labels on the chart?
+What are the labels on the price axis?
+Judgement and use
+What does Measure add up?
+Will price always go and sweep a bright band?
+What should I look for across several ranges?
+Can I trade directly off the liquidation heatmap?
+Why does the chart change with the range?
+Lenses and tools
+What is the difference between the five lenses?
+How do I read “Walls”?
+What are “Colours” and “Long / short colours” for?
+How do I set the intensity range?
+Can price be shown as a line?
+What is the difference between Model 1, 2 and 3?
+How do I watch several ranges at once?
+What does “Screenshot” make?
+Data and controls
+Where does the data come from, and how often is it updated?
+Which coins and pairs are covered?
+How do I use the chart?
+Is there an API for this data?
+
+About
+
+About Us
+Contact Us
+Disclaimer
+Terms of Use
+Privacy Policy
+
+Products
+
+Stocks
+Legend
+APP
+API
+Chart
+Bitcoin On-chain Metrics
+
+More
+
+Learning Center
+Alerts
+Cookie Preferences
+
+Community
+
+X(Twitter)
+Telegram
+© 2026 CoinGlass, all rights reserved

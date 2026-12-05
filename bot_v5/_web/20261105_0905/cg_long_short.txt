@@ -1,0 +1,1014 @@
+Legend
+NEW
+24h Volume
+$287,428,541,756
++74.46%
+Open Interest
+$138,906,448,254
++3.54%
+24h Liquidation
+$982,886,751
++319.49%
+24h Long/Short
+49.57%/50.43%
+API
+Download APP
+English
+Market
+Stocks
+Exchanges
+Open Interest
+Funding Rate
+Liquidation
+Data
+Supercharts
+Legend
+Watchlist
+More
+Search
+/
+Login
+Cryptocurrency Longs vs Shorts
+Taker Buy/Sell Volume
+1 hour
+4 hour
+12 hour
+24 hour
+51%
+4H Long Volume
+$4.03B
+49%
+4H Short Volume
+$3.87B
+What Is Your Current BTC Sentiment?
+Very Bullish
+16%
+Bullish
+20%
+Neutral
+36%
+Bearish
+14%
+Very Bearish
+14%
+Binance Bitcoin Long/Short Ratio
+Type	Long/Short	Sentiment
+ 
+	
+ 
+	
+ 
+
+
+Retail
+	
+1.38
+	
+Bullish
+
+
+Whale Account
+	
+1.46
+	
+Bullish
+
+
+Whale Position
+	
+1.89
+	
+Bullish
+
+
+Smart Money Sentiment
+		
+Bullish
+OKX Bitcoin Long/Short Ratio
+Type	Long/Short	Sentiment
+ 
+	
+ 
+	
+ 
+
+
+Retail
+	
+1.52
+	
+Bullish
+
+
+Whale Account
+	
+0.54
+	
+🔥
+Extremely Bearish
+
+
+Whale Position
+	
+1.71
+	
+Bullish
+
+
+Smart Money Sentiment
+		
+🔥
+Extremely Bullish
+Bybit Bitcoin Long/Short Ratio
+Type	Long/Short	Sentiment
+ 
+	
+ 
+	
+ 
+
+
+Retail
+	
+1.57
+	
+Bullish
+
+
+Whale Account
+	
+1.57
+	
+Bullish
+
+
+Whale Position
+	
+1.00
+	
+Neutral
+
+
+Smart Money Sentiment
+		
+🔥
+Extremely Bearish
+BTC Long/Short Ratio Chart
+Taker Buy/Sell Volume
+30 minute
+Price
+Long/Short
+08:00 AM
+04:00 PM
+10-31
+08:00 AM
+04:00 PM
+11-01
+08:00 AM
+04:00 PM
+11-02
+08:00 AM
+04:00 PM
+11-03
+08:00 AM
+04:00 PM
+11-04
+08:00 AM
+04:00 PM
+11-05
+08:00 AM
+0
+0.6
+1.2
+1.8
+2.4
+3
+$75.60K
+$76.80K
+$78.00K
+$79.20K
+$80.40K
+$81.60K
+BTC Long/Short (Accounts)
+4 hour
+Price
+Long/Short
+06-01
+06-15
+06-29
+07-13
+07-27
+08-10
+08-24
+09-07
+09-21
+10-05
+10-19
+11-02
+0.6
+1.2
+1.8
+2.4
+3
+3.6
+$56.00K
+$64.00K
+$72.00K
+$80.00K
+$88.00K
+$96.00K
+Exchanges BTC Long/Short Ratio
+Taker Buy/Sell Volume
+4 hour
+BTC
+50.98%
+49.02%
+Long
+$4.04B
+Short
+$3.88B
+1
+Binance
+48.65%
+51.35%
+Long
+$1.07B
+Short
+$1.13B
+2
+OKX
+50.41%
+49.59%
+Long
+$525.20M
+Short
+$516.68M
+3
+Bybit
+53.95%
+46.05%
+Long
+$425.15M
+Short
+$362.88M
+4
+KuCoin
+56.22%
+43.78%
+Long
+$13.00M
+Short
+$10.12M
+5
+Gate
+51.06%
+48.94%
+Long
+$431.88M
+Short
+$413.89M
+6
+Bitget
+53.11%
+46.89%
+Long
+$216.30M
+Short
+$190.96M
+7
+BingX
+54.87%
+45.13%
+Long
+$75.93M
+Short
+$62.45M
+8
+MEXC
+53.24%
+46.76%
+Long
+$255.40M
+Short
+$224.34M
+9
+Bitunix
+51.54%
+48.46%
+Long
+$277.75M
+Short
+$261.12M
+10
+Hyperliquid
+53.36%
+46.64%
+Long
+$342.55M
+Short
+$299.37M
+11
+tradeXYZ
+0%
+0%
+Long
+$0
+Short
+$0
+12
+LBank
+53.01%
+46.99%
+Long
+$29.19M
+Short
+$25.88M
+13
+Crypto.com
+53.44%
+46.56%
+Long
+$30.26M
+Short
+$26.36M
+14
+WhiteBIT
+22.66%
+77.34%
+Long
+$9.73M
+Short
+$33.19M
+15
+HTX
+53.19%
+46.81%
+Long
+$19.03M
+Short
+$16.74M
+16
+dYdX
+0%
+0%
+Long
+$0
+Short
+$0
+17
+Deribit
+51.32%
+48.68%
+Long
+$153.44M
+Short
+$145.56M
+18
+Bitfinex
+50.54%
+49.46%
+Long
+$2.15M
+Short
+$2.11M
+19
+Kraken
+48.28%
+51.72%
+Long
+$48.06M
+Short
+$51.49M
+20
+Aster
+53.06%
+46.94%
+Long
+$39.41M
+Short
+$34.87M
+21
+Lighter
+49.54%
+50.46%
+Long
+$71.40M
+Short
+$72.72M
+Large Trades (Real-Time)
+All
+Pair
+Price
+Value
+Time
+BTCUSDT
+$80782
+$80.62K
+11-05
+09:07:14
+BTCUSDT
+$80782
+$80.78K
+11-05
+09:07:10
+BTCUSDT
+$80779.5
+$98.07K
+11-05
+09:07:12
+BTC-USDT-SWAP
+$80785.9
+$51.49K
+11-05
+09:07:05
+BTC-USDT-SWAP
+$80787.7
+$56.71K
+11-05
+09:07:05
+BTC-USDT-SWAP
+$80787.7
+$78.49K
+11-05
+09:07:05
+BTCUSDT
+$80779.3
+$72.70K
+11-05
+09:07:07
+BTCUSDT
+$80779.3
+$98.07K
+11-05
+09:07:07
+BTCUSDT
+$80785.8
+$53.80K
+11-05
+09:07:03
+BTCUSDT
+$80783.4
+$72.71K
+11-05
+09:07:03
+BTCUSDT
+$80799.9
+$59.39K
+11-05
+09:06:56
+BTC-USDT-SWAP
+$80832.8
+$670.18K
+11-05
+09:05:44
+BTCUSDT
+$80800
+$893.65K
+11-05
+09:05:36
+BTC-USDT-SWAP
+$80706.7
+$1.20M
+11-05
+09:04:16
+BTC-USDT-SWAP
+$80663.9
+$774.92K
+11-05
+09:01:49
+BTC-USDT-SWAP
+$80642.8
+$502.81K
+11-05
+09:00:22
+BTC-USDT-SWAP
+$80748.4
+$823.47K
+11-05
+08:56:30
+BTCUSDT
+$80696.1
+$574.31K
+11-05
+08:56:10
+BTC-USDT-SWAP
+$80700.1
+$541.90K
+11-05
+08:56:10
+BTCUSDT
+$80863.6
+$612.46K
+11-05
+08:54:41
+BTC-USDT-SWAP
+$80865.9
+$1.20M
+11-05
+08:54:33
+BTCUSDT
+$80864.8
+$680.07K
+11-05
+08:54:33
+Cryptocurrency Futures Longs vs Shorts
+Customize
+Ranking	
+Assets
+	Price	Price (24h%)	
+Long/Short (5m)
+	
+Binance
+Whale bias
+	
+Binance Retail
+	
+OKX
+Whale bias
+	
+OKX Retail
+	
+Bybit
+Whale bias
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+
+
+1
+	
+BTC
+	
+$80799.9
+	
++4.72%
+	
+1.1801
+54.13%
+45.87%
+	
+Bullish	
+1.38
+	
+🔥
+Extremely Bullish	
+1.52
+	
+🔥
+Extremely Bearish
+
+2
+	
+ETH
+	
+$2433.2
+	
++7.23%
+	
+1.3557
+57.55%
+42.45%
+	
+Bullish	
+1.88
+	
+🔥
+Extremely Bullish	
+1.39
+	
+🔥
+Extremely Bearish
+
+3
+	
+SOL
+	
+$96.15
+	
++4.28%
+	
+1.9464
+66.06%
+33.94%
+	
+🔥
+Extremely Bearish	
+2.80
+	
+🔥
+Extremely Bearish	
+3.05
+	
+🔥
+Extremely Bearish
+
+4
+	
+HYPE
+	
+$84.493
+	
++1.84%
+	
+1.4272
+58.80%
+41.20%
+	
+Bullish	
+2.10
+	
+Bearish	
+2.40
+	
+🔥
+Extremely Bearish
+
+5
+	
+XRP
+	
+$1.3102
+	
++4.33%
+	
+1.2277
+55.11%
+44.89%
+	
+🔥
+Extremely Bearish	
+2.51
+	
+🔥
+Extremely Bullish	
+2.92
+	
+🔥
+Extremely Bearish
+
+6
+	
+ZEC
+	
+$1310.17
+	
++8.14%
+	
+1.5549
+60.86%
+39.14%
+	
+🔥
+Extremely Bullish	
+0.69
+	
+🔥
+Extremely Bullish	
+0.56
+	
+
+7
+	
+XAU
+	
+$4142.66
+	
++4.91%
+	
+0.9654
+49.12%
+50.88%
+	
+Bearish	
+2.49
+	
+🔥
+Extremely Bearish	
+3.09
+	
+
+8
+	
+BNB
+	
+$720.22
+	
++3.65%
+	
+1.2381
+55.32%
+44.68%
+	
+🔥
+Extremely Bearish	
+2.35
+	
+Neutral	
+2.55
+	
+
+9
+	
+SNDK
+	
+$1017.09
+	
+-7.47%
+	
+1.0653
+51.58%
+48.42%
+	
+🔥
+Extremely Bearish	
+9.04
+	
+🔥
+Extremely Bearish	
+9.48
+	
+
+10
+	
+SPCX
+	
+$133.89
+	
+-2.11%
+	
+1.0169
+50.42%
+49.58%
+	
+Bullish	
+3.34
+	
+🔥
+Extremely Bearish	
+4.72
+	
+
+11
+	
+DOGE
+	
+$0.07712
+	
++3.88%
+	
+1.1372
+53.21%
+46.79%
+	
+Bearish	
+2.59
+	
+🔥
+Extremely Bearish	
+4.07
+	
+🔥
+Extremely Bearish
+
+12
+	
+SOXL
+	
+$63.48
+	
+-9.25%
+	
+1.2894
+56.32%
+43.68%
+	
+🔥
+Extremely Bearish	
+8.44
+	
+🔥
+Extremely Bearish	
+10.30
+	
+
+13
+	
+NEAR
+	
+$4.049
+	
++6.66%
+	
+1.4795
+59.67%
+40.33%
+	
+🔥
+Extremely Bullish	
+1.14
+	
+Bullish	
+1.33
+	
+
+14
+	
+XAUT
+	
+$4112
+	
++4.49%
+	
+1.9647
+66.27%
+33.73%
+	
+🔥
+Extremely Bullish	
+1.34
+		
+	
+
+15
+	
+GOOGL
+	
+$288.72
+	
++4.16%
+	
+1.2635
+55.82%
+44.18%
+	
+🔥
+Extremely Bearish	
+9.31
+	
+🔥
+Extremely Bearish	
+9.40
+	
+
+16
+	
+UNI
+	
+$7.664
+	
++7.32%
+	
+1.0855
+52.05%
+47.95%
+	
+🔥
+Extremely Bullish	
+1.76
+	
+Bullish	
+1.80
+	
+
+17
+	
+SKHYNIX
+	
+$972.05
+	
+-4.96%
+	
+2.1387
+68.14%
+31.86%
+	
+🔥
+Extremely Bearish	
+6.40
+	
+🔥
+Extremely Bearish	
+6.28
+	
+
+18
+	
+XAG
+	
+$53.45
+	
++7.42%
+	
+1.0408
+51.00%
+49.00%
+	
+🔥
+Extremely Bearish	
+6.96
+	
+🔥
+Extremely Bearish	
+6.98
+	
+
+19
+	
+CL
+	
+$86.98
+	
+-9.04%
+	
+0.4686
+31.91%
+68.09%
+	
+Bullish	
+1.03
+	
+Neutral	
+1.04
+	
+
+20
+	
+MU
+	
+$781.99
+	
+-7.15%
+	
+1.2868
+56.27%
+43.73%
+	
+🔥
+Extremely Bearish	
+7.61
+	
+🔥
+Extremely Bearish	
+7.23
+	
+1
+2
+3
+4
+5
+•••
+14
+Crypto Long / Short Ratio FAQ
+1. What Are the Bitcoin Derivatives Long / Short Ratio and the Crypto Long / Short Ratio?
+First, it is important to clarify a basic concept: in all exchanges, long positions and short positions are always matched on a one-to-one basis, meaning a 1:1 relationship. For example, if Bob opens a long position of 10 Bitcoin contracts, this means that another trader, or possibly several traders, have opened a total of 10 Bitcoin contracts in short positions at the same price. A crypto derivatives market cannot function without counterparties; otherwise, trading would not be possible. Based on this, crypto long/short ratios can be categorized from different perspectives, mainly including the Taker Long / Short Ratio, Exchange Account Long / Short Ratio, Top Trader Account Long / Short Ratio, and Top Trader Position Long / Short Ratio.
+2. What Is the Taker Buy / Sell Long–Short Ratio?
+3. What Is the Exchange Account Long / Short Ratio?
+4. What Is the Exchange Top Trader Account Long / Short  Ratio?
+5. What Is the Exchange Top Trader Position Long / Short Ratio?
+6. How Should Crypto Derivatives Long / Short Ratios Be Interpreted and Used?
+7. What Long / Short Ratio API Endpoints Does CoinGlass Provide?
+
+About
+
+About Us
+Contact Us
+Disclaimer
+Terms of Use
+Privacy Policy
+
+Products
+
+Stocks
+Legend
+APP
+API
+Chart
+Bitcoin On-chain Metrics
+
+More
+
+Learning Center
+Alerts
+Cookie Preferences
+
+Community
+
+X(Twitter)
+Telegram
+© 2026 CoinGlass, all rights reserved

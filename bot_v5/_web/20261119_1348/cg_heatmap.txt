@@ -1,0 +1,288 @@
+Legend
+NEW
+EARLY BLACK FRIDAY
+Up to 50% off CoinGlass API
+Ends in
+1
+2
+d
+1
+7
+h
+1
+1
+m
+1
+0
+7
+6
+s
+See the deals →
+×
+24h Volume
+$188,835,942,339
+-8.77%
+Open Interest
+$112,046,323,245
++0.44%
+24h Liquidation
+$414,653,783
++4.41%
+24h Long/Short
+49.39%/50.61%
+API
+Download APP
+English
+Market
+Stocks
+Exchanges
+Open Interest
+Funding Rate
+Liquidation
+Data
+Supercharts
+Legend
+Watchlist
+More
+Search
+/
+Login
+Binance BTCUSDT Liquidation Heatmap
+Model 1
+Model 2
+Model 3
+Pair
+Coin
+BTCUSDT
+Binance
+Back to the old version
+FAQ
+Range
+24 hour
+Layout
+Single chart
+Pan
+Measure
+Updated 13:48
+Screenshot
+Lens
+Heat
+Colours
+Viridis
+Default
+Intensity
+≥ 0% · 0
+–
+≤ 100% · 53.7M
+Display
+Key liquidation levels
+From price
+Above · short liquidations
+65,362
+22.0M +2.91%
+65,146
+14.0M +2.57%
+64,930
+22.7M +2.23%
+64,714
+21.9M +1.89%
+64,444
+23.5M +1.47%
+64,282
+30.1M +1.21%
+63,958
+40.3M +0.70%
+63,796
+56.4M +0.45%
+Below · long liquidations
+62,501
+10.8M -1.59%
+62,123
+21.9M -2.19%
+61,907
+43.1M -2.53%
+61,313
+25.1M -3.46%
+60,773
+10.1M -4.31%
+60,557
+11.8M -4.65%
+60,234
+10.8M -5.16%
+59,964
+9.7M -5.59%
+Market overview
+Open liquidation levels (total)
+1.22B
+Longs (below price)
+559.9M46%
+Shorts (above price)
+661.4M54%
+Liquidated in 24h
+Sign in
+of which longs / shorts
+— / —
+Largest single level
+56.4M
+Price step / column period
+53.98 / 5m
+Related tools
+
+The heatmap shows where liquidations are stacked; the tools below follow up from the liquidation distribution, real resting orders and taker trades.
+
+Liquidations
+Liquidation Map
+
+Estimated liquidation intensity at each price above and below, with the cumulative totals.
+
+Liquidations
+Liquidation Levels
+
+Long and short liquidation price lines drawn by leverage.
+
+Liquidations
+Liquidation Max Pain
+
+Where long and short liquidations cluster most, and the odds of reaching them within 24 hours.
+
+Order flow
+Order Book Heatmap
+
+Resting orders over time and price: are there real orders near the liquidation zones?
+
+Order flow
+Large Orders
+
+Bid and ask walls, large trades and pulled orders.
+
+Order flow
+CVD
+
+Cumulative taker buys minus sells: who is pushing the price.
+
+Liquidation heatmaps of other coins
+Ethereum (ETH)
+Liquidation Heatmap
+Solana (SOL)
+Liquidation Heatmap
+Hyperliquid (HYPE)
+Liquidation Heatmap
+XRP
+Liquidation Heatmap
+Zcash (ZEC)
+Liquidation Heatmap
+BNB
+Liquidation Heatmap
+NEAR
+Liquidation Heatmap
+Dogecoin (DOGE)
+Liquidation Heatmap
+Sui
+Liquidation Heatmap
+Chainlink (LINK)
+Liquidation Heatmap
+ANT
+Liquidation Heatmap
+Uniswap (UNI)
+Liquidation Heatmap
+ASTER
+Liquidation Heatmap
+LIT
+Liquidation Heatmap
+Cardano (ADA)
+Liquidation Heatmap
+Litecoin (LTC)
+Liquidation Heatmap
+TRON (TRX)
+Liquidation Heatmap
+Ethena (ENA)
+Liquidation Heatmap
+WLFI
+Liquidation Heatmap
+Avalanche (AVAX)
+Liquidation Heatmap
+FAQ
+
+How to read the liquidation heatmap, what the colours and marks mean, and where the data comes from.
+
+What is a liquidation heatmap?
+
+Futures are traded with leverage. When price moves far enough against a position, the exchange closes it by force: the position is liquidated. A liquidation heatmap estimates, from the open positions at each price and common leverage settings, how much would be liquidated if price got there. The brighter the colour, the more positions could be liquidated at that price.
+
+Time runs left to right and price bottom to top. Above the current price sit short liquidations, triggered only if price rises; below sit long liquidations, triggered only if it falls. Each column is the estimate at that moment, so you can see when a liquidation zone built up and when it was swept.
+
+These levels matter in two ways. Mass liquidations turn into market orders, so price tends to speed up when it reaches them; and large players like to push price through them to take that liquidity before reversing. The chart is an estimate, not resting orders: once a zone is swept, it darkens and disappears.
+
+For example: a bright band sits above BTC around 66,500, with an estimated short liquidation leverage of 300M. A wick spikes up, the shorts are liquidated into market buys, the band is gone, and price soon falls back.
+
+66,000
+65,000
+64,000
+63,000
+65,400
+Short liquidation band ≈ 300M
+Wick to 66,650
+The band disappears
+Long liquidation band ≈ 180M
+A wick to 66,650 sweeps the short liquidation band of about 300M around 66,500, and that band breaks off at that column; the shorts higher up at 66,900 and the long zones below are still there.
+Reading the chart
+What does a brighter colour mean?
+
+Brighter means more positions are estimated to be liquidated if price reaches that level. Brightness is scaled to the liquidation leverage in the current range, the brightest being about the top 0.5% of cells, so compare relative strength within one chart rather than absolute brightness across coins.
+
+Hover over the chart and the tooltip opens a small grid around the cell: three price levels above and below and two columns either side (one of each on a small chart), each in the chart’s colour with its estimated liquidation leverage; the right-hand column is price and the row under the pointer is highlighted. Below the grid are the short and long totals of those cells in this column, then this cell’s liquidation leverage and its distance from the current price.
+
+What is the difference between the zones above and below?
+Why does a bright band suddenly disappear?
+How do I read the liquidation map on the right?
+What are the red and green labels on the chart?
+What are the labels on the price axis?
+Judgement and use
+What does Measure add up?
+Will price always go and sweep a bright band?
+What should I look for across several ranges?
+Can I trade directly off the liquidation heatmap?
+Why does the chart change with the range?
+Lenses and tools
+What is the difference between the five lenses?
+How do I read “Walls”?
+What are “Colours” and “Long / short colours” for?
+How do I set the intensity range?
+Can price be shown as a line?
+What is the difference between Model 1, 2 and 3?
+How do I watch several ranges at once?
+What does “Screenshot” make?
+Data and controls
+Where does the data come from, and how often is it updated?
+Which coins and pairs are covered?
+How do I use the chart?
+Is there an API for this data?
+
+About
+
+About Us
+Contact Us
+Disclaimer
+Terms of Use
+Privacy Policy
+
+Products
+
+Stocks
+Legend
+APP
+API
+Chart
+Bitcoin On-chain Metrics
+
+More
+
+Learning Center
+Alerts
+Cookie Preferences
+
+Community
+
+X(Twitter)
+Telegram
+© 2026 CoinGlass, all rights reserved

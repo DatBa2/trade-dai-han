@@ -1,0 +1,1159 @@
+Legend
+NEW
+EARLY BLACK FRIDAY
+Up to 50% off CoinGlass API
+Ends in
+1
+2
+d
+2
+0
+h
+1
+5
+m
+1
+0
+0
+9
+s
+See the deals →
+×
+24h Volume
+$184,117,160,331
+-12.19%
+Open Interest
+$110,921,591,833
++0.05%
+24h Liquidation
+$396,914,351
+-1.40%
+24h Long/Short
+49.4%/50.6%
+API
+Download APP
+English
+Market
+Stocks
+Exchanges
+Open Interest
+Funding Rate
+Liquidation
+Data
+Supercharts
+Legend
+Watchlist
+More
+Search
+/
+Login
+Liquidation Data
+
+Explore crypto liquidations across time periods and exchanges. Compare long and short liquidations with price movements and filter live orders by coin, exchange and amount.
+
+LIVE
+Liquidation Heatmap
+1h
+4h
+12h
+24h
+Coin
+Exchange
+Red/green
+BTC
+$168.65M
+Long 83.0%
+ETH
+$76.97M
+Long 76.6%
+Other
+$29.33M
+XAU
+$18.33M
+SOL
+$7.74M
+SOXL
+$7.49M
+MMT
+$7.42M
+XAG
+$7.39M
+SNDK
+$6.88M
+XRP
+$5.86M
+ZEC
+NVDA
+XYZ:SOXL
+XYZ:NBIS
+BREV
+HYPE
+NEAR
+PIEVERSE
+PIPPIN
+XYZ:SILVER
+XYZ:NVDA
+CL
+XYZ:CL
+XYZ:GOLD
+XYZ:SNDK
+FIL
+XYZ:BRENTOIL
+DOGE
+SNXX
+PUMP
+XAUT
+MU
+1000PEPE
+COPPER
+PAXG
+ENA
+XYZ:MSTR
+MSTR
+XYZ:COPPER
+BNB
+EVAA
+SOXS
+XYZ:SP500
+KORU
+SKHYNIX
+IO:NVDA
+XYZ:XYZ100
+APT
+BLESS
+ICNT
+Long dominant
+Short dominant
+Total Liquidations
+1h Rekt
+$14.82M
+Long
+$11.82M
+Short
+$3.01M
+4h Rekt
+$35.60M
+Long
+$22.71M
+Short
+$12.90M
+12h Rekt
+$228.94M
+Long
+$174.18M
+Short
+$54.77M
+24h Rekt
+$396.96M
+Long
+$317.77M
+Short
+$79.19M
+
+According to CoinGlass, in the past 24 hours, 90,447 traders liquidated. Total liquidations were $396.96M. The largest observed liquidation order was on Aster - ETHUSDT, valued at $3.49M.
+
+24h liquidation breakdown
+24h
+● Long
+80.1%
+● Short
+19.9%
+Largest exchange share
+Binance
+37.1%
+Largest observed order · 24h
+$3.49M
+Aster · ETHUSDT · Long · $1,746.89
+Exchange Liquidations
+1h
+4h
+12h
+24h
+Exchange	Liquidations	Long	Short	Market share	Long / Short
+All	
+$35.95M
+	$22.69M	$13.26M	100.0%	
+63.1%
+Long
+
+
+Binance
+	
+$16.70M
+	$10.86M	$5.84M	46.5%	
+65.0%
+Long
+
+
+Hyperliquid
+	
+$8.84M
+	$5.58M	$3.27M	24.6%	
+63.1%
+Long
+
+
+OKX
+	
+$4.42M
+	$3.04M	$1.38M	12.3%	
+68.7%
+Long
+
+
+Bybit
+	
+$2.33M
+	$1.18M	$1.15M	6.5%	
+50.6%
+Long
+
+
+Gate
+	
+$1.53M
+	$1.04M	$491.03K	4.3%	
+68.0%
+Long
+
+
+Bitget
+	
+$1.37M
+	$758.55K	$609.87K	3.8%	
+55.4%
+Long
+
+
+Aster
+	
+$398.78K
+	$125.33K	$273.45K	1.1%	
+68.6%
+Short
+
+
+HTX
+	
+$241.06K
+	$61.68K	$179.38K	0.7%	
+74.4%
+Short
+
+
+Lighter
+	
+$113.79K
+	$48.65K	$65.14K	0.3%	
+57.2%
+Short
+
+
+Bitfinex
+	
+$0
+	—	—	0.0%	—
+Top 10 Liquidation Events
+View all
+
+Historical event context
+
+Rank	Time	Liquidations	Event
+01	2025-10-11	$19.16B	U.S. tariff hike on China
+02	2021-04-18	$9.94B	AML crackdown rumor + mining halt
+03	2021-05-19	$9.01B	Tesla stance reversal + regulatory tightening
+04	2021-02-22	$4.10B	Overheated rally correction
+05	2021-09-07	$3.65B	El Salvador BTC law launch dump
+06	2025-09-22	$3.62B	Over-leveraged longs flushed
+07	2021-02-23	$3.15B	Yellen anti-BTC remarks
+08	2026-08-19	$2.99B	US Treasury Buybacks + SEC Crypto Reg. Tailwinds
+09	2021-04-23	$2.92B	U.S. capital-gains tax hike plan
+10	2021-04-16	$2.77B	Turkey crypto-payment ban
+Live Liquidations
+LIVE
+Liquidation data · 30m
+$4.60M
+247 orders · Received data
+↓ −$3.74K · since opening
+10:14
+10:29
+10:44
+● Long
+● Short
+Per minute · Data distribution
+
+30 minutes of data · May be below the market total
+
+All exchanges
+All amounts
+All sides
+Long
+Short
+Audio alerts > $10K
+Amount tiers
+$0–1K
+$1K–10K
+$10K–100K
+$100K–1M
+≥ $1M
+Coin
+Price
+Amount
+Time
+BTWUSDT
+↘ Short
+$0.5636168
+$11.36K
+19/11
+10:44:12
+MMTUSDT
+↗ Long
+$0.2128
+$4.89K
+19/11
+10:44:02
+PIEVERSE_USDT
+↗ Long
+$3.1076
+$3.85K
+19/11
+10:43:29
+SOXLUSDT
+↘ Short
+$50.9329
+$31.33K
+19/11
+10:43:27
+PIEVERSEUSDT
+↗ Long
+$3.1208
+$1.98K
+19/11
+10:43:22
+PIEVERSEUSDT
+↗ Long
+$3.05
+$2.60K
+19/11
+10:43:09
+JUP-USDT-SWAP
+↘ Short
+$0.2668
+$2.85K
+19/11
+10:43:07
+MMTUSDT
+↗ Long
+$0.2196005
+$1.27K
+19/11
+10:42:41
+KAVAUSDT
+↗ Long
+$0.029195
+$4.40K
+19/11
+10:42:34
+BTW_USDT
+↘ Short
+$0.555222
+$2.57K
+19/11
+10:41:50
+BTWUSDT
+↘ Short
+$0.5585971
+$9.49K
+19/11
+10:41:49
+BTWUSDT
+↘ Short
+$0.5560786
+$1.15K
+19/11
+10:41:44
+BTWUSDT
+↘ Short
+$0.583
+$1.11K
+19/11
+10:41:43
+BTWUSDT
+↘ Short
+$0.5562508
+$1.86K
+19/11
+10:41:42
+BTWUSDT
+↘ Short
+$0.57378
+$10.57K
+19/11
+10:41:34
+BTWUSDT
+↘ Short
+$0.5469877
+$3.22K
+19/11
+10:41:31
+BTWUSDT
+↘ Short
+$0.5463323
+$3.40K
+19/11
+10:41:30
+BTWUSDT_UMCBL
+↘ Short
+$0.593083577337
+$1.97K
+19/11
+10:41:21
+SHELLUSDT
+↗ Long
+$0.0246475
+$7.39K
+19/11
+10:40:37
+1000LUNCUSDT
+↗ Long
+$0.0444307
+$7.09K
+19/11
+10:40:00
+1000LUNCUSDT
+↗ Long
+$0.044525
+$4.92K
+19/11
+10:39:57
+LUNC_USDT
+↗ Long
+$0.000044686504
+$4.97K
+19/11
+10:39:57
+LUNC_USDT
+↗ Long
+$0.000044707396
+$3.35K
+19/11
+10:39:56
+IRYSUSDT
+↗ Long
+$0.0240355
+$1.79K
+19/11
+10:39:52
+IRYSUSDT
+↗ Long
+$0.023673
+$1.81K
+19/11
+10:39:52
+IRYSUSDT
+↗ Long
+$0.0240572
+$2.64K
+19/11
+10:39:50
+MMTUSDT
+↗ Long
+$0.2204175
+$4.81K
+19/11
+10:39:03
+Updated 10:44:23
+Live WebSocket updates · ≥ $1M highlighted in gold
+
+All coins · All exchanges · Retrieved orders
+
+Liquidation History
+1d
+7d
+30d
+90d
+All
+All exchanges
+Long liquidations
+Short liquidations
+Liquidations USD
+Updated 10:44:23
+· 15m per bar · Latest interval may be incomplete
+Exchange: All exchanges
+Bitcoin Price vs. Cryptocurrency Liquidation
+1d
+7d
+30d
+90d
+All
+Short
+Long
+BTC Price
+Liquidations USD / Price USD
+Updated 10:44:23
+· 12h per bar · Latest interval may be incomplete
+Liquidations: All exchanges · Price: BTC
+08/22/2026, 07:00 AM — 11/19/2026, 07:00 AM
+Liquidation history · Long / Short
+1d
+7d
+30d
+90d
+All
+All exchanges
+Long liquidations
+Short liquidations
+Price
+Liquidations USD / Price USD
+Loading…
+Loading…
+Liquidations: All exchanges · Price: BTC
+Total Liquidations
+Liquidation Value
+Ranking	
+Assets
+	
+Price
+	
+Price (24h%)
+	
+1h Long
+	
+1h Short
+	
+4h Long
+	
+4h Short
+	
+12h Long
+	
+12h Short
+	
+24h Long
+	
+24h Short
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+
+
+1
+	
+BTC
+	
+$62977
+	
+-2.37%
+	
+$2.04M
+	
+$799.37K
+	
+$6.95M
+	
+$5.59M
+	
+$91.75M
+	
+$24.09M
+	
+$139.91M
+	
+$28.74M
+
+
+2
+	
+ETH
+	
+$1780.79
+	
+-1.40%
+	
+$258.77K
+	
+$1.14M
+	
+$1.55M
+	
+$3.10M
+	
+$25.24M
+	
+$15.01M
+	
+$58.96M
+	
+$18.02M
+
+
+3
+	
+SOL
+	
+$73.78
+	
+-1.56%
+	
+$56.30K
+	
+$58.24K
+	
+$172.10K
+	
+$134.56K
+	
+$3.74M
+	
+$1.27M
+	
+$5.76M
+	
+$1.98M
+
+
+4
+	
+HYPE
+	
+$66.983
+	
+-2.55%
+	
+$14.83K
+	
+$205.18
+	
+$219.57K
+	
+$3.73K
+	
+$1.16M
+	
+$153.75K
+	
+$2.16M
+	
+$226.68K
+
+
+5
+	
+XAU
+	
+$3715.36
+	
+-2.27%
+	
+$5.46M
+	
+$100.54K
+	
+$5.48M
+	
+$239.02K
+	
+$11.78M
+	
+$330.29K
+	
+$17.80M
+	
+$524.83K
+
+
+6
+	
+XRP
+	
+$0.9634
+	
+-1.56%
+	
+$15.22K
+	
+$36.63K
+	
+$422.05K
+	
+$54.60K
+	
+$2.44M
+	
+$413.86K
+	
+$3.58M
+	
+$2.27M
+
+
+7
+	
+ZEC
+	
+$911.41
+	
+-4.25%
+	
+$52.49K
+	
+$19.22K
+	
+$456.10K
+	
+$211.22K
+	
+$2.45M
+	
+$695.29K
+	
+$3.81M
+	
+$1.18M
+
+
+8
+	
+NVDA
+	
+$151.98
+	
+-3.53%
+	
+$6.99K
+	
+$84.86
+	
+$34.68K
+	
+$2.43K
+	
+$1.11M
+	
+$38.94K
+	
+$3.78M
+	
+$229.90K
+
+
+9
+	
+SPCX
+	
+$144.72
+	
++1.98%
+	
+$419.45
+	
+$0
+	
+$67.49K
+	
+$1.65K
+	
+$101.07K
+	
+$10.35K
+	
+$269.10K
+	
+$196.39K
+
+
+10
+	
+BNB
+	
+$581.75
+	
+-1.84%
+	
+$7.35K
+	
+$557.13
+	
+$11.23K
+	
+$8.25K
+	
+$655.69K
+	
+$78.31K
+	
+$753.51K
+	
+$80.38K
+
+
+11
+	
+SOXL
+	
+$51.01
+	
++0.02%
+	
+$62.68K
+	
+$49.16K
+	
+$243.44K
+	
+$333.77K
+	
+$1.28M
+	
+$867.88K
+	
+$5.36M
+	
+$2.14M
+
+
+12
+	
+XAUT
+	
+$3704.06
+	
+-2.12%
+	
+$272.00K
+	
+$11.88K
+	
+$272.01K
+	
+$13.03K
+	
+$706.62K
+	
+$32.49K
+	
+$1.04M
+	
+$35.02K
+
+
+13
+	
+DOGE
+	
+$0.05867
+	
+-1.21%
+	
+$25.38K
+	
+$356.15
+	
+$58.47K
+	
+$43.59K
+	
+$812.98K
+	
+$88.31K
+	
+$1.09M
+	
+$91.44K
+
+
+14
+	
+NEAR
+	
+$3.367
+	
+-0.62%
+	
+$7.83K
+	
+$229.38K
+	
+$211.07K
+	
+$235.95K
+	
+$749.38K
+	
+$671.01K
+	
+$1.14M
+	
+$995.01K
+
+
+15
+	
+SNDK
+	
+$788.4
+	
+-3.13%
+	
+$135.46K
+	
+$11.71K
+	
+$257.11K
+	
+$140.66K
+	
+$1.63M
+	
+$672.32K
+	
+$5.08M
+	
+$1.80M
+
+
+16
+	
+XAG
+	
+$44.96
+	
+-2.60%
+	
+$1.10M
+	
+$12.68K
+	
+$1.21M
+	
+$54.64K
+	
+$2.69M
+	
+$139.19K
+	
+$7.05M
+	
+$343.83K
+
+
+17
+	
+MU
+	
+$719.07
+	
+-0.82%
+	
+$2.03K
+	
+$128.59K
+	
+$24.23K
+	
+$129.28K
+	
+$213.45K
+	
+$220.79K
+	
+$751.97K
+	
+$299.61K
+
+
+18
+	
+GOOGL
+	
+$285.81
+	
++1.25%
+	
+$304.76
+	
+$1.43K
+	
+$1.62K
+	
+$4.42K
+	
+$118.83K
+	
+$4.42K
+	
+$155.25K
+	
+$4.87K
+
+
+19
+	
+SKHYNIX
+	
+$862.38
+	
++1.06%
+	
+$684.99
+	
+$14.20K
+	
+$27.54K
+	
+$28.79K
+	
+$128.15K
+	
+$33.56K
+	
+$656.90K
+	
+$67.22K
+
+
+20
+	
+CL
+	
+$82.04
+	
+-2.21%
+	
+$390.41K
+	
+$716.19
+	
+$390.54K
+	
+$29.67K
+	
+$946.39K
+	
+$46.28K
+	
+$1.59M
+	
+$100.98K
+1
+2
+3
+50
+Explore coin liquidations
+BTC
+Bitcoin · Liquidation details
+↗
+ETH
+Ethereum · Liquidation details
+↗
+SOL
+Solana · Liquidation details
+↗
+XRP
+XRP · Liquidation details
+↗
+DOGE
+Dogecoin · Liquidation details
+↗
+BNB
+BNB · Liquidation details
+↗
+S
+SUI
+Sui · Liquidation details
+↗
+A
+ADA
+Cardano · Liquidation details
+↗
+L
+LINK
+Chainlink · Liquidation details
+↗
+A
+AVAX
+Avalanche · Liquidation details
+↗
+
+What Is Crypto Liquidation? 
+ 
+
+Crypto liquidation refers to the process of forcibly closing a trader's positions in the cryptocurrency market. It occurs when a trader's margin account can no longer support their open positions due to significant losses or a lack of sufficient margin to meet the maintenance requirements.
+
+When a trader's account falls below the required margin level, the exchange or brokerage platform may initiate the liquidation process. This means that the trader's positions will be forcibly closed at the market price to cover losses and outstanding debts.
+
+The liquidation process aims to protect both the trader and the exchange from further losses. By closing the positions, it helps ensure that the trader does not accumulate more debt and that the exchange can recover the owed funds. The liquidation can happen automatically or be triggered by reaching predetermined margin thresholds set by the exchange.
+
+It's important to note that crypto liquidation can result in significant financial losses for the trader. Therefore, it's crucial for traders to manage their risk effectively, monitor their margin levels, and employ risk management strategies to avoid or mitigate the possibility of liquidation.
+
+What is Rekt in crypto？
+
+In the context of cryptocurrency, "Rekt" can be referred to as "liquidation" in professional terms.
+
+"Rekt" is a slang term commonly used in the cryptocurrency community to describe a situation where a trader or investor suffers significant losses or gets "wrecked" financially. It is derived from the word "wrecked" and is used to express the idea of someone being ruined or destroyed due to their poor trading decisions or unfortunate market movements.
+
+When someone says they got "Rekt" in crypto, it typically means that they experienced a substantial loss in their cryptocurrency investments or trades. It is often used humorously or as a way to empathize with others who have faced similar losses in the volatile and unpredictable crypto market.
+
+Data Source and Notes
+
+Data is aggregated from public channels and official APIs of major exchanges.
+Since April 24, 2021, Binance has limited its liquidation data push frequency to a maximum of one update per second.
+Since September 2021, OKX (formerly OKEx) has also adjusted its liquidation data push frequency to a maximum of one update per second.
+As a result, during periods of extreme market volatility, liquidation data from these exchanges may show second-level aggregation or slight delays.
+
+This change originates from rate limitations on the exchange side. CoinGlass has accordingly optimized its data collection and processing logic to ensure that users can still access real-time liquidation orders and historical data through our developer APIs.
+
+Developer APIs
+
+Real-time Liquidation Orders: 👉 CoinGlass Liquidation Orders API Documentation — Retrieve the latest liquidation order data (including exchange, symbol, direction, amount, and other real-time information), as well as single large-scale liquidations and anomaly alerts.
+
+Historical Liquidation Data: 👉 CoinGlass Liquidation History API Documentation — Query liquidation records within a specified time range and access up to five years of historical liquidation data.
+
+About
+
+About Us
+Contact Us
+Disclaimer
+Terms of Use
+Privacy Policy
+
+Products
+
+Stocks
+Legend
+APP
+API
+Chart
+Bitcoin On-chain Metrics
+
+More
+
+Learning Center
+Alerts
+Cookie Preferences
+
+Community
+
+X(Twitter)
+Telegram
+© 2026 CoinGlass, all rights reserved
