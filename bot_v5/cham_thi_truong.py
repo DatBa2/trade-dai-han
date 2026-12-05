@@ -28,7 +28,8 @@ Thước phụ (hàng H4, chỉ làm khi ≥ 80% hàng H4 TĂNG/GIẢM parse s�
 Đích, mốc sai = số đầu tiên sau "trên/dưới" ở cột "View sai khi" (GIẢM ↔ trên, TĂNG ↔ dưới). ĐÚNG = râu 15m chạm đích trước
 khi có nến H4 ĐÓNG qua mốc sai; SAI = ngược lại; còn lại CHƯA RÕ; quét ≤ 14 ngày sau phát hành; giá vào đã qua đích → ĐÃ QUA
 (không tính). Số viết tay ("69.337", "2.327,3", "87.610" của OKB) đọc theo cách gần giá vào nhất.
-Lệnh theo plan (cách cầm lệnh của user, DESIGN.md "Cách cầm lệnh khi chấm lệnh"): dòng "Chỗ VÀO: … · Chỗ TRÁNH: …" trong
+Lệnh theo plan (cách cầm lệnh của user, DESIGN.md "Cách cầm lệnh khi chấm lệnh") — 3 luật báo cạnh nhau:
+LUẬT A — "mép gần, TP đích H4": dòng "Chỗ VÀO: … · Chỗ TRÁNH: …" trong
 mục Tóm tắt → các vùng = khoảng a–b, hoặc một số đứng ngay sau SHORT/LONG (bỏ giờ, ngày, "phần/nấc N", "trên/dưới X");
 chiều của vùng = chữ SHORT/LONG gần nhất đứng trước nó. Lệnh = vùng ĐẦU TIÊN bị râu 15m (mở ≥ gio_phat_hanh) chạm mép gần
 (SHORT: high ≥ mép dưới; LONG: low ≤ mép trên) trong ≤ 7 ngày, giá vào = mép gần; không chạm → KHÔNG KHỚP (chưa hết 7
@@ -40,6 +41,19 @@ riêng): H4 PHÂN VÂN, thiếu giá phát hành, không có dòng / không có 
 (coi như parse sai), chỉ có vùng ngược chiều H4, vùng chạm đầu tiên ngược chiều H4, đích / mốc sai H4 không parse được,
 đích H4 sai phía giá vào. Mốc trên CÙNG tập (plan đã ngã ngũ TP / CẮT / KHÔNG KHỚP + đã qua 72h): (a) vào thẳng theo
 hướng H4 ở giá phát hành giữ 72h (= "Bot" của thước chính), (b) luôn GIẢM 72h.
+LUẬT B — "khớp thật" (bỏ khớp ảo của A ở mức giá không còn trên thị trường): như A, chỉ khác cách khớp, xét từng vùng
+theo giá phát hành (= giá vào của thước chính): giá phát hành TRONG vùng (tính cả mép) → khớp ngay ở GIÁ PHÁT HÀNH, lúc
+gio_phat_hanh (TP xét từ nến 15m mở ≥ gio_phat_hanh, cắt xét nến H4 đóng ≥ gio_phat_hanh); giá phát hành đã Ở BÊN KIA vùng
+(SHORT: trên mép trên; LONG: dưới mép dưới) → vùng ĐÃ QUA, bỏ hẳn, các lý do loại của A xét trên các vùng còn lại; không
+còn vùng nào → loại "mọi vùng đã qua lúc phát hành" (đếm riêng); giá chưa tới vùng → như A (râu chạm mép gần, vào ở mép gần).
+B + CHỐT THEO NẤC (sổ tay người đó: chốt từng phần theo nấc đích, chỉ gồng khi SL đã về entry, về entry thì cắt hoà):
+lệnh khớp theo B chia hai nửa. Nửa 1 TP ở TP1 = mép gần đích H4. Nửa 2 TP ở TP2 = mép gần vùng đầu tiên ở cột Đích hàng
+D1 (cùng cách đọc với đích H4), chỉ khi hàng D1 cùng hướng H4 VÀ TP2 xa hơn TP1 theo chiều lệnh; không thoả → nửa 2 cũng
+chốt ở TP1 ("không có nấc 2", kết quả = B). Trước khi TP1 chạm: cắt cả lệnh như A. Sau khi TP1 chạm (nến 15m chạm TP1 đóng
+lúc t): TP2 xét từ nến 15m mở ≥ t; mốc cắt nửa 2 dời về GIÁ VÀO, theo nến đóng — nến H4 đầu tiên có giờ đóng ≥ t mà ĐÓNG
+qua giá vào (SHORT: trên; LONG: dưới) → HOÀ VỐN, ra ở giá đóng của nó (nến H4 đóng trước t không dùng); TP2 trước nếu nến
+15m chạm TP2 đóng ≤ giờ đóng nến H4 đó. Hết 14 ngày từ lúc khớp mà nửa 2 chưa thoát → ĐANG MỞ (tạm theo close 15m cuối,
+báo riêng). Lãi lệnh = trung bình cộng lãi hai nửa, mỗi nửa trừ phí 0,1%.
 Theo dõi mốc sai: nhận định mới nhất mỗi mã, mốc ở cột "View sai khi" của H4 / D1 / W1; nến đúng khung (4H / 1D / 1W) đóng
 SAU gio_phat_hanh tới nến đã đóng mới nhất → CÒN NGUYÊN hoặc ĐÃ BỊ ĐÓNG QUA (nến đầu tiên).
 """
@@ -67,10 +81,13 @@ LECH_VUNG = 0.4             # vùng Chỗ VÀO cách giá phát hành quá mức
 KHUNG = ("H4", "D1", "W1")
 KHUNG_NEN = {"H4": "4H", "D1": "1D", "W1": "1W"}
 TEN_HUONG = {"TANG": "TĂNG", "GIAM": "GIẢM", "PV": "PHÂN VÂN"}
-TT_LENH = ("TP", "CẮT", "ĐANG MỞ", "KHÔNG KHỚP", "CHỜ KHỚP")
+TT_LENH = ("TP", "CẮT", "HOÀ VỐN", "ĐANG MỞ", "KHÔNG KHỚP", "CHỜ KHỚP")
+DONG_LENH = ("TP", "CẮT", "HOÀ VỐN")
+LUAT = {"lenh": "A", "lenh_B": "B", "lenh_N": "B + chốt theo nấc"}
 LOAI_PARSE = ("không parse được Chỗ VÀO", "vùng cách giá phát hành > 40% (coi như parse sai)")
+LOAI_QUA = "mọi vùng đã qua lúc phát hành"
 LY_DO_LOAI = ("H4 PHÂN VÂN", "thiếu giá phát hành", "không có dòng Chỗ VÀO", "Chỗ VÀO không có vùng") + LOAI_PARSE + (
-    "chỉ có vùng ngược chiều H4", "vùng chạm đầu tiên ngược chiều H4", "đích / mốc sai H4 không parse được",
+    LOAI_QUA, "chỉ có vùng ngược chiều H4", "vùng chạm đầu tiên ngược chiều H4", "đích / mốc sai H4 không parse được",
     "đích H4 sai phía giá vào")
 
 MAU_TEN = re.compile(r"^(\d{4}-\d{2}-\d{2})_([A-Z0-9]+)(?:_(\d+))?\.md$")
@@ -186,8 +203,8 @@ def doc_nhan_dinh(ten, van):
     if huong["H4"] is None:
         return None, f"hướng H4 không nhận ra: «{o_cua('H4', 'huong')}»"
     return {"tep": ten, "ma": m[2], "gio_cat": gio_cat, "gio_ph": gio_ph, "gia_dong": gia_dong, "huong": huong,
-            "dich_H4": o_cua("H4", "dich"), "sai_H4": o_cua("H4", "sai"), "sai": {k: o_cua(k, "sai") for k in KHUNG},
-            "cho_vao": cho_vao}, None
+            "dich_H4": o_cua("H4", "dich"), "dich_D1": o_cua("D1", "dich"), "sai_H4": o_cua("H4", "sai"),
+            "sai": {k: o_cua(k, "sai") for k in KHUNG}, "cho_vao": cho_vao}, None
 
 
 def doc_thu_muc():
@@ -236,14 +253,21 @@ def doc_moc(huong, o_sai):
     return m[2], bool(m[3])
 
 
-def doc_dich_moc(huong, o_dich, o_sai):
-    """([(tok, k)] của vùng đích, (tok, k) mốc sai) nếu parse sạch, ngược lại None — chưa quy ra số (cần giá tham chiếu)."""
-    moc = doc_moc(huong, o_sai)
+def doc_dich(o_dich):
+    """[(tok, k)] của vùng đầu tiên ở ô Đích, None nếu không có số."""
     v = MAU_VUNG.search(o_dich) if o_dich else None
-    if not v or not moc:
+    if not v:
         return None
     k = bool(v[2] or v[4])
-    return [(v[1], k)] + ([(v[3], k)] if v[3] else []), moc
+    return [(v[1], k)] + ([(v[3], k)] if v[3] else [])
+
+
+def doc_dich_moc(huong, o_dich, o_sai):
+    """([(tok, k)] của vùng đích, (tok, k) mốc sai) nếu parse sạch, ngược lại None — chưa quy ra số (cần giá tham chiếu)."""
+    moc, dich = doc_moc(huong, o_sai), doc_dich(o_dich)
+    if not dich or not moc:
+        return None
+    return dich, moc
 
 
 def doc_cho_vao(s, ref):
@@ -338,9 +362,18 @@ def sai_phia(chieu, vao, tp):
     return tp >= vao if chieu == "SHORT" else tp <= vao
 
 
-def khop_lenh(vung, gio_ph, nen15):
+def da_qua(c, lo, hi, gia):
+    return gia > hi if c == "SHORT" else gia < lo
+
+
+def khop_lenh(vung, gio_ph, nen15, gia_ph=None):
     """(chỉ số vùng, giá vào = mép gần, giờ đóng nến 15m khớp) của vùng đầu tiên bị râu chạm trong 7 ngày; None×3 nếu không.
-    Một nến chạm nhiều vùng → vùng có mép gần sát giá mở nến nhất."""
+    Một nến chạm nhiều vùng → vùng có mép gần sát giá mở nến nhất. Có gia_ph (luật B): vùng chứa gia_ph khớp ngay ở gia_ph,
+    lúc gio_ph (nhiều vùng chứa → mép gần sát gia_ph nhất)."""
+    if gia_ph is not None:
+        trong = [(abs((lo if c == "SHORT" else hi) - gia_ph), i) for i, (c, lo, hi) in enumerate(vung) if lo <= gia_ph <= hi]
+        if trong:
+            return min(trong)[1], gia_ph, gio_ph
     het = gio_ph + CHO_KHOP
     for n in nen15:
         if n.dong > het:
@@ -369,9 +402,24 @@ def thoat_lenh(chieu, vao, t_khop, tp, moc, nen15, nen4, bay_gio):
     return "ĐANG MỞ", cuoi.c, cuoi.dong
 
 
-def cham_lenh(p, nen15, nen4, bay_gio):
-    """Gắn p["lenh"]: "loai" = lý do loại (None nếu chấm được), "tt" = trạng thái lệnh theo plan Chỗ VÀO."""
-    l = p["lenh"] = {"loai": None, "chi_tiet": "", "tt": None, "vung_ds": [], "dich_som": None, "ghi_chu": []}
+def thoat_nua2(chieu, vao, t_khop, t_tp1, tp2, nen15, nen4, bay_gio):
+    """(TP / HOÀ VỐN / ĐANG MỞ, giá ra, giờ ra) của nửa lệnh còn lại sau khi nến 15m chạm TP1 đóng lúc t_tp1."""
+    het = min(t_khop + GIU_LENH, bay_gio)
+    t_tp2 = cham_tp(chieu, tp2, t_tp1, het, nen15)
+    hoa = next((n for n in nen4 if t_tp1 <= n.dong <= het and (n.c > vao if chieu == "SHORT" else n.c < vao)), None)
+    if t_tp2 is not None and (hoa is None or t_tp2 <= hoa.dong):
+        return "TP", tp2, t_tp2
+    if hoa is not None:
+        return "HOÀ VỐN", hoa.c, hoa.dong
+    cuoi = nen15[bisect.bisect_right([n.dong for n in nen15], het) - 1]
+    return "ĐANG MỞ", cuoi.c, cuoi.dong
+
+
+def cham_lenh(p, nen15, nen4, bay_gio, that=False):
+    """Gắn p["lenh"] (luật A) hoặc p["lenh_B"] (that=True, luật B khớp thật): "loai" = lý do loại (None nếu chấm được),
+    "tt" = trạng thái lệnh theo plan Chỗ VÀO."""
+    l = p["lenh_B" if that else "lenh"] = {"loai": None, "chi_tiet": "", "tt": None, "vung_ds": [], "dich_som": None,
+                                           "ghi_chu": []}
 
     def loai(ly_do, chi_tiet=""):
         l["loai"], l["chi_tiet"] = ly_do, chi_tiet
@@ -384,6 +432,14 @@ def cham_lenh(p, nen15, nen4, bay_gio):
     vung, ly_do = doc_cho_vao(p["cho_vao"], p["vao"])
     if vung is None:
         return loai(*ly_do)
+    if that:
+        qua = [v for v in vung if da_qua(*v, p["vao"])]
+        vung = [v for v in vung if not da_qua(*v, p["vao"])]
+        if qua:
+            ds_qua = ", ".join(f"{c} {lo:g}–{hi:g}" for c, lo, hi in qua) + f" (giá phát hành {p['vao']:g})"
+            if not vung:
+                return loai(LOAI_QUA, ds_qua)
+            l["ghi_chu"].append("bỏ vùng đã qua " + ds_qua)
     l["vung_ds"] = vung
     chieu = "SHORT" if h4 == "GIAM" else "LONG"
     if all(c != chieu for c, _, _ in vung):
@@ -391,9 +447,13 @@ def cham_lenh(p, nen15, nen4, bay_gio):
     if p["dich"] is None or p["moc"] is None:
         return loai("đích / mốc sai H4 không parse được")
     tp, moc = p["dich"], p["moc"]
-    if all(sai_phia(c, lo if c == "SHORT" else hi, tp) for c, lo, hi in vung if c == chieu):
+
+    def vao_du_kien(c, lo, hi):
+        return p["vao"] if that and lo <= p["vao"] <= hi else lo if c == "SHORT" else hi
+
+    if all(sai_phia(c, vao_du_kien(c, lo, hi), tp) for c, lo, hi in vung if c == chieu):
         return loai("đích H4 sai phía giá vào", f"mọi vùng {chieu} đều ở phía sai của đích {tp:g}")
-    i, vao, t_khop = khop_lenh(vung, p["gio_ph"], nen15)
+    i, vao, t_khop = khop_lenh(vung, p["gio_ph"], nen15, p["vao"] if that else None)
     if i is None:
         l["tt"] = "KHÔNG KHỚP" if p["gio_ph"] + CHO_KHOP <= bay_gio else "CHỜ KHỚP"
         l["dich_som"] = cham_tp(chieu, tp, p["gio_ph"], p["gio_ph"] + CHO_KHOP, nen15)
@@ -406,10 +466,44 @@ def cham_lenh(p, nen15, nen4, bay_gio):
     tt, ra, t_ra = thoat_lenh(c, vao, t_khop, tp, moc, nen15, nen4, bay_gio)
     l.update(tt=tt, chieu=c, vung=(lo, hi), vao=vao, t_khop=t_khop, ra=ra, t_ra=t_ra,
              lai=ket_qua("GIAM" if c == "SHORT" else "TANG", vao, ra)[1], het_14=t_khop + GIU_LENH <= bay_gio)
-    if (p["vao"] >= lo) if c == "SHORT" else (p["vao"] <= hi):
+    if that and lo <= p["vao"] <= hi:
+        l["ghi_chu"].append("giá phát hành trong vùng → khớp ngay ở giá phát hành")
+    elif not that and ((p["vao"] >= lo) if c == "SHORT" else (p["vao"] <= hi)):
         l["ghi_chu"].append("giá phát hành đã chạm vùng → khớp ngay ở mép gần")
     if (vao >= moc) if c == "SHORT" else (vao <= moc):
         l["ghi_chu"].append(f"vào ở phía sai của mốc sai H4 {moc:g}")
+
+
+def tp_nac2(p, chieu, tp1):
+    """(TP2 = mép gần vùng đích D1, None) hoặc (None, vì sao không có nấc 2)."""
+    d1 = p["huong"]["D1"]
+    if d1 != p["huong"]["H4"]:
+        return None, f"D1 {TEN_HUONG[d1]} không cùng hướng H4" if d1 else "không có hướng D1"
+    dich = doc_dich(p.get("dich_D1"))
+    if not dich:
+        return None, f"đích D1 không parse được: «{p.get('dich_D1') or ''}»"
+    canh = [gia_so(tok, k, p["vao"]) for tok, k in dich]
+    tp2 = max(canh) if chieu == "SHORT" else min(canh)
+    if (tp2 >= tp1) if chieu == "SHORT" else (tp2 <= tp1):
+        return None, f"đích D1 {tp2:g} không xa hơn TP1 {tp1:g}"
+    return tp2, None
+
+
+def cham_nac(p, nen15, nen4, bay_gio):
+    """Gắn p["lenh_N"]: lệnh luật B chia hai nửa — nửa 1 chốt ở TP1 (đích H4), nửa 2 ở TP2 (đích D1) hoặc hoà vốn."""
+    b = p["lenh_B"]
+    l = p["lenh_N"] = dict(b, ghi_chu=list(b["ghi_chu"]))
+    if "vao" not in b:
+        return
+    tp2, vi_sao = tp_nac2(p, b["chieu"], p["dich"])
+    nua = [(b["tt"], b["ra"], b["t_ra"])] * 2
+    if tp2 is None:
+        l["ghi_chu"].append(f"không có nấc 2 ({vi_sao})")
+    elif b["tt"] == "TP":
+        nua[1] = thoat_nua2(b["chieu"], b["vao"], b["t_khop"], b["t_ra"], tp2, nen15, nen4, bay_gio)
+    huong = "GIAM" if b["chieu"] == "SHORT" else "TANG"
+    l.update(tp2=tp2, nua=nua, tt=nua[1][0] if nua[0][0] == "TP" else nua[0][0], ra=nua[1][1], t_ra=nua[1][2],
+             lai=sum(ket_qua(huong, b["vao"], r)[1] for _, r, _ in nua) / 2)
 
 
 def cham(p, nen15, nen4, bay_gio, loi_tai):
@@ -427,6 +521,8 @@ def cham(p, nen15, nen4, bay_gio, loi_tai):
         p["moc"] = gia_so(*dm[1], p["vao"])
         p["phu"] = cham_phu(p["huong"]["H4"], p["dich"], p["moc"], p["vao"], p["gio_ph"], nen15, nen4, bay_gio)
     cham_lenh(p, nen15, nen4, bay_gio)
+    cham_lenh(p, nen15, nen4, bay_gio, that=True)
+    cham_nac(p, nen15, nen4, bay_gio)
 
 
 # ---------------- tổng hợp ----------------
@@ -521,117 +617,246 @@ def ngay(p):
     return NG.s_vn(p["gio_ph"])[:10]
 
 
-def mau_lenh(nhom):
-    """Tập so của plan (đã ngã ngũ TP / CẮT / KHÔNG KHỚP + đã qua 72h) và lãi từng chiến lược trên đúng tập đó."""
-    tap = [p for p in nhom if p["lenh"]["tt"] in ("TP", "CẮT", "KHÔNG KHỚP") and p["trang_thai"] == "ĐÃ CHẤM"]
-    dong = [p for p in tap if p["lenh"]["tt"] != "KHÔNG KHỚP"]
+def mau_lenh(nhom, k="lenh"):
+    """Tập so của plan (đã ngã ngũ TP / CẮT / HOÀ VỐN / KHÔNG KHỚP + đã qua 72h) và lãi từng chiến lược trên đúng tập đó."""
+    tap = [p for p in nhom if p[k]["tt"] in DONG_LENH + ("KHÔNG KHỚP",) and p["trang_thai"] == "ĐÃ CHẤM"]
+    dong = [p for p in tap if p[k]["tt"] != "KHÔNG KHỚP"]
 
     def giu(ds_, huong):
         return [ket_qua(huong(p), p["vao"], p["ra"])[1] for p in ds_]
 
     h4, giam = (lambda p: p["huong"]["H4"]), (lambda p: "GIAM")
-    return [("Plan (TP / cắt nến H4 đóng qua mốc sai)", len(tap), [p["lenh"]["lai"] for p in dong]),
+    ten = {"lenh": "Plan (TP / cắt nến H4 đóng qua mốc sai)", "lenh_B": "Plan B (khớp thật; TP / cắt)",
+           "lenh_N": "Plan B + nấc (TP1 · TP2 / hoà vốn / cắt)"}[k]
+    return [(ten, len(tap), [p[k]["lai"] for p in dong]),
             ("(a) Vào thẳng theo H4 ở giá phát hành, giữ 72h", len(tap), giu(tap, h4)),
             ("(b) Luôn GIẢM, giữ 72h", len(tap), giu(tap, giam)),
             ("(a) chỉ trên nhận định plan có lệnh đã đóng", len(dong), giu(dong, h4)),
             ("(b) chỉ trên nhận định plan có lệnh đã đóng", len(dong), giu(dong, giam))]
 
 
-def in_lenh(ds):
-    cd = [p for p in ds if not p["lenh"]["loai"]]
-    bi_loai = [p for p in ds if p["lenh"]["loai"]]
-    print("\n## Lệnh theo plan — vùng Chỗ VÀO cùng chiều H4, TP = mép gần đích H4, cắt ở giá đóng nến H4 qua mốc sai"
-          " (không SL)\n")
-    print(f"Trong phạm vi {len(ds)} nhận định: plan chấm được {len(cd)} · loại {len(bi_loai)}. Khớp = râu 15m chạm mép gần"
-          " của vùng đầu tiên trong ≤ 7 ngày; quét TP / cắt ≤ 14 ngày từ lúc khớp; phí khứ hồi 0,1%.\n")
+def a72(p):
+    return ph_dau(ket_qua(p["huong"]["H4"], p["vao"], p["ra"])[1]) + "%" if p["trang_thai"] == "ĐÃ CHẤM" else \
+        p["trang_thai"].lower()
+
+
+def o_lenh(l):
+    if l["loai"]:
+        return f"loại: {l['loai']}"
+    if "vao" not in l:
+        return l["tt"]
+    return (f"{l['chieu']} {l['vung'][0]:g}–{l['vung'][1]:g} · vào {l['vao']:g} lúc {NG.s_vn(l['t_khop'])} → {l['tt']}"
+            f" {l['ra']:g}")
+
+
+def o_lai(l):
+    return ph_dau(l["lai"]) + "%" + (" (tạm)" if l["tt"] == "ĐANG MỞ" else "") if "vao" in l and not l["loai"] else "—"
+
+
+def in_lenh(ds, k="lenh"):
+    cd = [p for p in ds if not p[k]["loai"]]
+    bi_loai = [p for p in ds if p[k]["loai"]]
+    nac = k == "lenh_N"
+    if k == "lenh":
+        print("\n## Lệnh theo plan — luật A (mép gần, TP đích H4): vùng Chỗ VÀO cùng chiều H4, TP = mép gần đích H4, cắt"
+              " ở giá đóng nến H4 qua mốc sai (không SL)\n")
+        print(f"Trong phạm vi {len(ds)} nhận định: plan chấm được {len(cd)} · loại {len(bi_loai)}. Khớp = râu 15m chạm mép"
+              " gần của vùng đầu tiên trong ≤ 7 ngày; quét TP / cắt ≤ 14 ngày từ lúc khớp; phí khứ hồi 0,1%.\n")
+    elif k == "lenh_B":
+        print("\n## Lệnh theo plan — luật B (khớp thật, TP hết ở đích H4)\n")
+        print(f"Trong phạm vi {len(ds)} nhận định: plan chấm được {len(cd)} · loại {len(bi_loai)}. Như luật A, chỉ khác"
+              " cách khớp: giá phát hành TRONG vùng → khớp ngay ở giá phát hành; giá phát hành đã QUA vùng (SHORT: trên mép"
+              " trên; LONG: dưới mép dưới) → bỏ vùng đó; chưa tới vùng → râu 15m chạm mép gần, vào ở mép gần.\n")
+    else:
+        print("\n## Lệnh theo plan — luật B + chốt theo nấc\n")
+        print(f"Trong phạm vi {len(ds)} nhận định: plan chấm được {len(cd)} · loại {len(bi_loai)} (khớp như luật B). Nửa 1"
+              " chốt ở TP1 = mép gần đích H4; nửa 2 ở TP2 = mép gần đích D1 (chỉ khi D1 cùng hướng H4 và TP2 xa hơn TP1,"
+              " không thì cũng chốt ở TP1). Chưa chạm TP1: cắt cả lệnh ở giá đóng nến H4 qua mốc sai H4. Đã chạm TP1: nửa 2"
+              " thoát ở giá đóng của nến H4 đầu tiên (đóng từ lúc chạm TP1) ĐÓNG qua giá vào = HOÀ VỐN. Lãi lệnh = trung"
+              " bình hai nửa, mỗi nửa trừ phí 0,1%.\n")
     lat = [("Tất cả", cd), (f"Trước {NGAY_KHOA}", [p for p in cd if ngay(p) < NGAY_KHOA]),
            (f"Từ {NGAY_KHOA}", [p for p in cd if ngay(p) >= NGAY_KHOA]), ("Không chồng lấn 72h", khong_chong_lan(cd))]
-    print("| Lát cắt | n chấm được | Khớp | TP | Cắt | Đang mở | Không khớp | Chờ khớp (chưa hết 7 ngày) | Tỉ lệ khớp"
-          " | Lệnh đã đóng | Lãi > 0 | Tổng lãi đã chốt | Lãi TB/lệnh đóng |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    tt_dong = DONG_LENH if nac else ("TP", "CẮT")
+    print("| Lát cắt | n chấm được | Khớp | TP | Cắt | " + ("Hoà vốn | " if nac else "") + "Đang mở | Không khớp"
+          " | Chờ khớp (chưa hết 7 ngày) | Tỉ lệ khớp | Lệnh đã đóng | Lãi > 0 | Tổng lãi đã chốt | Lãi TB/lệnh đóng |")
+    print("|" + "---|" * (14 if nac else 13))
     for ten, nhom in lat:
-        c = {k: sum(p["lenh"]["tt"] == k for p in nhom) for k in TT_LENH}
-        khop = c["TP"] + c["CẮT"] + c["ĐANG MỞ"]
-        lai = [p["lenh"]["lai"] for p in nhom if p["lenh"]["tt"] in ("TP", "CẮT")]
+        c = {t: sum(p[k]["tt"] == t for p in nhom) for t in TT_LENH}
+        khop = sum(c[t] for t in tt_dong) + c["ĐANG MỞ"]
+        lai = [p[k]["lai"] for p in nhom if p[k]["tt"] in tt_dong]
         ti = f"{khop}/{khop + c['KHÔNG KHỚP']} = {ph(100 * khop / (khop + c['KHÔNG KHỚP']))}%" if khop + c["KHÔNG KHỚP"] \
             else "—"
         so = [len(lai), sum(x > 0 for x in lai), ph_dau(sum(lai), 1) + "%", ph_dau(sum(lai) / len(lai)) + "%"] if lai \
             else [0, "—", "—", "—"]
-        print(f"| {ten} | {len(nhom)} | {khop} | {c['TP']} | {c['CẮT']} | {c['ĐANG MỞ']} | {c['KHÔNG KHỚP']}"
-              f" | {c['CHỜ KHỚP']} | {ti} | " + " | ".join(map(str, so)) + " |")
+        print(f"| {ten} | {len(nhom)} | {khop} | {c['TP']} | {c['CẮT']} | " + (f"{c['HOÀ VỐN']} | " if nac else "")
+              + f"{c['ĐANG MỞ']} | {c['KHÔNG KHỚP']} | {c['CHỜ KHỚP']} | {ti} | " + " | ".join(map(str, so)) + " |")
 
-    print("\nSo với mốc trên CÙNG tập: nhận định plan đã ngã ngũ (TP / CẮT / KHÔNG KHỚP) và đã qua 72h. KHÔNG KHỚP = plan"
-          " không vào lệnh (0%) trong khi (a) / (b) vẫn vào.\n")
+    print("\nSo với mốc trên CÙNG tập: nhận định plan đã ngã ngũ (TP / CẮT / " + ("HOÀ VỐN / " if nac else "")
+          + "KHÔNG KHỚP) và đã qua 72h. KHÔNG KHỚP = plan không vào lệnh (0%) trong khi (a) / (b) vẫn vào.\n")
     print("| Lát cắt | Chiến lược | n nhận định | n lệnh | Lãi > 0 | Tổng lãi | Lãi TB/lệnh |")
     print("|---|---|---|---|---|---|---|")
     for ten, nhom in lat:
-        for ten_cl, n_nd, lai in mau_lenh(nhom):
+        for ten_cl, n_nd, lai in mau_lenh(nhom, k):
             so = [len(lai), sum(x > 0 for x in lai), ph_dau(sum(lai), 1) + "%", ph_dau(sum(lai) / len(lai)) + "%"] \
                 if lai else [0, "—", "—", "—"]
             print(f"| {ten} | {ten_cl} | {n_nd} | " + " | ".join(map(str, so)) + " |")
     print()
+    nhan = {"lenh": "plan", "lenh_B": "plan B", "lenh_N": "plan B + nấc"}[k]
     for ten, nhom in (lat[0], lat[3]):
-        (_, n_nd, lp), (_, _, la), (_, _, lb) = mau_lenh(nhom)[:3]
+        (_, n_nd, lp), (_, _, la), (_, _, lb) = mau_lenh(nhom, k)[:3]
         if not n_nd:
-            print(f"- Kết luận (plan, {ten.lower()}): chưa có nhận định nào đã ngã ngũ.")
+            print(f"- Kết luận ({nhan}, {ten.lower()}): chưa có nhận định nào đã ngã ngũ.")
             continue
         sp, sa, sb = sum(lp), sum(la), sum(lb)
-        print(f"- Kết luận (plan, {ten.lower()}): trên cùng {n_nd} nhận định, plan {ph_dau(sp, 1)}% / {len(lp)} lệnh —"
+        print(f"- Kết luận ({nhan}, {ten.lower()}): trên cùng {n_nd} nhận định, plan {ph_dau(sp, 1)}% / {len(lp)} lệnh —"
               f" {'HƠN' if sp > sa else 'THUA'} (a) {ph_dau(sa, 1)}% / {len(la)} lệnh,"
               f" {'HƠN' if sp > sb else 'THUA'} (b) {ph_dau(sb, 1)}% / {len(lb)} lệnh (tổng lãi; chưa kiểm định thống kê).")
 
-    print("\nLoại (mỗi nhận định một lý do, xét theo thứ tự):")
-    for ld in LY_DO_LOAI:
-        nhom = [p for p in bi_loai if p["lenh"]["loai"] == ld]
-        if not nhom:
-            continue
-        if ld in LOAI_PARSE:
-            print(f"- {ld}: {len(nhom)}")
-            for p in nhom:
-                ct = f" [{p['lenh']['chi_tiet']}]" if p["lenh"]["chi_tiet"] else ""
-                print(f"  - {p['tep']}{ct}: «{(p['cho_vao'] or '')[:120]}»")
-        else:
-            print(f"- {ld}: {len(nhom)} — " + ", ".join(
-                p["tep"] + (f" ({p['lenh']['chi_tiet']})" if p["lenh"]["chi_tiet"] else "") for p in nhom))
+    if nac:
+        print("\nLoại / không khớp / chờ khớp: như luật B (cùng cách khớp).")
+    else:
+        print("\nLoại (mỗi nhận định một lý do, xét theo thứ tự):")
+        for ld in LY_DO_LOAI:
+            nhom = [p for p in bi_loai if p[k]["loai"] == ld]
+            if not nhom:
+                continue
+            if ld in LOAI_PARSE + (LOAI_QUA,):
+                print(f"- {ld}: {len(nhom)}")
+                for p in nhom:
+                    ct = f" [{p[k]['chi_tiet']}]" if p[k]["chi_tiet"] else ""
+                    print(f"  - {p['tep']}{ct}: «{(p['cho_vao'] or '')[:120]}»")
+            else:
+                print(f"- {ld}: {len(nhom)} — " + ", ".join(
+                    p["tep"] + (f" ({p[k]['chi_tiet']})" if p[k]["chi_tiet"] else "") for p in nhom))
 
-    thang = [p for p in cd if p["lenh"]["tt"] in ("KHÔNG KHỚP", "CHỜ KHỚP") and p["lenh"]["dich_som"]]
-    print(f"\nKHÔNG KHỚP mà giá đi thẳng tới đích H4 (râu chạm mép gần đích trong 7 ngày chờ, không chạm vùng vào nào):"
-          f" {sum(p['lenh']['tt'] == 'KHÔNG KHỚP' for p in thang)}"
-          f" (+ {sum(p['lenh']['tt'] == 'CHỜ KHỚP' for p in thang)} chưa hết 7 ngày)")
-    for p in thang:
-        chieu = "SHORT" if p["huong"]["H4"] == "GIAM" else "LONG"
-        gan = min(((lo if c == "SHORT" else hi) for c, lo, hi in p["lenh"]["vung_ds"] if c == chieu),
-                  key=lambda x: abs(x - p["vao"]))
-        them = (" · đích đã qua lúc phát hành" if p["phu"] == "ĐÃ QUA" else "") + \
-            (" · CHỜ KHỚP (chưa hết 7 ngày)" if p["lenh"]["tt"] == "CHỜ KHỚP" else "")
-        print(f"- {p['tep']}: giá phát hành {p['vao']:g}, mép vùng {chieu} gần nhất {gan:g}"
-              f" ({ph_dau((gan / p['vao'] - 1) * 100, 1)}%), đích {p['dich']:g} chạm lúc"
-              f" {NG.s_vn(p['lenh']['dich_som'])}{them}")
+        thang = [p for p in cd if p[k]["tt"] in ("KHÔNG KHỚP", "CHỜ KHỚP") and p[k]["dich_som"]]
+        print(f"\nKHÔNG KHỚP mà giá đi thẳng tới đích H4 (râu chạm mép gần đích trong 7 ngày chờ, không chạm vùng vào nào):"
+              f" {sum(p[k]['tt'] == 'KHÔNG KHỚP' for p in thang)}"
+              f" (+ {sum(p[k]['tt'] == 'CHỜ KHỚP' for p in thang)} chưa hết 7 ngày)")
+        for p in thang:
+            chieu = "SHORT" if p["huong"]["H4"] == "GIAM" else "LONG"
+            gan = min(((lo if c == "SHORT" else hi) for c, lo, hi in p[k]["vung_ds"] if c == chieu),
+                      key=lambda x: abs(x - p["vao"]))
+            them = (" · đích đã qua lúc phát hành" if p["phu"] == "ĐÃ QUA" else "") + \
+                (" · CHỜ KHỚP (chưa hết 7 ngày)" if p[k]["tt"] == "CHỜ KHỚP" else "")
+            print(f"- {p['tep']}: giá phát hành {p['vao']:g}, mép vùng {chieu} gần nhất {gan:g}"
+                  f" ({ph_dau((gan / p['vao'] - 1) * 100, 1)}%), đích {p['dich']:g} chạm lúc"
+                  f" {NG.s_vn(p[k]['dich_som'])}{them}")
 
-    mo = [p for p in cd if p["lenh"]["tt"] == "ĐANG MỞ"]
+    mo = [p for p in cd if p[k]["tt"] == "ĐANG MỞ"]
     print(f"\nĐANG MỞ (lãi TẠM, không cộng vào tổng đã chốt): {len(mo)}")
     for p in mo:
-        l = p["lenh"]
-        print(f"- {p['tep']}: {l['chieu']} vào {l['vao']:g} lúc {NG.s_vn(l['t_khop'])}, close 15m {l['ra']:g} lúc"
+        l = p[k]
+        nua1 = f"nửa 1 TP {l['nua'][0][1]:g} lúc {NG.s_vn(l['nua'][0][2])}, nửa 2 " \
+            if nac and l["nua"][0][0] == "TP" else ""
+        print(f"- {p['tep']}: {l['chieu']} vào {l['vao']:g} lúc {NG.s_vn(l['t_khop'])}, {nua1}close 15m {l['ra']:g} lúc"
               f" {NG.s_vn(l['t_ra'])} → tạm {ph_dau(l['lai'])}% ({'hết' if l['het_14'] else 'chưa hết'} 14 ngày)")
 
-    print("\nChi tiết từng nhận định chấm được:\n")
-    print("| Tệp | Phát hành | H4 | Vùng khớp | Vào · lúc khớp | Kết quả | Ra · lúc | Lãi % | (a) 72h | Ghi chú |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
-    for p in sorted(cd, key=lambda p: (p["gio_ph"], p["tep"])):
-        l = p["lenh"]
-        a72 = ph_dau(ket_qua(p["huong"]["H4"], p["vao"], p["ra"])[1]) + "%" if p["trang_thai"] == "ĐÃ CHẤM" else \
-            p["trang_thai"].lower()
-        if "vao" in l:
-            o = [f"{l['chieu']} {l['vung'][0]:g}–{l['vung'][1]:g}", f"{l['vao']:g} · {NG.s_vn(l['t_khop'])}",
-                 l["tt"] + (" (tạm)" if l["tt"] == "ĐANG MỞ" else ""), f"{l['ra']:g} · {NG.s_vn(l['t_ra'])}",
-                 ph_dau(l["lai"]) + "%"]
-        else:
-            o = ["—", "—", l["tt"], "—", "—"]
-        gc = l["ghi_chu"] + ([f"đích chạm lúc {NG.s_vn(l['dich_som'])}"] if l["dich_som"] else []) + \
-            (["chạy bù"] if p["gio_ph"] - p["gio_cat"] > CHAY_BU else [])
-        print(f"| {p['tep']} | {NG.s_vn(p['gio_ph'])} | {TEN_HUONG[p['huong']['H4']]} | " + " | ".join(o)
-              + f" | {a72} | {'; '.join(gc) or '—'} |")
+    if k == "lenh":
+        print("\nChi tiết từng nhận định chấm được:\n")
+        print("| Tệp | Phát hành | H4 | Vùng khớp | Vào · lúc khớp | Kết quả | Ra · lúc | Lãi % | (a) 72h | Ghi chú |")
+        print("|---|---|---|---|---|---|---|---|---|---|")
+        for p in sorted(cd, key=lambda p: (p["gio_ph"], p["tep"])):
+            l = p["lenh"]
+            if "vao" in l:
+                o = [f"{l['chieu']} {l['vung'][0]:g}–{l['vung'][1]:g}", f"{l['vao']:g} · {NG.s_vn(l['t_khop'])}",
+                     l["tt"] + (" (tạm)" if l["tt"] == "ĐANG MỞ" else ""), f"{l['ra']:g} · {NG.s_vn(l['t_ra'])}",
+                     ph_dau(l["lai"]) + "%"]
+            else:
+                o = ["—", "—", l["tt"], "—", "—"]
+            gc = l["ghi_chu"] + ([f"đích chạm lúc {NG.s_vn(l['dich_som'])}"] if l["dich_som"] else []) + \
+                (["chạy bù"] if p["gio_ph"] - p["gio_cat"] > CHAY_BU else [])
+            print(f"| {p['tep']} | {NG.s_vn(p['gio_ph'])} | {TEN_HUONG[p['huong']['H4']]} | " + " | ".join(o)
+                  + f" | {a72(p)} | {'; '.join(gc) or '—'} |")
+    elif k == "lenh_B":
+        def tom(l):
+            return l["loai"], l["tt"], l.get("vao"), l.get("t_khop"), l.get("ra"), l.get("t_ra")
+
+        doi = [p for p in ds if tom(p["lenh"]) != tom(p["lenh_B"])]
+        print(f"\nĐổi kết quả so với luật A: {len(doi)} / {len(ds)} nhận định (còn lại giống hệt A: cùng loại / vùng / giá"
+              " vào / kết quả / giá ra).\n")
+        print("| Tệp | Phát hành | H4 | Luật A | Luật B | Lãi A → B | (a) 72h | Ghi chú B |")
+        print("|---|---|---|---|---|---|---|---|")
+        for p in sorted(doi, key=lambda p: (p["gio_ph"], p["tep"])):
+            la, lb = p["lenh"], p["lenh_B"]
+            gc = ([lb["chi_tiet"]] if lb["loai"] and lb["chi_tiet"] else []) + lb["ghi_chu"] + \
+                (["chạy bù"] if p["gio_ph"] - p["gio_cat"] > CHAY_BU else [])
+            print(f"| {p['tep']} | {NG.s_vn(p['gio_ph'])} | {TEN_HUONG[p['huong']['H4']]} | {o_lenh(la)} | {o_lenh(lb)}"
+                  f" | {o_lai(la)} → {o_lai(lb)} | {a72(p)} | {'; '.join(gc) or '—'} |")
+    else:
+        da_khop = [p for p in cd if "vao" in p[k]]
+        print("\nChi tiết từng lệnh đã khớp (luật B + chốt theo nấc):\n")
+        print("| Tệp | Phát hành | H4 | Vào · lúc khớp | TP1 · TP2 | Nửa 1 | Nửa 2 | Kết quả | Lãi lệnh % | Luật B % | (a) 72h"
+              " | Ghi chú |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for p in sorted(da_khop, key=lambda p: (p["gio_ph"], p["tep"])):
+            l = p[k]
+            nua = [f"{t}{' (tạm)' if t == 'ĐANG MỞ' else ''} {r:g} · {NG.s_vn(g)}" for t, r, g in l["nua"]]
+            tp2 = f"{l['tp2']:g}" if l["tp2"] is not None else "—"
+            gc = l["ghi_chu"] + (["chạy bù"] if p["gio_ph"] - p["gio_cat"] > CHAY_BU else [])
+            print(f"| {p['tep']} | {NG.s_vn(p['gio_ph'])} | {TEN_HUONG[p['huong']['H4']]} | {l['chieu']} {l['vao']:g} ·"
+                  f" {NG.s_vn(l['t_khop'])} | {p['dich']:g} · {tp2} | {nua[0]} | {nua[1]} | {l['tt']} | {o_lai(l)}"
+                  f" | {o_lai(p['lenh_B'])} | {a72(p)} | {'; '.join(gc) or '—'} |")
+
+
+def chenh(xs):
+    """(trung bình, nửa khoảng 1,96·SE) coi các phần tử độc lập."""
+    tb = sum(xs) / len(xs)
+    if len(xs) < 2:
+        return tb, math.inf
+    return tb, 1.96 * math.sqrt(sum((x - tb) ** 2 for x in xs) / (len(xs) - 1) / len(xs))
+
+
+def in_so_luat(ds):
+    def so(nhom, k):
+        tap = [p for p in nhom if p[k]["tt"] in DONG_LENH + ("KHÔNG KHỚP",) and p["trang_thai"] == "ĐÃ CHẤM"]
+        return ([p[k]["lai"] if p[k]["tt"] != "KHÔNG KHỚP" else 0.0 for p in tap],
+                [ket_qua(p["huong"]["H4"], p["vao"], p["ra"])[1] for p in tap],
+                [ket_qua("GIAM", p["vao"], p["ra"])[1] for p in tap])
+
+    def tb(xs):
+        return ph_dau(sum(xs) / len(xs)) + "%" if xs else "—"
+
+    print("\n## Lệnh theo plan — so 3 luật (mọi nhận định chấm được của từng luật; lãi % sau phí 0,1%)\n")
+    print("| Luật | n chấm được | Khớp | TP / cắt / hoà vốn / đang mở | Tổng lãi đã chốt | Lãi TB/lệnh | Lãi TB lệnh thắng"
+          " | Lỗ TB lệnh thua | Tập so (ngã ngũ + qua 72h): plan · (a) vào thẳng 72h · (b) luôn GIẢM 72h |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    kq = {}
+    for k, ten in LUAT.items():
+        cd = [p for p in ds if not p[k]["loai"]]
+        c = {t: sum(p[k]["tt"] == t for p in cd) for t in TT_LENH}
+        lai = [p[k]["lai"] for p in cd if p[k]["tt"] in DONG_LENH]
+        thang, thua = [x for x in lai if x > 0], [x for x in lai if x <= 0]
+        sp, sa, sb = so(cd, k)
+        kq[k] = (lai, (sp, sa, sb), so(khong_chong_lan(cd), k),
+                 sum(p[k]["tt"] in DONG_LENH for p in cd if ngay(p) >= NGAY_KHOA))
+        print(f"| {ten} | {len(cd)} | {sum(c[t] for t in DONG_LENH) + c['ĐANG MỞ']}"
+              f" | {c['TP']} / {c['CẮT']} / {c['HOÀ VỐN']} / {c['ĐANG MỞ']} | {ph_dau(sum(lai), 1)}% / {len(lai)} lệnh"
+              f" | {tb(lai)} | {tb(thang)} ({len(thang)} lệnh) | {tb(thua)} ({len(thua)} lệnh)"
+              f" | {len(sp)} nhận định: {ph_dau(sum(sp), 1)}% · {ph_dau(sum(sa), 1)}% · {ph_dau(sum(sb), 1)}% |")
+    print()
+    (la, _, _, _), (lb, _, _, _), (ln, _, _, _) = kq.values()
+    print(f"- Kết luận (3 luật): bỏ khớp ảo (A → B) tổng lãi đã chốt {ph_dau(sum(la), 1)}% / {len(la)} lệnh →"
+          f" {ph_dau(sum(lb), 1)}% / {len(lb)} lệnh (lãi TB/lệnh {tb(la)} → {tb(lb)}); thêm chốt theo nấc (B → B + nấc)"
+          f" → {ph_dau(sum(ln), 1)}% / {len(ln)} lệnh (lãi TB/lệnh {tb(ln)}).")
+    for k, ten in LUAT.items():
+        _, (sp, sa, sb), (kp, ka, kb), tu_khoa = kq[k]
+        if not sp:
+            print(f"- Luật {ten}: chưa có nhận định nào đã ngã ngũ.")
+            continue
+        da, ea = chenh([x - y for x, y in zip(sp, sa)])
+        db, eb = chenh([x - y for x, y in zip(sp, sb)])
+        xa, xb = (("chứa 0: chưa phân biệt được" if abs(d) <= e else f"không chứa 0: plan {'KÉM' if d < 0 else 'HƠN'}")
+                  for d, e in ((da, ea), (db, eb)))
+        kcl = (f"không chồng lấn 72h ({len(kp)} nhận định): plan {ph_dau(sum(kp), 1)}% · (a) {ph_dau(sum(ka), 1)}%"
+               f" · (b) {ph_dau(sum(kb), 1)}%") if kp else "không chồng lấn 72h: chưa có nhận định ngã ngũ"
+        print(f"- Luật {ten}: trên {len(sp)} nhận định đã ngã ngũ + qua 72h, plan {ph_dau(sum(sp), 1)}% —"
+              f" {'HƠN' if sum(sp) > sum(sa) else 'THUA'} (a) {ph_dau(sum(sa), 1)}%,"
+              f" {'HƠN' if sum(sp) > sum(sb) else 'THUA'} (b) {ph_dau(sum(sb), 1)}%. Chênh TB mỗi nhận định (KHÔNG KHỚP"
+              f" = 0%): plan − (a) {ph_dau(da)}% (±{ph(ea, 2)}), plan − (b) {ph_dau(db)}% (±{ph(eb, 2)}) → khoảng"
+              f" {xa} so với (a), {xb} so với (b); {kcl}; từ {NGAY_KHOA}: {tu_khoa} lệnh đã đóng.")
+    print("- Khoảng ±1,96·SE coi các nhận định độc lập; thực tế chúng chồng thời gian và đi cùng chiều BTC nên khoảng thật"
+          " rộng hơn — không có luật nào ở đây được coi là đã kiểm định.")
 
 
 def trang_thai_moc(huong, moc, gio_ph, nen):
@@ -733,7 +958,9 @@ def in_bao_cao(ds, bo, so_file, so_parse, nguon, boi_canh, bay_gio):
         if khong_sach:
             print("\nHàng H4 không parse sạch đích / mốc sai: " + ", ".join(khong_sach))
 
-    in_lenh(ds)
+    for k in LUAT:
+        in_lenh(ds, k)
+    in_so_luat(ds)
 
     print("\n## Chưa tới hạn (không tính)\n")
     for p in ds:
@@ -761,11 +988,26 @@ def in_bao_cao(ds, bo, so_file, so_parse, nguon, boi_canh, bay_gio):
 
 
 def ghi_csv(duong, ds):
+    cot_plan = [f"plan{t}_{c}" for t in ("A", "B", "BN") for c in ("ket_qua", "vao", "gio_khop", "ra", "gio_ra", "lai_pct")
+                ] + ["planBN_tp2", "planBN_nua1", "planBN_nua2"]
+
+    def o_plan(p):
+        o = []
+        for k in LUAT:
+            l = p[k]
+            co = "vao" in l
+            o += [f"loại: {l['loai']}" if l["loai"] else l["tt"], l["vao"] if co else "",
+                  NG.s_vn(l["t_khop"]) if co else "", l["ra"] if co else "", NG.s_vn(l["t_ra"]) if co else "",
+                  round(l["lai"], 4) if co else ""]
+        n = p["lenh_N"]
+        return o + ["" if n.get("tp2") is None else n["tp2"]] + (
+            [f"{t} {r:g} {NG.s_vn(g)}" for t, r, g in n["nua"]] if "nua" in n else ["", ""])
+
     with open(duong, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["tep", "ma", "gio_cat", "gio_phat_hanh", "khung", "huong", "trang_thai", "ly_do", "gia_vao",
                     "gio_nen_vao", "gia_ra", "gio_nen_ra", "dung", "lai_pct", "giu_view", "khong_chong_lan", "chay_bu",
-                    "gia_dong_cuoi", "phu_dich", "phu_moc_sai", "phu_ket_qua"])
+                    "gia_dong_cuoi", "phu_dich", "phu_moc_sai", "phu_ket_qua"] + cot_plan)
         for p in sorted(ds, key=lambda p: (p["gio_ph"], p["tep"])):
             for k in KHUNG:
                 h = p["huong"][k]
@@ -781,7 +1023,7 @@ def ghi_csv(duong, ds):
                             int(p["gio_ph"] - p["gio_cat"] > CHAY_BU),
                             gia_so(*p["gia_dong"], p["vao"]) if p["gia_dong"] else "",
                             p["dich"] if h4 and p["dich"] else "", p["moc"] if h4 and p["moc"] else "",
-                            p["phu"] if h4 and p["phu"] else ""])
+                            p["phu"] if h4 and p["phu"] else ""] + (o_plan(p) if h4 else [""] * len(cot_plan)))
 
 
 # ---------------- tự kiểm ----------------
@@ -993,9 +1235,9 @@ def tu_kiem():
         return [NG.NenGia(g[0].mo, g[-1].dong, g[0].o, max(n.h for n in g), min(n.l for n in g), g[-1].c, 1.0, "")
                 for g in (n15_[i:i + 16] for i in range(0, len(n15_) - 15, 16))]
 
-    def p_gia(huong="GIAM", cho_vao="SHORT 104–105", dich=95.0, moc=106.0):
-        return {"tep": "gia.md", "huong": {"H4": huong, "D1": None, "W1": None}, "vao": 100.0, "cho_vao": cho_vao,
-                "dich": dich, "moc": moc, "gio_ph": t1}
+    def p_gia(huong="GIAM", cho_vao="SHORT 104–105", dich=95.0, moc=106.0, vao=100.0, d1=None, dich_d1=None):
+        return {"tep": "gia.md", "huong": {"H4": huong, "D1": d1, "W1": None}, "vao": vao, "cho_vao": cho_vao,
+                "dich": dich, "moc": moc, "gio_ph": t1, "dich_D1": dich_d1}
 
     def chay(duong, bay=t1 + 30 * 86400, **kw):
         n15_ = nen_tu(duong)
@@ -1038,6 +1280,66 @@ def tu_kiem():
     kiem(l["loai"] == "H4 PHÂN VÂN", "plan: H4 PHÂN VÂN → loại")
     l = chay(len_ + xuong, cho_vao="SHORT 150–152")
     kiem(l["loai"] == LOAI_PARSE[1], "plan: vùng cách giá phát hành > 40% → loại như parse sai")
+
+    # (8b) luật B (khớp thật) và B + chốt theo nấc, cùng nến giả
+    def chay3(duong, bay=t1 + 30 * 86400, **kw):
+        n15_ = nen_tu(duong)
+        n4_ = gop_h4(n15_)
+        p_ = p_gia(**kw)
+        cham_lenh(p_, n15_, n4_, bay)
+        cham_lenh(p_, n15_, n4_, bay, that=True)
+        cham_nac(p_, n15_, n4_, bay)
+        return p_["lenh"], p_["lenh_B"], p_["lenh_N"]
+
+    def lai_s(vao, ra):
+        return (1 - ra / vao) * 100
+
+    a, b, _ = chay3([104.5] * 4 + xuong, vao=104.5)
+    kiem(a["vao"] == 104 and b["loai"] is None and b["vao"] == 104.5 and b["t_khop"] == t1 and b["tt"] == "TP"
+         and b["ra"] == 95 and abs(b["lai"] - (lai_s(104.5, 95) - PHI)) < 1e-9
+         and any("trong vùng" in g for g in b["ghi_chu"]),
+         f"luật B: giá phát hành 104,5 trong vùng SHORT 104–105 → khớp ngay ở 104,5 lúc gio_phat_hanh (A: mép gần 104),"
+         f" TP 95, lãi {ph_dau(b.get('lai', 0))}%")
+    di = [106.0] * 4 + [107.0] * 4 + [107.6] + [106.0 - 0.5 * j for j in range(40)]
+    a, b, _ = chay3(di, vao=106.0, cho_vao="SHORT 104–105 · SHORT 108–109", moc=112.0)
+    kiem(a["vung"] == (104, 105) and a["vao"] == 104 and b["vung"] == (108, 109) and b["vao"] == 108
+         and b["t_khop"] == t1 + 9 * 900 and b["tt"] == "TP" and any("bỏ vùng đã qua" in g for g in b["ghi_chu"]),
+         "luật B: giá phát hành 106 đã qua vùng SHORT 104–105 → bỏ vùng đó, khớp vùng kế 108–109 khi râu chạm 108"
+         " (A khớp ảo ở 104)")
+    a, b, n = chay3(di, vao=106.0)
+    _, b2, _ = chay3([95.0] * 100, huong="TANG", vao=95.0, cho_vao="LONG 96–97", dich=105.0, moc=90.0)
+    kiem(a["loai"] is None and b["loai"] == LOAI_QUA and n["loai"] == LOAI_QUA and b2["loai"] == LOAI_QUA,
+         "luật B: mọi vùng đã qua lúc phát hành (SHORT 104–105 khi giá 106; LONG 96–97 khi giá 95) → loại"
+         f" «{LOAI_QUA}» (A vẫn khớp)")
+    nac = {"d1": "GIAM", "dich_d1": "89–90"}
+    _, b, n = chay3(len_ + xuong, **nac)
+    kiem(b["tt"] == "TP" and n["tt"] == "TP" and n["tp2"] == 90
+         and n["nua"] == [("TP", 95, t1 + 31 * 900), ("TP", 90, t1 + 41 * 900)]
+         and abs(n["lai"] - ((lai_s(104, 95) - PHI) + (lai_s(104, 90) - PHI)) / 2) < 1e-9,
+         f"chốt nấc: nửa 1 TP1 95, nửa 2 TP2 90 (mép gần đích D1 89–90) → lãi lệnh {ph_dau(n.get('lai', 0))}%"
+         f" (B TP hết ở 95: {ph_dau(b.get('lai', 0))}%)")
+    hoa = len_ + [102.0 - 0.5 * j for j in range(14)] + [104.2] * 20
+    _, b, n = chay3(hoa, **nac)
+    lai_hoa = ((lai_s(104, 95) - PHI) + (lai_s(104, 104.2) - PHI)) / 2
+    kiem(b["tt"] == "TP" and n["tt"] == "HOÀ VỐN" and n["nua"][1] == ("HOÀ VỐN", 104.2, t1 + 32 * 900)
+         and abs(n["lai"] - lai_hoa) < 1e-9 and abs(n["lai"] - (lai_s(104, 95) / 2 - PHI)) < 0.1,
+         f"chốt nấc: TP1 95 rồi nến H4 đóng 104,2 > giá vào 104 (dưới mốc sai 106) → nửa 2 HOÀ VỐN ở giá đóng 104,2;"
+         f" lãi lệnh {ph_dau(n.get('lai', 0))}% ≈ nửa lãi TP1 trừ phí {ph_dau(lai_s(104, 95) / 2 - PHI)}%")
+    _, b, n = chay3(len_ + [107.0] * 31, **nac)
+    kiem(b["tt"] == "CẮT" and n["tt"] == "CẮT" and n["nua"] == [("CẮT", 107, t1 + 32 * 900)] * 2
+         and abs(n["lai"] - (lai_s(104, 107) - PHI)) < 1e-9,
+         "chốt nấc: chưa tới TP1 đã có nến H4 đóng 107 qua mốc sai 106 → cắt CẢ lệnh ở 107")
+    _, b, n = chay3(len_ + xuong, d1="TANG", dich_d1="110–111")
+    _, _, n2 = chay3(len_ + xuong, d1="GIAM", dich_d1="96–97")
+    kiem(n["tp2"] is None and n2["tp2"] is None and n["tt"] == n2["tt"] == "TP"
+         and n["lai"] == n2["lai"] == b["lai"] and any("không có nấc 2" in g for g in n["ghi_chu"])
+         and any("không xa hơn TP1" in g for g in n2["ghi_chu"]),
+         "chốt nấc: D1 ngược hướng H4 / đích D1 97 gần hơn TP1 95 → không có nấc 2, kết quả = luật B")
+    truoc = [103.2] * 16 + [103.6] + [105.0] * 15 + [104.0 - 0.5 * j for j in range(40)]
+    _, b, n = chay3(truoc, **nac)
+    kiem(b["tt"] == "TP" and n["tt"] == "TP"
+         and n["nua"] == [("TP", 95, t1 + 50 * 900), ("TP", 90, t1 + 60 * 900)],
+         "chốt nấc: nến H4 đóng 105 > giá vào 104 TRƯỚC khi chạm TP1 → không dùng để cắt hoà; nửa 2 tới TP2 90")
 
     # (9) Theo dõi mốc sai: nến D1 giả, giờ đóng t1 + (i − 2) ngày
     dong_d1 = [111, 100, 100, 101, 105, 109, 111.5, 104, 100, 100]

@@ -481,3 +481,19 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
   - Từ ngày sửa luật 30/11 ("không để cụm xa là chỗ vào duy nhất") mới có 2 lệnh (cả 2 TP, +7,0%) → chưa kết luận được.
   - "Theo dõi mốc sai": in mốc sai H4 / D1 / W1 của nhận định mới nhất mỗi mã và nến nào đã đóng qua. Hôm nay: VANG D1
     (mốc 3.776,1 của nhận định 19/11) đã bị nến D1 04/12 đóng qua (3.787,8); các mốc khác còn nguyên.
+- **Bộ chấm plan thêm luật B "khớp thật" và "chốt theo nấc"** (`cham_thi_truong.py`, `--kiem` 67 PASS; luật A giữ nguyên
+  để so; thiết kế chốt trước khi chạy). B: giá phát hành nằm trong vùng → vào ở giá phát hành; vùng đã bị giá vượt qua lúc
+  phát hành → bỏ vùng đó. Chốt theo nấc (nguồn [ST1 D3], [ST1 D7]): nửa lệnh chốt ở đích H4, nửa còn lại chạy tới đích D1,
+  sau khi chạm đích H4 thì cắt hoà khi nến H4 đóng quay lại qua giá vào. Kết quả 05/12:
+  | Luật | Khớp | TP / cắt / hoà | Tổng lãi | Lãi TB lệnh thắng | Lỗ TB lệnh thua | Cùng tập: vào thẳng 72h · luôn GIẢM |
+  |---|---|---|---|---|---|---|
+  | A (mép gần, TP đích H4) | 35 / 51 | 24 / 11 / 0 | +35,7% | +3,36% | −4,08% | +156,0% · +165,4% (48) |
+  | B (khớp thật) | 30 / 48 | 24 / 6 / 0 | +65,6% | +3,38% | −2,58% | +150,2% · +146,2% (45) |
+  | B + chốt theo nấc | 30 / 48 | 20 / 6 / 4 | +85,2% | +4,19% | −2,58% | +150,2% · +146,2% (45) |
+  - Plan vẫn thua hai mốc ở mọi lát cắt (không chồng lấn 20 nhận định: +53,2% vs +87,6% / +82,2%). Gần hết khoảng cách là
+    do KHÔNG VÀO ĐƯỢC LỆNH: 15 / 45 nhận định giá đi thẳng tới đích. Chỉ tính 30 nhận định có lệnh: B + nấc +85,2% · vào
+    thẳng +90,4% · luôn GIẢM +83,2% — ngang nhau. Tức là khi đã vào được thì chỗ ra của bot không tệ; cái tốn tiền là chờ
+    hồi mới vào trong một tháng giá đi một chiều.
+  - 6 / 8 lệnh "khớp ảo" của luật A biến mất ở luật B (7 nhận định bị loại vì mọi vùng đã qua lúc phát hành).
+  - 30 lệnh, gần hết là SHORT BTC / ETH cùng chiều trong một tháng −42% → không đủ để nói plan có hay không có lợi thế;
+    từ ngày sửa luật 30/11 mới có 2 lệnh đóng.
