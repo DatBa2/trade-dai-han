@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ngu canh tin tuc vi mo + Polymarket (Fed) theo thoi diem t, NHAN QUA.
 
-Doc du_lieu/tin_tuc/{lich_kinh_te_2026,fomc_ket_qua_2026,polymarket_fed}.csv.
+Doc du_lieu/tin_tuc/{lich_kinh_te_<nam>,fomc_ket_qua_<nam>,polymarket_fed}.csv (moi nam mot file lich / ket qua).
 
 ngu_canh_tai(t_utc) -> dict:
   sap_toi_7_ngay : su kien co gio cong bo trong (t, t+7 ngay]. Lich cong bo biet truoc nen hop le.
@@ -14,6 +14,7 @@ Chay truc tiep file nay de chay kiem thu nhan qua.
 import csv
 import bisect
 import datetime as dt
+import glob
 import os
 from zoneinfo import ZoneInfo
 
@@ -32,24 +33,32 @@ def _utc(t):
     return t.replace(tzinfo=UTC) if t.tzinfo is None else t.astimezone(UTC)
 
 
-def _doc(ten):
-    with open(os.path.join(THU_MUC, ten), encoding='utf-8', newline='') as f:
-        return list(csv.DictReader(f))
+def _doc(mau):
+    ra = []
+    for p in sorted(glob.glob(os.path.join(THU_MUC, mau))):
+        with open(p, encoding='utf-8', newline='') as f:
+            ra += list(csv.DictReader(f))
+    return ra
+
+
+def khoa_ky(e):
+    """Khoa ket qua FOMC = (nam theo gio ET, ten ky): ten ky khong co nam ('Hop 27-28/01') nen hai nam co the trung."""
+    return (e['ts_utc'].astimezone(ET).year, e['ky'])
 
 
 def _nap():
     if _cache:
         return _cache
     ev = []
-    for r in _doc('lich_kinh_te_2026.csv'):
+    for r in _doc('lich_kinh_te_*.csv'):
         ts = dt.datetime.strptime(r['ngay_gio_et'], '%Y-%m-%d %H:%M').replace(tzinfo=ET).astimezone(UTC)
         ev.append({'su_kien': r['su_kien'], 'ky': r['ky'], 'ts_utc': ts, 'ghi_chu': r['ghi_chu']})
     ev.sort(key=lambda e: e['ts_utc'])
     _cache['ev'] = ev
     _cache['ts'] = [e['ts_utc'] for e in ev]
     kq = {}
-    for r in _doc('fomc_ket_qua_2026.csv'):
-        kq[r['ky_hop']] = {'quyet_dinh': r['quyet_dinh'], 'thay_doi_bps': int(r['thay_doi_bps']),
+    for r in _doc('fomc_ket_qua_*.csv'):
+        kq[(int(r['ngay_quyet_dinh'][:4]), r['ky_hop'])] = {'quyet_dinh': r['quyet_dinh'], 'thay_doi_bps': int(r['thay_doi_bps']),
                            'dai_lai_suat_sau_hop_pct': r['dai_lai_suat_sau_hop_pct'], 'phieu': r['phieu'],
                            'phan_doi': r['phan_doi']}
     _cache['kq'] = kq
@@ -57,7 +66,8 @@ def _nap():
     for r in _doc('polymarket_fed.csv'):
         if r['ky_hop'].endswith('_phu'):
             continue
-        ts = dt.datetime.strptime(r['ts_utc'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=UTC)
+        # fromisoformat nhanh hơn strptime ~20 lần; file có ~120k dòng nên đây là chỗ chậm nhất của _nap
+        ts = dt.datetime.fromisoformat(r['ts_utc'].replace('Z', '+00:00'))
         a = pm.setdefault(r['ky_hop'], {}).setdefault(r['ket_qua'], ([], []))
         a[0].append(ts)
         a[1].append(float(r['xac_suat']))
@@ -84,7 +94,7 @@ def ngu_canh_tai(t_utc):
     for e in ev[j0:i0]:
         x = _xuat(e)
         if e['su_kien'] == 'FOMC':
-            kq = d['kq'].get(e['ky'])
+            kq = d['kq'].get(khoa_ky(e))
             if kq:
                 x['ket_qua'] = dict(kq)
         qua.append(x)
@@ -92,7 +102,8 @@ def ngu_canh_tai(t_utc):
     pmk = None
     nxt = next((e for e in ev[i0:] if e['su_kien'] == 'FOMC'), None)
     if nxt:
-        kh = '2026-%02d' % nxt['ts_utc'].astimezone(ET).month
+        ngay_et = nxt['ts_utc'].astimezone(ET)
+        kh = '%d-%02d' % (ngay_et.year, ngay_et.month)
         out, ts_max = {}, None
         for kqua, (ts, p) in d['pm'].get(kh, {}).items():
             k = bisect.bisect_right(ts, t) - 1
@@ -119,7 +130,7 @@ def kiem_thu():
             assert pm['ky_hop'] == e['ky']
             assert all(v['ts_utc'] <= truoc['t_utc'] for v in pm['ket_qua'].values())
         sau = ngu_canh_tai(tc)
-        if e['ky'] in d['kq']:
+        if khoa_ky(e) in d['kq']:
             fx = [x for x in sau['vua_qua_3_ngay'] if x['su_kien'] == 'FOMC' and x['ky'] == e['ky']]
             assert fx and 'ket_qua' in fx[0], e['ky']
             assert sau['polymarket'] is None or sau['polymarket']['ky_hop'] != e['ky']

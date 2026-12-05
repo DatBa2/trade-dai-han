@@ -7,7 +7,8 @@ Cách dùng (T là giờ VN, nến cuối dùng = nến ĐÃ ĐÓNG có giờ đ
   python3 bot_v5/ngu_canh.py VANG 4H "2026-09-21 11:00" --so-nen 20
 Tuỳ chọn: --json (in JSON thay Markdown) · --so-nen N (số nến mỗi bảng, mặc định 30) · --utc (T là giờ UTC)
           --cache DIR (thư mục cache, mặc định bot_v5/cache) · --offline (chỉ đọc cache, không gọi mạng)
-MÃ: coin Binance USDT-M perp `<MÃ>USDT` (không có → Binance spot → OKX); VANG = OKX XAU-USDT-SWAP; DAU, DXY, NASDAQ qua Yahoo.
+MÃ: coin Binance USDT-M perp `<MÃ>USDT` (không có → Binance spot → OKX); VANG / DAU / NASDAQ = perp OKX (XAU / CL / US100);
+    DXY qua Yahoo (không sàn nào có).
 KHUNG: 15m / 1H / 4H / 1D / 1W (chấp nhận cả H4, D1, W1, H1, M15).
 
 NHÂN QUẢ: mọi chuỗi nến được cắt ở giờ ĐÓNG ≤ T trước khi tính (EMA, RSI, fractal, Fibo, trendline); cửa sổ dữ liệu cố
@@ -15,7 +16,7 @@ NHÂN QUẢ: mọi chuỗi nến được cắt ở giờ ĐÓNG ≤ T trước 
 Crypto có thêm mục 7: gap CME (Yahoo BTC=F 1h, nến đóng ≤ T) và BTC.D / USDT.D proxy CMC (ảnh chụp ngày + 1 giờ ≤ T).
 Kiểm: python3 bot_v5/kiem_tra_ngu_canh.py
 """
-import argparse, bisect, datetime as dt, html, json, math, re, sys, time
+import argparse, bisect, datetime as dt, html, json, math, os, re, sys, time
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
@@ -122,7 +123,18 @@ def _trang_thai_muc(kieu, i, muc, h, l, c, nhan):
     return "râu quét qua, chưa đóng qua" if rau else "còn nguyên"
 
 
-def phan_tich(nen, khung, so_nen):
+def _bac_thang(muc, gia):
+    """5 mức fractal gần `gia` nhất mỗi phía; *đổi vai* = đáy cũ nằm trên giá / đỉnh cũ nằm dưới giá."""
+    ds = [{"gia": p, "loai": kieu, "nhan": nh, "cach_pct": pct(p, gia),
+           "doi_vai": (kieu == "đáy" and p > gia) or (kieu == "đỉnh" and p < gia)} for p, kieu, nh in muc]
+    return {"tren": sorted([m for m in ds if m["gia"] > gia], key=lambda m: m["gia"])[:5],
+            "duoi": sorted([m for m in ds if m["gia"] <= gia], key=lambda m: -m["gia"])[:5]}
+
+
+def phan_tich(nen, khung, so_nen, gia_ht=None):
+    """gia_ht = giá đóng của nến khung nhỏ mới nhất ≤ T khi khung này còn nến ĐANG CHẠY. Mọi chỉ báo / L01 vẫn tính trên
+    nến đã đóng của chính khung; `theo_gia_ht` chỉ đặt lại vị trí EMA + bậc thang S/R theo giá đó (nến tuần / tháng đang
+    chạy lệch xa giá đóng cũ thì "cách %" và phía trên / dưới theo giá đóng cũ không còn đúng với chart đang nhìn)."""
     n = len(nen)
     o = [x.o for x in nen]; h = [x.h for x in nen]; l = [x.l for x in nen]
     c = [x.c for x in nen]; v = [x.v for x in nen]; nhan = [x.nhan for x in nen]
@@ -201,15 +213,16 @@ def phan_tich(nen, khung, so_nen):
                              "trang_thai": _trang_thai_muc(kieu, i, p, h, l, c, nhan)})
     # bậc thang S/R: mọi đỉnh/đáy fractal trong ~150 nến gần nhất (W1/M: cả cửa sổ), gần giá nhất mỗi phía
     i_tu = 0 if khung in ("1W", "1M") else max(0, n - 150)
-    muc = []
-    for kieu, ds_p in (("đỉnh", dinh), ("đáy", day)):
-        for i, p in ds_p:
-            if i < i_tu:
-                continue
-            doi_vai = (kieu == "đáy" and p > gia) or (kieu == "đỉnh" and p < gia)
-            muc.append({"gia": p, "loai": kieu, "nhan": nhan[i], "cach_pct": pct(p, gia), "doi_vai": doi_vai})
-    tren = sorted([m for m in muc if m["gia"] > gia], key=lambda m: m["gia"])[:5]
-    duoi = sorted([m for m in muc if m["gia"] <= gia], key=lambda m: -m["gia"])[:5]
+    muc = [(p, kieu, nhan[i]) for kieu, ds_p in (("đỉnh", dinh), ("đáy", day)) for i, p in ds_p if i >= i_tu]
+    bac = _bac_thang(muc, gia)
+    ht = None
+    if gia_ht is not None:
+        e34 = ema["ema34"]
+        ht = {"gia": gia_ht, "bac_thang": _bac_thang(muc, gia_ht),
+              "ema34": None if e34.get("high") is None else {
+                  "vi_tri": _vi_tri_dai(gia_ht, e34["high"], e34["low"]),
+                  "cach_mep_pct": pct(gia_ht, e34["high"] if abs(gia_ht - e34["high"]) <= abs(gia_ht - e34["low"]) else e34["low"])},
+              **{k: pct(gia_ht, ema[k]["gia"]) for k in ("ema89", "ema200", "ema610")}}
 
     # râu dài chưa test lại hết (100 nến gần nhất)
     rau = []
@@ -232,7 +245,7 @@ def phan_tich(nen, khung, so_nen):
                         "dai_x_than": (abs(dau - goc) / abs(c[i] - o[i])) if c[i] != o[i] else None,
                         "da_lap_pct": lap * 100, "chua_cham": lap == 0.0, "cach_dau_rau_pct": pct(dau, gia)})
     rau = sorted(rau, key=lambda r: r["nhan"], reverse=True)[:8]
-    return {"chi_bao": chi, "bang": bang, "fractal": fr, "bac_thang": {"tren": tren, "duoi": duoi}, "rau_dai": rau}
+    return {"chi_bao": chi, "bang": bang, "fractal": fr, "bac_thang": bac, "rau_dai": rau, "theo_gia_ht": ht}
 
 
 def nen_dang_chay(lon_nen, nho_ds, t):
@@ -549,7 +562,8 @@ def fed_tai(t):
     if k < len(fomc):
         e = fomc[k]
         t_qd = ts_list[k]
-        kh = "2026-%02d" % e["ts_utc"].astimezone(tin_tuc.ET).month
+        ngay_et = e["ts_utc"].astimezone(tin_tuc.ET)
+        kh = "%d-%02d" % (ngay_et.year, ngay_et.month)
         chuoi = d["pm"].get(kh, {})
         snap = {}
         for ten, tau in (("T", t), ("1d", t - NGAY), ("3d", t - 3 * NGAY), ("7d", t - 7 * NGAY)):
@@ -566,14 +580,15 @@ def fed_tai(t):
                             for x in ("1d", "3d", "7d")}})
         moi = max((v["ts_utc"] for v in snap["T"].values()), default=None)
         ra["ky_toi"] = {"ky": e["ky"], "quyet_dinh_vn": vn(t_qd), "con_gio": (t_qd - t) / 3600, "polymarket_ma": kh,
-                        "tong_yes": snap["T_tong_yes"], "ts_moi_nhat_utc": moi, "ket_qua": dong}
+                        "tong_yes": snap["T_tong_yes"], "ts_moi_nhat_utc": moi, "ket_qua": dong,
+                        "tre_gio": None if moi is None else (t - NG.tu_s_utc(moi.replace("T", " "))) / 3600}
         if t_qd - t <= 72 * 3600:
             ra["cua_so_fomc"] = f"TRƯỚC FOMC {e['ky']}: còn {(t_qd - t) / 3600:.1f} giờ (quyết định {vn(t_qd)} VN)"
     # (2) kỳ gần nhất đã công bố ≤ T
     if k > 0:
         e = fomc[k - 1]
         t_qd = ts_list[k - 1]
-        kq = d["kq"].get(e["ky"])
+        kq = d["kq"].get(tin_tuc.khoa_ky(e))
         ngay_et = e["ts_utc"].astimezone(tin_tuc.ET).strftime("%Y%m%d")
         ra["ky_vua_qua"] = {"ky": e["ky"], "quyet_dinh_vn": vn(t_qd), "cach_gio": (t - t_qd) / 3600,
                             "ket_qua": kq, "thong_cao": trich_thong_cao(ngay_et)}
@@ -584,7 +599,10 @@ def fed_tai(t):
 
 def lay_fng(t, cache_dir, offline):
     p = Path(cache_dir) / "fng.json"
-    ds = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    try:
+        ds = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    except ValueError:  # file ghi dở từ lần chạy bị ngắt → tải lại
+        ds = []
     if (not ds or ds[-1][0] < t - t % NGAY) and not offline and t <= time.time():
         try:
             j = NG._get_json(FNG_URL, nghi=0.5)
@@ -593,7 +611,9 @@ def lay_fng(t, cache_dir, offline):
                 moi.setdefault(x[0], x)
             ds = [moi[k] for k in sorted(moi)]
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(json.dumps(ds), encoding="utf-8")
+            tam = p.with_name(f"{p.name}.{os.getpid()}.tmp")
+            tam.write_text(json.dumps(ds), encoding="utf-8")
+            NG._thay(tam, p)
         except Exception as e:  # noqa: BLE001
             print(f"(cảnh báo: không tải được F&G: {e})", file=sys.stderr)
     ds = [x for x in ds if x[0] <= t]
@@ -608,6 +628,7 @@ def lay_fng(t, cache_dir, offline):
 
 
 # ======================= ngoài chart: gap CME, BTC.D, USDT.D =======================
+POLY_CU_GIO = 24      # Polymarket lấy theo giờ; điểm mới nhất cách T quá mức này = dữ liệu chưa được nối
 GAP_NGHI = 3 * 3600   # giờ mở 2 nến CME 1h liền nhau cách > 3 giờ = nghỉ cuối tuần / lễ (nghỉ 1 giờ mỗi ngày không tính)
 GAP_MIN_PCT = 0.5     # gap gốc nhỏ hơn → bỏ ("gap nhỏ thì bỏ qua")
 GAP_CON_PCT = 0.1     # phần chưa lấp còn < 0,1% giá → coi như đã lấp
@@ -743,6 +764,13 @@ def tao_ho_so(ma, khung, t, so_nen=30, cache_dir=None, offline=False):
     hoi = chuoi[khung]
     if not hoi:
         raise NG.LoiDuLieu(f"{ma} {khung}: không có nến nào đóng ≤ T")
+    if not offline and ma not in NG.YAHOO:
+        for k in ds_khung:
+            can = NG.mo_nen_chua(t, k)  # giờ đóng của nến cuối phải có tại T
+            if chuoi[k] and chuoi[k][-1].dong < can and time.time() - can < NG.TRE_CHOT + 5:
+                raise NG.LoiDuLieu(f"nến {TEN_KHUNG[k]} đóng {vn(can)} VN vừa đóng, chưa qua {NG.TRE_CHOT} giây chờ sàn chốt"
+                                   f" — chạy lại sau {dt.datetime.fromtimestamp(can + NG.TRE_CHOT + 5, VN):%H:%M:%S} VN"
+                                   " (không dùng nến trước đó thay)")
     gia = hoi[-1].c
     hs = {"ma": ma, "nguon": nguon, "khung": khung, "t_vn": vn(t), "t_utc": NG.s_utc(t), "so_le": so_le(gia),
           "nen_cuoi": {"mo_vn": vn(hoi[-1].mo), "dong_vn": vn(hoi[-1].dong), "close": gia},
@@ -761,9 +789,10 @@ def tao_ho_so(ma, khung, t, so_nen=30, cache_dir=None, offline=False):
         if len(ds) < 5:
             muc["thieu"] = f"chỉ có {len(ds)} nến đã đóng ≤ T"
         else:
-            muc.update(phan_tich(ds, k, so_nen))
             nho = [z for z in nho_ds if NG.KHUNG.index(z[0]) < NG.KHUNG.index(k)]
-            muc["dang_chay"] = nen_dang_chay(ds, nho, t)
+            dc = nen_dang_chay(ds, nho, t)
+            muc.update(phan_tich(ds, k, so_nen, dc["c"] if dc else None))
+            muc["dang_chay"] = dc
         hs["khung_ds"].append(muc)
     # 3. Fibo
     hs["fibo"] = []
@@ -782,7 +811,9 @@ def tao_ho_so(ma, khung, t, so_nen=30, cache_dir=None, offline=False):
     # 5. Tin, Fed, F&G
     tin = tin_tuc.ngu_canh_tai(t)
     hs["tin"] = {"sap_toi_7_ngay": [dict(x, vn=vn(NG.tu_s_utc(x["ts_utc"].replace("T", " ")))) for x in tin["sap_toi_7_ngay"]],
-                 "vua_qua_3_ngay": [dict(x, vn=vn(NG.tu_s_utc(x["ts_utc"].replace("T", " ")))) for x in tin["vua_qua_3_ngay"]]}
+                 "vua_qua_3_ngay": [dict(x, vn=vn(NG.tu_s_utc(x["ts_utc"].replace("T", " ")))) for x in tin["vua_qua_3_ngay"]],
+                 "lich_het_vn": vn(int(tin_tuc._nap()["ts"][-1].timestamp())),
+                 "lich_thieu": t + 7 * NGAY > tin_tuc._nap()["ts"][-1].timestamp()}
     hs["fed"] = fed_tai(t)
     hs["fng"] = lay_fng(t, cache_dir or NG.CACHE_MAC_DINH, offline)
     if NG.la_crypto(ma):  # gap CME + độ thống trị chỉ có nghĩa với crypto
@@ -903,6 +934,7 @@ def ve_markdown(hs):
             L.append(f"- **Nến {m['ten']} đang chạy** (CHƯA đóng; dựng từ {dc['so_nen_nho']} nến {dc['tu_nen']} đã đóng,"
                      f" {dc['mo_vn']} → {dc['den_vn']} VN): O {fg(dc['o'], d)} · H {fg(dc['h'], d)} · L {fg(dc['l'], d)} ·"
                      f" C {fg(dc['c'], d)} ({fp(pct(dc['c'], dc['o']))}) · vol {fv(dc['vol'])}")
+            L += _md_gia_ht(m, d)
         L.append("")
         L += _md_bang(m["bang"], d)
         fr = m["fractal"]
@@ -971,6 +1003,9 @@ def ve_markdown(hs):
     L.append("- **3 ngày qua**: " + ("; ".join(f"{x['vn']} {x['su_kien']} ({x['ky']})"
                                              + (f" → {x['ket_qua']['quyet_dinh']} {x['ket_qua']['thay_doi_bps']:+d}bps, dải {x['ket_qua']['dai_lai_suat_sau_hop_pct']}%"
                                                 if x.get("ket_qua") else "") for x in t5["vua_qua_3_ngay"]) or "không có"))
+    if t5["lich_thieu"]:
+        L.append(f"  - ⚠ **Lịch tin hết ở {t5['lich_het_vn']} VN** → 7 ngày tới có thể còn tin mà hồ sơ không thấy; cần bổ sung"
+                 " lịch năm mới vào `du_lieu/tin_tuc/`.")
     L.append("  - (Dataset chỉ có LỊCH công bố, không có số liệu thực tế CPI/NFP…)")
     L += _md_fed(hs["fed"])
     fn = hs["fng"]
@@ -989,6 +1024,24 @@ def ve_markdown(hs):
           f" ×TB20 = vol / TB 20 nến trước; **VOL VƯỢT** khi ≥ {VOL_VUOT}×. Râu dài = râu > 2× thân và ≥ 0,5 ATR14."
           " EMA đệ quy khởi tạo SMA (cong_cu/chi_bao.py) trên cửa sổ cố định theo T; RSI Wilder 14."]
     return "\n".join(L) + "\n"
+
+
+def _md_gia_ht(m, d):
+    """Vị trí khung lớn theo giá hiện tại (nến khung đó chưa đóng nên chưa tính là phá — chỉ để định vị)."""
+    ht = m.get("theo_gia_ht")
+    if not ht:
+        return []
+    e = m["chi_bao"]["ema"]
+    o = [] if ht["ema34"] is None else [f"dải EMA34 {ht['ema34']['vi_tri']} (cách mép {fp(ht['ema34']['cach_mep_pct'])})"]
+    o += [f"{e[k]['ten']} {fp(ht[k])}" for k in ("ema89", "ema200", "ema610") if ht[k] is not None]
+    L = [f"- **So với giá hiện tại {fg(ht['gia'], d)}** (nến {m['ten']} CHƯA đóng → chưa tính là phá, chỉ để định vị): "
+         + (" · ".join(o) or "chưa đủ dữ liệu EMA")]
+    bt, goc = ht["bac_thang"], m["bac_thang"]
+    if [x["gia"] for x in bt["tren"]] != [x["gia"] for x in goc["tren"]] or [x["gia"] for x in bt["duoi"]] != [x["gia"] for x in goc["duoi"]]:
+        for ten, ds in (("trên", bt["tren"]), ("dưới", bt["duoi"])):
+            L.append(f"  - S/R gần giá hiện tại, phía {ten}: " + ("; ".join(
+                f"{x['loai']} {x['nhan']} {_md_muc(x, d)}" + (" *đổi vai*" if x["doi_vai"] else "") for x in ds) or "không có"))
+    return L
 
 
 def _md_gap(g):
@@ -1128,9 +1181,15 @@ def _md_fed(f):
             for r in kt["ket_qua"]:
                 L.append(f"| {r['ten']} | {r['yes']:.3f} | {r['pct']:.1f}% | {_dd(r['doi_1d'])} | {_dd(r['doi_3d'])} | {_dd(r['doi_7d'])} |")
             L.append("")
+            if kt["tre_gio"] > POLY_CU_GIO:
+                L.append(f"  - ⚠ **Polymarket CŨ**: điểm mới nhất cách T {kt['tre_gio'] / 24:.1f} ngày → bảng trên và Δ không phản ánh"
+                         " lúc T; chạy `python -X utf8 du_lieu/tin_tuc/_noi_polymarket.py` rồi chạy lại hồ sơ.")
         else:
             L.append("  - chưa có dữ liệu Polymarket ≤ T cho kỳ này")
-    elif not kv:
+    elif kv:
+        L.append("- ⚠ **Kỳ FOMC kế tiếp**: lịch trong `du_lieu/tin_tuc/` không có kỳ nào sau T → không có Polymarket;"
+                 " cần bổ sung lịch + slug Polymarket của năm mới.")
+    else:
         L.append("- Fed/Polymarket: ngoài phạm vi dữ liệu 2026")
     return L
 

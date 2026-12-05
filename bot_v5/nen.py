@@ -5,12 +5,13 @@
   spot `<MÃ>USDT` → không có nữa thì OKX `<MÃ>-USDT` (spot) / `<MÃ>-USDT-SWAP`. Ánh xạ lưu ở cache/nguon.json.
   Khung: 15m, 1H, 4H, 1D (mở 00:00 UTC = 07:00 VN), 1W (thứ Hai 07:00 VN), 1M — hai sàn cùng mốc mở nến.
   Header User-Agent, nghỉ NGHI giây giữa 2 lần gọi; chỉ lưu nến đã đóng (OKX confirm = "1"; Binance: giờ mở < nến đang chạy).
-- VANG: OKX `XAU-USDT-SWAP` (lịch sử từ 04/2025; Binance XAUUSDT perp chỉ có từ 12/2025) — chưa đủ nến cho EMA200 tuần /
-  EMA610 ngày.
-- DAU (CL=F), DXY (DX-Y.NYB), NASDAQ (^IXIC): Yahoo chart API như `backtest/tai_du_lieu.py`
-  (15m: 60 ngày gần nhất; 1h: 730 ngày → 1H và gộp 4H căn UTC 00/04/…; 1d: 10 năm → 1D, gộp 1W/1M theo lịch New York).
-  CME (BTC=F) cùng đường Yahoo — ngu_canh dùng 1h để tìm gap CME.
-- BTC.D / USDT.D: PROXY theo ngày từ CoinMarketCap data-api (như `thi/tao_ho_so.py`), `lay_dom()`; lưu cache dạng nến
+- Tài sản truyền thống lấy perp trên sàn (giao dịch 24/7, nến chốt ngay, lịch sử không bị sửa — user chốt 05/12/2026 thay
+  Yahoo): VANG = OKX `XAU-USDT-SWAP` (từ 04/2025), DAU = OKX `CL-USDT-SWAP` (từ 03/2026), NASDAQ = OKX `US100-USDT-SWAP`
+  (từ 09/2026). Lịch sử ngắn → khung lớn chưa đủ nến cho EMA200 / EMA610 (hồ sơ ghi "chưa đủ dữ liệu").
+- Chỉ còn 2 thứ không sàn nào có vẫn qua Yahoo chart API (trễ ~15 phút, giá nến cũ có thể bị sửa → `_nhap_moi`):
+  DXY (DX-Y.NYB) và CME (BTC=F, ngu_canh dùng 1h để tìm gap CME — gap là của riêng chart CME).
+  (15m: 60 ngày gần nhất; 1h: 730 ngày → 1H và gộp 4H; 1d: 10 năm → 1D, gộp 1W/1M theo lịch New York.)
+- BTC.D / USDT.D: PROXY theo ngày từ CoinMarketCap data-api, `lay_dom()`; lưu cache dạng nến
   o=h=l=c (vol = vốn hoá) để phép thử đầu độc của `kiem_tra_ngu_canh.py` phủ luôn.
 - Cache: `bot_v5/cache/<nguồn>.csv` (mo_utc, dong_utc, open, high, low, close, vol — giờ UTC) + `<nguồn>.json`
   (OKX: các khoảng giờ MỞ đã tải đủ `phu`; Yahoo: `lay_luc` = lúc tải, mọi nến đóng ≤ lay_luc đều có).
@@ -19,7 +20,7 @@
 Mỗi nến = NenGia(mo, dong, o, h, l, c, v, nhan): mo/dong = giây epoch UTC; nhan = nhãn hiển thị giờ VN
 (khung trong ngày: giờ ĐÓNG VN "YYYY-MM-DD HH:MM"; 1D: ngày; 1W: ngày thứ Hai; 1M: "YYYY-MM").
 """
-import calendar, csv, datetime as dt, json, time, urllib.error, urllib.parse, urllib.request
+import calendar, csv, datetime as dt, json, os, time, urllib.error, urllib.parse, urllib.request
 from collections import namedtuple
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -31,6 +32,7 @@ VN = dt.timezone(dt.timedelta(hours=7))
 NY = ZoneInfo("America/New_York")
 NGAY = 86400
 NGHI = 0.12  # giây giữa 2 lần gọi OKX (giới hạn 20 lần / 2 giây)
+TRE_CHOT = 120  # giây sau giờ đóng mới coi nến là đã chốt: Binance không có cờ "confirm", đồng hồ máy có thể lệch sàn
 
 NenGia = namedtuple("NenGia", "mo dong o h l c v nhan")
 
@@ -40,13 +42,13 @@ OKX_BAR = {"15m": "15m", "1H": "1H", "4H": "4H", "1D": "1Dutc", "1W": "1Wutc", "
 # cửa sổ dữ liệu lấy về (tính lùi từ T): đủ ấm EMA610 cho khung nhỏ, đủ "từ lúc niêm yết" cho khung lớn
 CUA_SO = {"15m": 2500 * 900, "1H": 2500 * 3600, "4H": 2500 * 14400, "1D": 3000 * NGAY,
           "1W": 600 * 7 * NGAY, "1M": 200 * 31 * NGAY}
-YAHOO = {"DAU": ("CL=F", 17), "DXY": ("DX-Y.NYB", 17), "NASDAQ": ("^IXIC", 16), "CME": ("BTC=F", 17)}
+YAHOO = {"DXY": ("DX-Y.NYB", 17), "CME": ("BTC=F", 17)}
 YAHOO_IV = {"15m": ("15m", "60d", 900), "1h": ("1h", "730d", 3600), "1d": ("1d", "10y", None)}
 OKX_URL = "https://www.okx.com/api/v5/market/history-candles?instId={}&bar={}&limit=100&after={}"
 BINANCE = {"binance_fapi": ("https://fapi.binance.com/fapi/v1/klines", 1500, "USDT-M perp"),
            "binance_spot": ("https://api.binance.com/api/v3/klines", 1000, "spot")}
 BN_IV = {"15m": "15m", "1H": "1h", "4H": "4h", "1D": "1d", "1W": "1w", "1M": "1M"}
-NGUON_CO_DINH = {"VANG": ("okx", "XAU-USDT-SWAP")}
+NGUON_CO_DINH = {"VANG": ("okx", "XAU-USDT-SWAP"), "DAU": ("okx", "CL-USDT-SWAP"), "NASDAQ": ("okx", "US100-USDT-SWAP")}
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}?interval={}&range={}"
 
 
@@ -68,7 +70,9 @@ def s_vn(x):
 
 
 def tu_s_utc(s):
-    return int(dt.datetime.strptime(s[:16], "%Y-%m-%d %H:%M").replace(tzinfo=UTC).timestamp())
+    # cắt chuỗi tay thay strptime: hàm này chạy cho mọi dòng cache (~60k lần mỗi hồ sơ)
+    return int(dt.datetime(int(s[:4]), int(s[5:7]), int(s[8:10]), int(s[11:13]), int(s[14:16]),
+                           tzinfo=UTC).timestamp())
 
 
 def mo_nen_chua(t, khung):
@@ -120,11 +124,11 @@ def _get_json(url, nghi=NGHI):
                 except Exception:
                     raise LoiDuLieu(f"HTTP {e.code} {url}")
             if lan == 4:
-                raise
-        except Exception:
+                raise LoiDuLieu(f"HTTP {e.code} sau 5 lần thử: {url}")
+        except Exception as e:  # noqa: BLE001
             _lan_cuoi[0] = time.time()
             if lan == 4:
-                raise
+                raise LoiDuLieu(f"lỗi mạng sau 5 lần thử ({type(e).__name__}: {e}): {url}")
         time.sleep(2 + 2 * lan)
 
 
@@ -139,16 +143,28 @@ def _doc_csv(p):
     return ra
 
 
+def _thay(tam, p):
+    # Windows: replace() báo PermissionError khi tiến trình khác đang đọc / vừa thay cùng file (chạy nhiều mã song song)
+    for lan in range(8):
+        try:
+            tam.replace(p)
+            return
+        except PermissionError:
+            if lan == 7:
+                raise
+            time.sleep(0.15 * (lan + 1))
+
+
 def _ghi_csv(p, ra):
     p.parent.mkdir(parents=True, exist_ok=True)
-    tam = p.with_suffix(".tmp")
+    tam = p.with_name(f"{p.name}.{os.getpid()}.tmp")  # tên riêng từng tiến trình: hai hồ sơ chạy cùng lúc không giẫm nhau
     with tam.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["mo_utc", "dong_utc", "open", "high", "low", "close", "vol"])
         for mo in sorted(ra):
             r = ra[mo]
             w.writerow([s_utc(r[0]), s_utc(r[1])] + list(r[2:]))
-    tam.replace(p)
+    _thay(tam, p)
 
 
 def _doc_meta(p):
@@ -159,7 +175,19 @@ def _doc_meta(p):
 
 def _ghi_meta(p, m):
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    tam = p.with_name(f"{p.name}.{os.getpid()}.tmp")
+    tam.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    _thay(tam, p)
+
+
+def _nhap_moi(ra, moi, lay_luc_truoc):
+    """Nhập nến vừa tải vào cache của nguồn không có lịch sử cố định (Yahoo, CMC trả giá nến cũ khác nhau giữa các lần
+    tải): nến đã đóng hơn 1 ngày tính tới lần tải trước thì GIỮ bản đang có — hồ sơ của T quá khứ không đổi theo ngày
+    chạy; nến mới hơn thì nhận bản vừa tải (dữ liệu lúc vừa đóng còn bị trễ / chưa đủ)."""
+    chot = lay_luc_truoc - NGAY
+    for k, v in moi.items():
+        if k not in ra or ra[k][1] > chot:
+            ra[k] = v
 
 
 def _gop_khoang(ds):
@@ -240,7 +268,7 @@ def _chuoi_san(ten, tai, khung, t, cache_dir, offline, them_meta):
     a, b = t - CUA_SO[khung], mo_nen_chua(t, khung)  # cần mọi nến mở trong [a, b) (đều đóng ≤ t)
     thieu = _thieu(phu, a, b)
     if thieu and not offline:
-        tran = mo_nen_chua(int(time.time()) - 120, khung)  # mọi nến mở trước mốc này đã đóng lúc tải
+        tran = mo_nen_chua(int(time.time()) - TRE_CHOT, khung)  # mọi nến mở trước mốc này đã đóng lúc tải
         for x, y in thieu:
             y = min(y, tran)
             if y <= x:
@@ -334,6 +362,8 @@ def _yahoo_tai(sym, iv_key, gio):
             dong = ts + dur
         else:
             dong = _yahoo_dong_1d(ts, gio)
+            if dong <= ts:
+                continue  # giá khớp sau giờ đóng phiên (phần tử "đang chạy" của phiên hôm sau) — không phải nến ngày đã đóng
         if dong > bay_gio:
             continue  # chưa đóng lúc tải
         ra[ts] = (ts, dong, repr(q["open"][i]), repr(q["high"][i]), repr(q["low"][i]), repr(q["close"][i]),
@@ -348,7 +378,7 @@ def _yahoo_goc(ma, iv_key, t, cache_dir, offline):
     ra = _doc_csv(p_csv)
     meta = _doc_meta(p_meta)
     if meta.get("lay_luc", 0) < t and not offline:
-        ra.update(_yahoo_tai(sym, iv_key, gio))
+        _nhap_moi(ra, _yahoo_tai(sym, iv_key, gio), meta.get("lay_luc", 0))
         _ghi_csv(p_csv, ra)
         meta.update({"lay_luc": int(time.time()), "sym": sym})
         _ghi_meta(p_meta, meta)
@@ -376,7 +406,7 @@ def _chuoi_yahoo(ma, khung, t, cache_dir, offline):
         goc = [x for x in _yahoo_goc(ma, "1h", t, cache_dir, offline) if x[0] >= a]
         nhom = {}
         for x in goc:
-            k = x[0] - x[0] % 14400
+            k = (x[1] - 1) // 14400 * 14400  # xếp theo giờ ĐÓNG: nến 1h mở lệch :30 không lọt vào nến 4H đóng sớm hơn nó
             nhom.setdefault((k, k + 14400), []).append(x)
         nen = [n for n in _gop(sorted(nhom.items()), lambda mo, dg: s_vn(dg)) if n.dong <= t]
     else:
@@ -406,14 +436,15 @@ def _chuoi_yahoo(ma, khung, t, cache_dir, offline):
 
 # ---------------- CoinMarketCap: BTC.D / USDT.D ----------------
 CMC_TU = int(dt.datetime(2025, 1, 1, tzinfo=UTC).timestamp())
-CMC_TRE = 3600  # ảnh chụp CMC coi như biết sau 1 giờ (độ trễ bảo thủ như thi/tao_ho_so.py)
+CMC_TRE = 3600  # ảnh chụp CMC coi như biết sau 1 giờ (độ trễ bảo thủ)
 CMC_GLOBAL = ("https://api.coinmarketcap.com/data-api/v3/global-metrics/quotes/historical"
               "?format=chart&interval=1d&timeStart={}&timeEnd={}")
 CMC_USDT = ("https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical"
             "?id=825&convertId=2781&timeStart={}&timeEnd={}&interval=1d")
 
 
-def _cmc_tai(ra):
+def _cmc_tai():
+    ra = {"BTC.D": {}, "USDT.D": {}}
     bay_gio = int(time.time())
     g = _get_json(CMC_GLOBAL.format(CMC_TU, bay_gio), nghi=1)["data"]["quotes"]
     u = _get_json(CMC_USDT.format(CMC_TU, bay_gio), nghi=1)["data"]["quotes"]
@@ -431,7 +462,7 @@ def _cmc_tai(ra):
         if mo in tong and mo + CMC_TRE <= bay_gio:
             v = repr(q["quote"]["marketCap"] / tong[mo] * 100)
             ra["USDT.D"][mo] = (mo, mo + CMC_TRE, v, v, v, v, repr(q["quote"]["marketCap"]))
-    return bay_gio
+    return bay_gio, ra
 
 
 def lay_dom(t, cache_dir=None, offline=False):
@@ -443,8 +474,10 @@ def lay_dom(t, cache_dir=None, offline=False):
     ra = {k: _doc_csv(p) for k, p in tep.items()}
     meta = _doc_meta(p_meta)
     if meta.get("lay_luc", 0) < t and not offline:
-        meta["lay_luc"] = _cmc_tai(ra)
+        truoc = meta.get("lay_luc", 0)
+        meta["lay_luc"], moi = _cmc_tai()
         for k, p in tep.items():
+            _nhap_moi(ra[k], moi[k], truoc)
             _ghi_csv(p, ra[k])
         _ghi_meta(p_meta, meta)
     return {k: [(r[0], r[1], float(r[5])) for _, r in sorted(v.items()) if r[1] <= t] for k, v in ra.items()}

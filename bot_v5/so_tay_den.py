@@ -7,10 +7,15 @@ Cách dùng (T là giờ VN, giống ngu_canh.py):
 
 Ghi ra thư mục đích 4 file: 3 sổ tay (bot_v5/so_tay/*.md) + giong_noi.md (phần C của so_tay/SO_TAY_TINH_HOA.md, từ dòng
 `# PHẦN C` tới trước `# PHẦN D`). Luật lọc (han = NGÀY của T, cùng ngày cũng bỏ):
-  - mốc ngày nhận dạng: `2026-MM-DD`, `DD/MM/YYYY`, `MM/YYYY` (cả tháng), `MM-DD` / `[MM-DD]` / `[MM-DD · hh:mm:ss](link)` /
-    `MM-DD → MM-DD` / `MM-DD/DD`, `DD/MM` (năm 2026; không tính phân số kiểu `10/22 = 45%`), link YouTube `v=<id>` và
-    tên ảnh `<id>_<hhmmss>.jpg` (= ngày của buổi, tra `transcripts/danh_sach.tsv`), ô tháng `| T7 |` và nhãn `**Tháng 7**`
-    (cả tháng: tháng ≥ tháng của T thì bỏ);
+  - mốc ngày nhận dạng: `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/YYYY` (cả tháng), `MM-DD` / `[MM-DD]` / `[MM-DD · hh:mm:ss](link)` /
+    `MM-DD → MM-DD` / `MM-DD/DD` / `MM-DD–DD`, `DD/MM` (không tính phân số kiểu `10/22 = 45%`), link YouTube `v=<id>` và
+    tên ảnh `<id>_<hhmmss>.jpg` (= ngày của buổi, tra `transcripts/danh_sach.tsv`), ô tháng `| T7 |`, chữ "tháng 7" /
+    `**Tháng 7**` ở bất kỳ đâu trong dòng và `T10/2026` đã qua (cả tháng: tháng ≥ tháng của T thì bỏ);
+  - mốc KHÔNG ghi năm lấy năm gần nhất mà mốc đó không muộn hơn buổi live mới nhất đã thu (`moc_cuoi()`): sổ tay rút từ
+    các buổi đó nên không mốc thật nào muộn hơn. Sang 2027, `01-12` mơ hồ giữa hai năm thì hiểu là năm MỚI (lọc thừa
+    còn hơn lộ). Mốc có năm lớn hơn năm của `moc_cuoi()` (vd "halving 4/2028") = dự báo, không tính;
+  - CHƯA nhận: ngày / tháng một chữ số không kèm chữ "ngày" (`4/11` — lẫn với phân số `8/9`); ghi chú mới phải viết
+    `MM-DD`, `DD/MM` hai chữ số hoặc `YYYY-MM-DD`;
   - dòng có dấu hiệu KẾT QUẢ sau lúc nói ("Đo:", "đạt", "quá mép", "không về"…) được cộng thêm BIEN_DO ngày;
   - bỏ CẢ DÒNG / hàng bảng có BẤT KỲ mốc ≥ han, kèm các dòng con thụt sâu hơn (gạch đầu dòng con của mục ví dụ đó),
     bảng ngay sau một dòng bị bỏ kết thúc bằng ':', và dòng nhãn trơ trọi (vd "- **Ví dụ**:") khi mọi dòng con đã bỏ;
@@ -21,6 +26,8 @@ Ghi ra thư mục đích 4 file: 3 sổ tay (bot_v5/so_tay/*.md) + giong_noi.md 
     gắn mốc gần nhất) từ han trở đi → bỏ (vd "(85,0–85,5k; 81–82k)" lấy từ ví dụ tháng 10);
   - giữ tiêu đề, `<details>`, luật / số [đo] tổng hợp không kèm ngày; bảng luôn còn hàng tiêu đề + hàng kẻ.
 Đầu mỗi file: 1 dòng "Lọc theo T = …; bỏ N dòng có ngày ≥ T". In số dòng bỏ mỗi file.
+Kèm thư mục con `gon/`: cùng 4 file, 3 sổ tay bỏ mục "Ví dụ" / bảng <details> / dòng trích dẫn (ban_gon) — `/nhan-dinh`
+đọc bản này cho nhanh; cần ví dụ của một case thì Grep bản đầy đủ cùng thư mục.
 Kiểm: python3 bot_v5/kiem_tra_so_tay_den.py
 """
 import argparse, datetime as dt, re, sys
@@ -33,7 +40,6 @@ NGUON = [DAY / "so_tay" / "1_huong_giu_lat_tin.md", DAY / "so_tay" / "2_trendlin
 TINH_HOA = GOC / "so_tay" / "SO_TAY_TINH_HOA.md"
 DANH_SACH = GOC / "transcripts" / "danh_sach.tsv"
 RA_MAC_DINH = DAY / "_so_tay_T"
-NAM = 2026          # năm của mốc không ghi năm (MM-DD, DD/MM, T7)
 BIEN_DO = 30        # ngày: dòng kết quả ("Đo:"…) mô tả diễn biến SAU mốc → coi như kéo tới mốc + 30 ngày
 VN = dt.timezone(dt.timedelta(hours=7))
 
@@ -41,19 +47,21 @@ VN = dt.timezone(dt.timedelta(hours=7))
 R_LINK = re.compile(r"\]\((?:https?://|\.\./|\./)[^)\s]*\)")
 R_VIDEO = re.compile(r"(?:[?&]v=|youtu\.be/)([\w-]{11})")
 R_ANH = re.compile(r"([\w-]{11})_\d{6}\.jpg")
-R_DU_BAO = re.compile(r"(?<!\w)[TQ]\d{1,2}(?:\s*[-–]\s*[TQ]?\d{1,2})?/20\d\d")  # "T11-12/2026", "Q2/2027" = dự báo
+R_DU_BAO = re.compile(r"(?<!\w)([TQ])(\d{1,2})(?:\s*[-–]\s*[TQ]?(\d{1,2}))?/(20\d\d)")  # "T11-12/2026", "Q2/2027"
 R_ISO = re.compile(r"(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)")
 R_DMY = re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})/(20\d\d)(?!\d)")
 R_MY = re.compile(r"(?<![\d/])(\d{1,2})/(20\d\d)(?!\d)")
-R_MD = re.compile(r"(?<![\w.,:-])(\d{2})-(\d{2})(?![\d:])(?:/(\d{2})(?![\d-]))?")
+R_MD = re.compile(r"(?<![\w.,:-])(\d{2})-(\d{2})(?!\d|:\d)(?:[/–](\d{2})(?![\d-]))?")
 R_DM = re.compile(r"(?<![\w/.,])(\d{2})/(\d{2})(?![\d/])(?!\s*=)")
 R_DM_NGAY = re.compile(r"(?:ngày\s+)(\d{1,2})/(\d{1,2})(?![\d/])|(?<![\w/.,])(\d{1,2})/(\d{1,2})(?![\d/])"
                        r"(?=\s+(?:sáng|đêm|chiều|tối|trưa)\b)")
 R_THANG_O = re.compile(r"^\**\s*T(\d{1,2})\s*\**$")                      # ô bảng "T7"
-R_NHAN_THANG = re.compile(r"^\s*(?:>\s*)?(?:[-*+]\s+)?\*\*Tháng\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\*\*")  # "- **Tháng 9–10**:"
+R_CHU_THANG = re.compile(r"(?<![\w/])[Tt]háng\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?(?![\d/]|\s*lần)")  # "tháng 10", "**Tháng 9–10**"
+R_TRICH = re.compile(r'"[^"]*"|«[^»]*»|“[^”]*”')
 R_KQ = re.compile(r"\bĐo\b(?!/)|\bđạt\b|quá mép|không về|không tới|rồi lên|rồi xuống|sau đó giá|giá rụng|rụng tiếp|lên tận|về đúng")
 
 _NGAY_VIDEO = None
+_MOC_CUOI = None
 
 
 def ngay_video():
@@ -74,6 +82,20 @@ def ngay_video():
                 ra.setdefault(m[2], dt.date.fromisoformat(m[1]))
         _NGAY_VIDEO = ra
     return _NGAY_VIDEO
+
+
+def moc_cuoi():
+    """Ngày buổi live mới nhất đã thu: không mốc THẬT nào trong sổ tay muộn hơn ngày này (sổ tay rút từ các buổi đó)."""
+    global _MOC_CUOI
+    if _MOC_CUOI is None:
+        _MOC_CUOI = max(ngay_video().values(), default=dt.date.today())
+    return _MOC_CUOI
+
+
+def _nam(thang, ngay=1):
+    """Năm của mốc không ghi năm: năm gần nhất mà (tháng, ngày) đó không muộn hơn moc_cuoi()."""
+    r = moc_cuoi()
+    return r.year if (thang, ngay) <= (r.month, r.day) else r.year - 1
 
 
 def _ngay(y, m, d):
@@ -99,7 +121,7 @@ def tim_ngay_vt(s):
 
     # thay bằng khoảng trắng cùng độ dài → vị trí khớp chuỗi gốc
     s = R_LINK.sub(lambda m: "](" + " " * (len(m.group(0)) - 3) + ")", s)
-    s = R_ANH.sub(xoa, R_DU_BAO.sub(xoa, s))
+    s = R_ANH.sub(xoa, s)
 
     def quet(r, ham):
         nonlocal s
@@ -109,31 +131,51 @@ def tim_ngay_vt(s):
                 ra.extend((m.start(), y) for y in (x if isinstance(x, list) else [x]))
         s = r.sub(xoa, s)
 
-    # năm > NAM = mốc DỰ BÁO (vd "halving 4/2028", "Q2/2027"), không phải sự kiện đã xảy ra → không tính
-    quet(R_ISO, lambda m: _ngay(int(m[1]), int(m[2]), int(m[3])) if int(m[1]) <= NAM else None)
-    quet(R_DMY, lambda m: _ngay(int(m[3]), int(m[2]), int(m[1])) if int(m[3]) <= NAM else None)
-    quet(R_MY, lambda m: _cuoi_thang(int(m[2]), int(m[1])) if int(m[2]) <= NAM else None)
+    nam_cuoi = moc_cuoi().year
+
+    def du_bao(m):
+        # "T10/2026" đã qua là mốc thật (cả tháng / quý); còn ở tương lai so với buổi mới nhất = dự báo, không tính
+        k = int(m[3] or m[2]) * (3 if m[1] == "Q" else 1)
+        x = _cuoi_thang(int(m[4]), k)
+        return x if x and x <= moc_cuoi() else None
+    quet(R_DU_BAO, du_bao)
+    # năm lớn hơn năm của buổi mới nhất = mốc DỰ BÁO (vd "halving 4/2028"), không phải sự kiện đã xảy ra → không tính
+    quet(R_ISO, lambda m: _ngay(int(m[1]), int(m[2]), int(m[3])) if int(m[1]) <= nam_cuoi else None)
+    quet(R_DMY, lambda m: _ngay(int(m[3]), int(m[2]), int(m[1])) if int(m[3]) <= nam_cuoi else None)
+    quet(R_MY, lambda m: _cuoi_thang(int(m[2]), int(m[1])) if int(m[2]) <= nam_cuoi else None)
 
     def md(m):
-        a = _ngay(NAM, int(m[1]), int(m[2]))
+        a = _ngay(_nam(int(m[1]), int(m[2])), int(m[1]), int(m[2]))
         if not a:
             return None
-        b = _ngay(NAM, int(m[1]), int(m[3])) if m[3] else None
+        b = _ngay(a.year, int(m[1]), int(m[3])) if m[3] else None
         return [a] + ([b] if b else [])
     quet(R_MD, md)
 
     def dm(m):
-        a = _ngay(NAM, int(m[2]), int(m[1]))
+        a = _ngay(_nam(int(m[2]), int(m[1])), int(m[2]), int(m[1])) if 1 <= int(m[2]) <= 12 else None
         if a:
             return a
         # DD/MM không hợp lệ: chỉ coi là MM/DD khi đứng cạnh mũi tên khoảng ngày (vd "08/28 → 10/22")
         canh = s[max(0, m.start() - 4):m.start()] + s[m.end():m.end() + 4]
-        return _ngay(NAM, int(m[1]), int(m[2])) if "→" in canh else None
+        return _ngay(_nam(int(m[1]), int(m[2])), int(m[1]), int(m[2])) if "→" in canh and 1 <= int(m[1]) <= 12 else None
     quet(R_DM, dm)
-    quet(R_DM_NGAY, lambda m: _ngay(NAM, int(m[2] or m[4]), int(m[1] or m[3])))
-    m = R_NHAN_THANG.match(s)
-    if m:
-        ra.append((m.start(), _cuoi_thang(NAM, int(m[2] or m[1]))))
+
+    def dm_ngay(m):
+        thang, ngay = int(m[2] or m[4]), int(m[1] or m[3])
+        return _ngay(_nam(thang, ngay), thang, ngay) if 1 <= thang <= 12 else None
+    quet(R_DM_NGAY, dm_ngay)
+
+    # "tháng 12" trong lời trích là điều người đó NÓI vào ngày của câu trích (dự báo / nhắc lại) — ngày của câu trích đã
+    # được tính riêng; chỉ chữ "tháng N" của người tổng hợp (thống kê theo tháng) mới là mốc
+    trich = [m.span() for m in R_TRICH.finditer(s)]
+
+    def chu_thang(m):
+        thang = int(m[2] or m[1])
+        if not 1 <= thang <= 12 or any(a <= m.start() < b for a, b in trich):
+            return None
+        return _cuoi_thang(_nam(thang), thang)
+    quet(R_CHU_THANG, chu_thang)
     return [(v, x) for v, x in ra if x]
 
 
@@ -348,7 +390,8 @@ def loc_bang(khoi, han, tk, theo_muc=False, gia_dau=None):
     ra = []
     for d in khoi[2:]:
         o = tach_o(d)
-        thang = [_cuoi_thang(NAM, int(m[1])) for m in (R_THANG_O.match(c.strip()) for c in o) if m]
+        thang = [_cuoi_thang(_nam(int(m[1])), int(m[1])) for m in (R_THANG_O.match(c.strip()) for c in o)
+                 if m and 1 <= int(m[1]) <= 12]
         bo_hang = any(x and x >= han for x in thang) or gia_sau(d, han, gia_dau)
         moi = list(o)
         if not bo_hang and theo_muc:
@@ -495,13 +538,36 @@ def dong_dau(T, han, tk):
     return s + ". Ví dụ còn lại đều trước T — không mở bản gốc."
 
 
+def ban_gon(van):
+    """Bản gọn để đọc nhanh (~40% dung lượng): bỏ khối <details> (bảng đợt view), mục "Ví dụ" và dòng / hàng bảng chỉ là
+    trích dẫn YouTube. Chỉ BỎ dòng của bản đã lọc theo T → không thể thêm thông tin nào sau T."""
+    ra, trong_details, trong_vd = [], False, False
+    for l in van.split("\n"):
+        if l.startswith("<details"):
+            trong_details = True
+        if trong_details:
+            trong_details = not l.startswith("</details")
+            continue
+        if re.match(r"- \*\*Ví dụ", l):
+            trong_vd = True
+            continue
+        if trong_vd:
+            if l.startswith("  ") or not l.strip():
+                continue
+            trong_vd = False
+        if "youtube.com" in l and l.lstrip().startswith(("- [", "|")):
+            continue
+        ra.append(l)
+    return "\n".join(ra)
+
+
 def tao(t_str, ra=None, in_ra=True):
     T = doc_t(t_str)
     han = T.date()
     # mặc định: thư mục RIÊNG theo T (bot_v5/_so_tay_T/<YYYYMMDD_HHMM>/) — nhiều phiên chạy song song không ghi đè nhau
     thu_muc = Path(ra) if ra else RA_MAC_DINH / T.strftime("%Y%m%d_%H%M")
-    thu_muc.mkdir(parents=True, exist_ok=True)
-    for p in thu_muc.glob("*.md"):
+    (thu_muc / "gon").mkdir(parents=True, exist_ok=True)
+    for p in [*thu_muc.glob("*.md"), *(thu_muc / "gon").glob("*.md")]:
         p.unlink()
     nguon = [(p.name, p.read_text(encoding="utf-8"), False) for p in NGUON] + [("giong_noi.md", phan_c(), True)]
     gia_dau = lap_gia_dau([van for _, van, _ in nguon])
@@ -510,6 +576,7 @@ def tao(t_str, ra=None, in_ra=True):
         moi, tk = loc_van_ban(van, han, theo_muc, gia_dau)
         moi = dong_dau(T, han, tk) + "\n\n" + moi
         (thu_muc / ten).write_text(moi, encoding="utf-8")
+        (thu_muc / "gon" / ten).write_text(moi if theo_muc else ban_gon(moi), encoding="utf-8")
         tk["con"] = len(moi.split("\n")) - 2
         thong_ke[ten] = tk
         if in_ra:

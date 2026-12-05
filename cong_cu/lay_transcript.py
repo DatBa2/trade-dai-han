@@ -40,8 +40,9 @@ def goi_yt(args):
     if _lan_goi_cuoi and cho > 0:
         time.sleep(cho)
     _lan_goi_cuoi = time.time()
-    r = subprocess.run(["yt-dlp", "--extractor-args", "youtube:lang=vi", *args],
-                       capture_output=True, text=True)
+    # Windows: không ép UTF-8 thì luồng đọc stdout lỗi giải mã tiêu đề tiếng Việt → r.stdout = None
+    r = subprocess.run(["yt-dlp", "--encoding", "utf-8", "--extractor-args", "youtube:lang=vi", *args],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     if any(c in r.stderr for c in CHAN):
         log("■ YouTube chặn/nghi bot — DỪNG. Lỗi:", r.stderr.strip()[-300:])
         sys.exit(2)

@@ -14,6 +14,8 @@ const goi = (method, params = {}) => new Promise(r => { const i = ++id; cho_tl.s
 const ngu = ms => new Promise(r => setTimeout(r, ms));
 
 await goi('Emulation.setDeviceMetricsOverride', { width: +rong, height: +cao, deviceScaleFactor: 1, mobile: false });
+// chup_ngoai.py chụp nhiều tab song song: giả lập tab đang được focus để tab nền không bị Chrome hãm vẽ / hãm timer
+await goi('Emulation.setFocusEmulationEnabled', { enabled: true });
 await goi('Page.enable');
 await goi('Page.navigate', { url });
 await ngu(+cho);
@@ -44,6 +46,8 @@ for (const b of JSON.parse(buocJson)) {
 }
 if (cuonToi) await goi('Runtime.evaluate', { expression: `(() => { const h = [...document.querySelectorAll('h1,h2,h3,div,span')].find(x => (x.innerText||'').trim().startsWith(${JSON.stringify(cuonToi.split(' ')[0])}) && (x.innerText||'').includes('Liquidation Heatmap')); if (h) h.scrollIntoView(); })()` });
 await ngu(4000);
+await goi('Page.bringToFront');
+await ngu(500);
 const anh = await goi('Page.captureScreenshot', { format: 'png' });
 fs.writeFileSync(ra, Buffer.from(anh.result.data, 'base64'));
 // chữ trên trang cạnh ảnh: số liệu đọc được bằng máy, không phải đoán từ pixel

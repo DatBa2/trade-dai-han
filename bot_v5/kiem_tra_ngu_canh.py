@@ -77,7 +77,8 @@ def _sao_tin(t, kieu, dich):
     """Bản sao du_lieu/tin_tuc: Polymarket / kết quả FOMC / thông cáo sau t bị xoá hoặc đầu độc. Lịch công bố giữ (biết trước)."""
     goc = Path(tin_tuc.THU_MUC)
     (dich / "_goc").mkdir(parents=True, exist_ok=True)
-    shutil.copy(goc / "lich_kinh_te_2026.csv", dich / "lich_kinh_te_2026.csv")
+    for p in goc.glob("lich_kinh_te_*.csv"):
+        shutil.copy(p, dich / p.name)
     tu = dt.datetime.fromtimestamp(t, NG.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     with (goc / "polymarket_fed.csv").open(newline="", encoding="utf-8") as f:
         rd = csv.DictReader(f)
@@ -97,20 +98,21 @@ def _sao_tin(t, kieu, dich):
     def qd_ts(ngay):  # giờ quyết định FOMC 14:00 ET
         d = dt.datetime.strptime(ngay, "%Y-%m-%d").replace(hour=14, tzinfo=tin_tuc.ET)
         return d.timestamp()
-    with (goc / "fomc_ket_qua_2026.csv").open(newline="", encoding="utf-8") as f:
-        rd = csv.DictReader(f)
-        cot = rd.fieldnames
-        ds = []
-        for r in rd:
-            if qd_ts(r["ngay_quyet_dinh"]) <= t:
-                ds.append(r)
-            elif kieu == "doc":
-                r.update({"quyet_dinh": "DOC", "thay_doi_bps": "500", "phan_doi": "DOC"})
-                ds.append(r)
-    with (dich / "fomc_ket_qua_2026.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cot)
-        w.writeheader()
-        w.writerows(ds)
+    for p_kq in goc.glob("fomc_ket_qua_*.csv"):
+        with p_kq.open(newline="", encoding="utf-8") as f:
+            rd = csv.DictReader(f)
+            cot = rd.fieldnames
+            ds = []
+            for r in rd:
+                if qd_ts(r["ngay_quyet_dinh"]) <= t:
+                    ds.append(r)
+                elif kieu == "doc":
+                    r.update({"quyet_dinh": "DOC", "thay_doi_bps": "500", "phan_doi": "DOC"})
+                    ds.append(r)
+        with (dich / p_kq.name).open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cot)
+            w.writeheader()
+            w.writerows(ds)
     for p in (goc / "_goc").glob("fomc_statement_*.html"):
         ngay = p.stem.split("_")[-1]
         if qd_ts(f"{ngay[:4]}-{ngay[4:6]}-{ngay[6:]}") <= t:
@@ -290,6 +292,29 @@ def kiem_ngoai_chart(hs, t):
          "(e) T = 2026-09-17 11:00: gap 01-20 92.075–92.730 còn phía trên (tháng 9 người đó nhắc gap kéo lên 90–92)")
 
 
+def kiem_cache():
+    """Phép cắt cụt lọc theo `dong_utc` trong cache nên không bắt được nến bị gán giờ đóng sớm hơn thật (vd phần tử "đang
+    chạy" của Yahoo 1d lưu thành nến ngày đã đóng, đóng trước cả giờ mở) → kiểm thẳng trên cache."""
+    xau, tong = [], 0
+    for p in sorted(NG.CACHE_MAC_DINH.glob("*.csv")):
+        with p.open(newline="") as f:
+            for r in csv.DictReader(f):
+                tong += 1
+                if NG.tu_s_utc(r["dong_utc"]) <= NG.tu_s_utc(r["mo_utc"]):
+                    xau.append(f"{p.name} {r['mo_utc']}→{r['dong_utc']}")
+    kiem(not xau, f"(f) {tong} dòng cache đều có giờ đóng > giờ mở" + (f" — sai: {xau[:5]}" if xau else ""))
+    goc = [(k * 3600, k * 3600 + 3600, 1.0, 2.0, 0.5, 1.5, 1.0) for k in (12, 13, 14)]
+    goc.append((15 * 3600 + 1800, 16 * 3600 + 1800, 1.0, 9.0, 0.5, 8.0, 1.0))
+    cu = NG._yahoo_goc
+    NG._yahoo_goc = lambda *a, **k: goc
+    try:
+        _n, ds = NG._chuoi_yahoo("DXY", "4H", 16 * 3600, NG.CACHE_MAC_DINH, True)
+    finally:
+        NG._yahoo_goc = cu
+    kiem(len(ds) == 1 and ds[0].h == 2.0 and ds[0].c == 1.5,
+         "(f) Yahoo 4H: nến 1h mở 15:30 (đóng 16:30) không lọt vào nến 4H đóng 16:00")
+
+
 def main():
     bo_a = "--khong-a" in sys.argv
     ket_qua = {}
@@ -315,6 +340,8 @@ def main():
         kiem_phan_moi(ca[0], ca[1], NC.doc_t(ca[2]), ket_qua[ca][0], ket_qua[ca][2])
     print("\n=== (e) mục 7: gap CME · BTC.D · USDT.D ===")
     kiem_ngoai_chart(hs_btc, NC.doc_t(CA[0][2]))
+    print("\n=== (f) cache: mọi nến đóng SAU giờ mở · Yahoo 4H gộp theo giờ đóng ===")
+    kiem_cache()
     print("\nKẾT QUẢ:", "PASS hết" if not LOI else f"{len(LOI)} FAIL")
     sys.exit(1 if LOI else 0)
 

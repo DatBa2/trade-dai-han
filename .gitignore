@@ -8,3 +8,6 @@ __pycache__/
 /*.jpg
 /*.jpeg
 /*.png
+
+# Âm thanh tải tạm để Whisper chép lời (lớn, tải lại được)
+transcripts/whisper/*.m4a

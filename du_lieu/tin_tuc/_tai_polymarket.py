@@ -1,4 +1,4 @@
-# Tai chuoi gia Polymarket 'Fed decision in <thang>' 2026 (gamma + clob, chunk 14 ngay, fidelity 60). Chay: python3 -I _tai_polymarket.py trong thu muc nay.
+# Tai chuoi gia Polymarket 'Fed decision in <thang>' 2026-2027 (gamma + clob, chunk 14 ngay, fidelity 60). Chay: python3 -I _tai_polymarket.py trong thu muc nay.
 import json,subprocess,datetime,time
 from concurrent.futures import ThreadPoolExecutor
 def get(u):
@@ -10,7 +10,9 @@ def get(u):
 S={'2026-01':['fed-decision-in-january'],'2026-03':['fed-decision-in-march-885'],'2026-04':['fed-decision-in-april'],
 '2026-06':['fed-decision-in-june-825'],'2026-07':['fed-decision-in-july-181'],
 '2026-09':['fed-decision-in-september-568','fed-decision-in-september-762'],
-'2026-10':['fed-decision-in-october-20260617190323537'],'2026-12':['fed-decision-in-december-20260729232808632']}
+'2026-10':['fed-decision-in-october-20260617190323537'],'2026-12':['fed-decision-in-december-20260729232808632'],
+'2027-01':['fed-decision-in-january-20260729233815502'],'2027-03':['fed-decision-in-march-2027'],
+'2027-04':['fed-decision-in-april-2027']}
 iso=lambda s:int(datetime.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp())
 now=int(time.time())
 jobs=[]

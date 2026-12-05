@@ -78,7 +78,7 @@ def quet_ngay(dong):
     lay(r"(20\d\d)-(\d\d)-(\d\d)", lambda m: _d(int(m[1]), int(m[2]), int(m[3])) if int(m[1]) <= NAM else None)
     lay(r"(\d{1,2})/(\d{1,2})/(20\d\d)", lambda m: _d(int(m[3]), int(m[2]), int(m[1])) if int(m[3]) <= NAM else None)
     lay(r"(?<!\d)(\d{1,2})/(20\d\d)", lambda m: _thang(int(m[2]), int(m[1])))
-    lay(r"(?<![\d.,])(\d{2})-(\d{2})(?![\d:])", lambda m: _d(NAM, int(m[1]), int(m[2])))
+    lay(r"(?<![\d.,])(\d{2})-(\d{2})(?!\d|:\d)", lambda m: _d(NAM, int(m[1]), int(m[2])))
     lay(r"(?<!\d)(\d{2})-(\d{2})/(\d{2})(?!\d)", lambda m: _d(NAM, int(m[1]), int(m[3])))
 
     def dm(m):
@@ -92,6 +92,9 @@ def quet_ngay(dong):
     m = re.match(r"^\s*(?:[-*+]\s+)?\*\*Tháng\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\*\*", dong)
     if m:
         ra.append((_thang(NAM, int(m[2] or m[1])), m.group(0)))
+    ngoai_trich = re.sub(r'"[^"]*"|«[^»]*»|“[^”]*”', lambda m: " " * len(m.group(0)), s)
+    for m in re.finditer(r"(?<![\w/])[Tt]háng\s+(\d{1,2})(?![\d/]|\s*lần)", ngoai_trich):  # thống kê theo tháng của người tổng hợp
+        ra.append((_thang(NAM, int(m[1])), m.group(0)))
     if dong.lstrip().startswith("|"):
         for o in dong.strip().strip("|").split("|"):
             m = re.match(r"^\**\s*T(\d{1,2})\s*\**$", o.strip())
@@ -206,10 +209,29 @@ def kiem_t(t_str, tmp, ten_kiem):
 
 
 # ---------------- kiểm bộ nhận dạng / luật lọc ----------------
+def kiem_nam_moi():
+    """Sang năm mới: mốc không ghi năm mơ hồ giữa hai năm phải hiểu là năm MỚI; ngày có năm ≤ năm của buổi mới nhất là thật."""
+    STD._MOC_CUOI = dt.date(2027, 2, 10)
+    try:
+        han = dt.date(2027, 1, 10)
+        lot = [x for x in ("[01-12] view GIẢM", "2027-01-12 phá đáy", "12/01/2027 phá đáy", "thống kê tháng 2: GIẢM 8",
+                           "mốc T1/2027") if not STD.qua_han(x, han)]
+        giu = [x for x in ("[03-12] view GIẢM", "2026-12-20 phá đáy", "halving 4/2028", "Q3/2027 mới đảo chiều")
+               if STD.qua_han(x, han)]
+        moi, _tk = STD.loc_van_ban("| Tháng | Pha |\n|---|---|\n| T1 | a |\n| T3 | b |\n", han)
+        kiem(not lot and not giu and "| T1 |" not in moi and "| T3 |" in moi,
+             f"(e) buổi mới nhất 2027-02-10, T 2027-01-10: mốc tháng 1–2/2027 bị lọc, mốc 2026 và dự báo được giữ"
+             + (f" — lọt: {lot}" if lot else "") + (f" — lọc thừa: {giu}" if giu else ""))
+    finally:
+        STD._MOC_CUOI = None
+
+
 def kiem_nhan_dang():
+    STD._MOC_CUOI = dt.date(2026, 12, 3)  # các ca dưới ghi kỳ vọng theo năm 2026; kiem_nam_moi() thử riêng lúc sang năm
     ca_khong = ["LẬT 10/22 = 45%", "khoảng 1/2 downtrend", "7/10 = 70%", "T7–CN chạy chung một nhịp", "[00:12:39]",
                 "30/30/30", "EMA 34/89/200", "1/19 ảnh có MA", "11/17 (65%)", "Q1–Q2/2027", "halving 4/2028",
-                "mép 84k), 2.313–7.000 giá", "giá 50-50", "đáy khoảng T11-12/2026", "(10/45 lệnh không quá mép)"]
+                "mép 84k), 2.313–7.000 giá", "giá 50-50", "đáy khoảng T11-12/2026", "(10/45 lệnh không quá mép)",
+                '"Gần 90% ngồi sợ tháng 12 tăng lãi suất"', "2 tháng 1 lần", "12–15 tháng gần nhất", "8/9 mua an toàn"]
     id_buoi, ngay_buoi = next(iter(NGAY_BUOI.items()))
     ca_co = {"[03-23 00:42:55](https://x/y)": [dt.date(2026, 3, 23)],
              "[01-07 · 00:09:11](https://x)": [dt.date(2026, 1, 7)],
@@ -223,6 +245,11 @@ def kiem_nhan_dang():
              "(2026-01-06 → 2026-10-30)": [dt.date(2026, 1, 6), dt.date(2026, 10, 30)],
              "02-04 · D1": [dt.date(2026, 2, 4)],
              "- **Tháng 9–10**: dùng lại": [dt.date(2026, 10, 31)],
+             "| **Tháng 10** | x |": [dt.date(2026, 10, 31)],
+             "lên 22% mốc tháng 10": [dt.date(2026, 10, 31)],
+             "mốc T10/2026": [dt.date(2026, 10, 31)],
+             "(03-12: SL dưới 65.200)": [dt.date(2026, 3, 12)],
+             "10-28–30 đi ngang": [dt.date(2026, 10, 28), dt.date(2026, 10, 30)],
              f"[ảnh](../../so_tay/khung/{id_buoi}_002930.jpg)": [ngay_buoi],
              f"[00:12](https://www.youtube.com/watch?v={id_buoi}&t=5s)": [ngay_buoi]}
     ok = True
@@ -235,6 +262,8 @@ def kiem_nhan_dang():
             ok = False
             print("     nhận sai:", x, STD.tim_ngay(x), "≠", ky_vong)
     kiem(ok, f"(e) bộ nhận dạng ngày: {len(ca_khong)} ca KHÔNG phải ngày + {len(ca_co)} ca có ngày — đúng hết")
+    STD._MOC_CUOI = None
+    kiem_nam_moi()
 
     han = dt.date(2026, 7, 1)
     van = ("| Tháng | Pha |\n|---|---|\n| T6 | a |\n| T9 | b |\n\n"
@@ -289,9 +318,19 @@ def main():
         buf = io.StringIO()
         with redirect_stdout(buf):
             ma = STD.main(["2026-09-21 11:00", "--ra", str(Path(tmp) / "cli")])
+        cli = Path(tmp) / "cli"
         ok = ma == 0 and all(f"{ten}: bỏ " in buf.getvalue() for ten in FILE_RA) and \
-            sorted(p.name for p in (Path(tmp) / "cli").iterdir()) == sorted(FILE_RA)
-        kiem(ok, "(c) CLI: ghi đúng 4 file, in số dòng bỏ mỗi file")
+            sorted(p.name for p in cli.iterdir()) == sorted(FILE_RA + ["gon"])
+        kiem(ok, "(c) CLI: ghi đúng 4 file + thư mục gon/, in số dòng bỏ mỗi file")
+        # bản gọn chỉ được BỎ dòng của bản đã lọc theo T, không được thêm dòng nào
+        thua = {ten: sum(1 for d in (cli / "gon" / ten).read_text(encoding="utf-8").split("\n")
+                         if d not in set((cli / ten).read_text(encoding="utf-8").split("\n")))
+                for ten in FILE_RA}
+        nho_hon = all(len((cli / "gon" / t).read_text(encoding="utf-8")) <= len((cli / t).read_text(encoding="utf-8"))
+                      for t in FILE_RA)
+        kiem(sorted(p.name for p in (cli / "gon").iterdir()) == sorted(FILE_RA) and nho_hon and not any(thua.values()),
+             "(c) gon/: đủ 4 file, mọi dòng đều có trong bản đã lọc (" +
+             ", ".join(f"{k} thừa {v}" for k, v in thua.items()) + ")")
     # (d) số dòng còn lại đơn điệu theo T + ngưỡng
     thu_tu = ["2025-12-01 10:00", "2026-03-01 10:00", "2026-07-15 10:00", "2026-09-21 11:00"]
     ok_dd, ok_nguong, dong_in = True, True, []

@@ -12,6 +12,7 @@ Cách dùng: python -X utf8 bot_v5/chup_ngoai.py [ten_trang ...] [--ra <thu_muc>
   mặc định chụp mọi trang trong TRANG → bot_v5/_web/<YYYYMMDD_HHMM giờ chụp VN>/
 """
 import argparse, datetime as dt, json, os, subprocess, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 DAY = Path(__file__).resolve().parent
@@ -25,6 +26,8 @@ VN = dt.timezone(dt.timedelta(hours=7))
 # ten: (url, rộng, cao, chờ ms) — những thứ người đó xem mà hồ sơ không có (NHAP_VAI §1.5, ST1 C9–C10)
 TRANG = {
     "cg_heatmap": ("https://www.coinglass.com/pro/futures/LiquidationHeatMap", 1600, 1300, 25000),
+    "cg_heatmap_eth": ("https://www.coinglass.com/pro/futures/LiquidationHeatMap?coin=ETH&type=pair&symbol=Binance_ETHUSDT",
+                       1600, 1300, 25000),
     "cg_thanh_ly": ("https://www.coinglass.com/LiquidationData", 1600, 2200, 20000),
     "cg_long_short": ("https://www.coinglass.com/LongShortRatio", 1600, 2200, 20000),
     "cg_oi": ("https://www.coinglass.com/BitcoinOpenInterest", 1600, 2200, 20000),
@@ -63,6 +66,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("trang", nargs="*", help=f"mặc định tất cả: {', '.join(TRANG)}")
     ap.add_argument("--ra", default=None)
+    ap.add_argument("--luong", type=int, default=4, help="số trang chụp cùng lúc (1 = tuần tự như cũ)")
     a = ap.parse_args()
     ds = a.trang or list(TRANG)
     sai = [x for x in ds if x not in TRANG]
@@ -74,13 +78,22 @@ def main():
     ra.mkdir(parents=True, exist_ok=True)
     meta = {"chup_luc_vn": luc.strftime("%Y-%m-%d %H:%M"), "chi_dung_khi": "T là nến vừa đóng, chup_luc − T ≤ 4 giờ",
             "trang": {}}
-    for ten in ds:
+    def chup(ten):
         url, rong, cao, cho = TRANG[ten]
-        r = subprocess.run(["node", str(GOC / "cong_cu" / "chup_web.mjs"), url, str(ra / f"{ten}.png"),
-                            str(rong), str(cao), str(cho)], capture_output=True, text=True, encoding="utf-8")
+        try:  # chup_web.mjs không tự hết giờ: tab treo (mất mạng, Chrome đơ) thì không được giữ cả lần chụp
+            r = subprocess.run(["node", str(GOC / "cong_cu" / "chup_web.mjs"), url, str(ra / f"{ten}.png"),
+                                str(rong), str(cao), str(cho)], capture_output=True, text=True, encoding="utf-8",
+                               timeout=cho / 1000 + 90)
+        except subprocess.TimeoutExpired:
+            r = subprocess.CompletedProcess([], 1, "", f"quá {cho / 1000 + 90:.0f} giây không xong")
         ok = r.returncode == 0 and (ra / f"{ten}.png").exists()
-        meta["trang"][ten] = {"url": url, "ok": ok, "luc_vn": dt.datetime.now(VN).strftime("%Y-%m-%d %H:%M")}
-        print(("✓ " if ok else "✗ ") + ten, "" if ok else (r.stderr or r.stdout).strip()[-300:])
+        return ten, url, ok, r, dt.datetime.now(VN).strftime("%Y-%m-%d %H:%M")
+
+    # Mỗi trang một tab riêng (chup_web.mjs mở /json/new) nên chụp song song được; thời gian chủ yếu là chờ trang vẽ
+    with ThreadPoolExecutor(max_workers=a.luong) as ex:
+        for ten, url, ok, r, luc_vn in ex.map(chup, ds):
+            meta["trang"][ten] = {"url": url, "ok": ok, "luc_vn": luc_vn}
+            print(("✓ " if ok else "✗ ") + ten, "" if ok else (r.stderr or r.stdout).strip()[-300:])
     (ra / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print("■", ra)
 
