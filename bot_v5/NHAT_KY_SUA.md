@@ -497,3 +497,9 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
   - 6 / 8 lệnh "khớp ảo" của luật A biến mất ở luật B (7 nhận định bị loại vì mọi vùng đã qua lúc phát hành).
   - 30 lệnh, gần hết là SHORT BTC / ETH cùng chiều trong một tháng −42% → không đủ để nói plan có hay không có lợi thế;
     từ ngày sửa luật 30/11 mới có 2 lệnh đóng.
+- **Nguồn bị chặn → vào bằng Chrome của bot** (user 05/12: "cái nào chặn call api thì vào bằng chrome, chụp bằng giao
+  diện rồi phân tích ảnh"). Lịch BLS 2027: lưu 12 trang lịch tháng bằng `cong_cu/lay_html.mjs` (Chrome cổng 9333) →
+  `lich_kinh_te_2027.csv` đủ 92 sự kiện, có 12 kỳ JOLTS; ngày CPI / PPI / NFP từ BLS trùng khớp 36 / 36 với bản dựng từ
+  lịch OMB. `chup_ngoai.py` thêm 2 trang TradingView: `tv_cme` (CME BTC1! H1) và `tv_dxy` (DXY H4) — hai thứ không sàn nào
+  có, hồ sơ vẫn lấy nến từ Yahoo; hỏi live thì nhìn chart thật để đối chiếu (đã chụp thử: chart CME tuần này liền mạch,
+  không có gap mới, khớp mục 7 hồ sơ).

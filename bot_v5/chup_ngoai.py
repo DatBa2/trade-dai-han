@@ -35,6 +35,9 @@ TRANG = {
     "cg_so_du_san": ("https://www.coinglass.com/Balance", 1600, 2600, 20000),
     "tv_btc_d": ("https://www.tradingview.com/chart/?symbol=CRYPTOCAP%3ABTC.D&interval=240", 1600, 1000, 15000),
     "tv_usdt_d": ("https://www.tradingview.com/chart/?symbol=CRYPTOCAP%3AUSDT.D&interval=240", 1600, 1000, 15000),
+    # không sàn nào có 2 chart này; hồ sơ lấy nến từ Yahoo (trễ ~15 phút) → hỏi live thì nhìn thẳng chart thật
+    "tv_cme": ("https://www.tradingview.com/chart/?symbol=CME%3ABTC1!&interval=60", 1600, 1000, 15000),
+    "tv_dxy": ("https://www.tradingview.com/chart/?symbol=TVC%3ADXY&interval=240", 1600, 1000, 15000),
 }
 
 

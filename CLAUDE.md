@@ -71,9 +71,12 @@ file luật → MÃ/KHUNG/T → `so_tay_den.py` → đọc 4 file sổ tay đã 
   năm theo buổi live mới nhất trong `transcripts/danh_sach.tsv`; ghi chú mới viết ngày 2 chữ số `MM-DD` / `DD/MM` hoặc
   `YYYY-MM-DD`); kèm bản gọn `gon/`
   (bỏ ví dụ / trích dẫn, ~50% dung lượng) mà `/nhan-dinh` đọc mặc định.
-- `chup_ngoai.py`: dữ liệu không có API (Coinglass heatmap / thanh lý / ETF / số dư sàn, TradingView BTC.D / USDT.D) chụp
+- `chup_ngoai.py`: dữ liệu không có API (Coinglass heatmap / thanh lý / ETF / số dư sàn, TradingView BTC.D / USDT.D, chart
+  CME BTC1! và DXY) chụp
   bằng Chrome thật (hồ sơ riêng `%LOCALAPPDATA%/trade-dai-han/chrome`, cổng 9333, `cong_cu/chup_web.mjs`) → ảnh + chữ ở
-  `bot_v5/_web/`. Chỉ cho hỏi live (lúc chụp − T ≤ 4h).
+  `bot_v5/_web/`. Chỉ cho hỏi live (lúc chụp − T ≤ 4h). **Nguồn nào chặn gọi API / curl thì vào bằng Chrome này** (user
+  chốt 05/12): chụp giao diện rồi đọc ảnh + chữ, hoặc lưu HTML bằng `node cong_cu/lay_html.mjs <url> <file>` (đã dùng cho
+  lịch BLS 2027).
 
 **Đo với thị trường** (thước chính từ 24/11/2026): hướng đúng sau 72h. Nhãn hướng H4 cuối buổi của người đó
 (`hoc_v5/nhan/`, 180 buổi) là một mốc so sánh / nguồn đặc trưng, không phải đáp án. Thử học trọng số theo nhãn người đó

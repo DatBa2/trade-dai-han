@@ -45,6 +45,8 @@ Windows chỉ có `python` → chạy `python -X utf8 bot_v5/…` thay `python3 
    Cần khung nhỏ / vàng thì chạy thêm theo NHAP_VAI Bước 6 / §7.
 4b. **Chỉ khi hỏi LIVE** (giờ hiện tại − T ≤ 4 giờ): `python3 bot_v5/chup_ngoai.py` → đọc `bot_v5/_web/<thư mục vừa in>/`
    (Coinglass + TradingView BTC.D / USDT.D, NHAP_VAI §1.5). T quá khứ → bỏ bước này, không đọc `bot_v5/_web/`.
+   Thư mục đó có thêm `tv_cme.png` (chart CME BTC1! H1 thật — đối chiếu gap CME ở mục 7 hồ sơ, vốn lấy từ Yahoo trễ ~15
+   phút) và `tv_dxy.png` (DXY H4): nhìn ảnh, ảnh và hồ sơ lệch nhau thì tin ảnh và ghi rõ.
 5. **Kiểm chéo** giá đóng cuối của hồ sơ với ảnh (NHAP_VAI §2.4). Lệch → hỏi lại user.
 6. **Phân tích từ trên xuống** (NHAP_VAI §3, bước 0 → 8), chỉ dùng hồ sơ. Không dùng trí nhớ về giá sau T.
 7. **Trả lời** đúng khuôn `MAU_TRA_LOI.md` phần A (11 mục + dòng "Dữ liệu dùng tới"), tiếng Việt, dứt khoát.

@@ -124,3 +124,10 @@ Cap nhat khi nguon cong bo them:
    `None`) -> dong them tay bi mat, tru khi sua `None` thanh `'1209'` (khi do dong FOMC 12/2026 trong lich 2026 doi nguon_url).
 4. Khi Fed dang ngay bien ban (~3 tuan sau): 2027 -> tai lai trang Fed + chay `_xay_dung_2027.py`; ky 12/2026 -> them tay
    (script 2027 chi doc panel 2027).
+
+## Cap nhat 05/12/2026 (chieu): lich BLS 2027 da du
+bls.gov tra 403 cho curl va Wayback tra 429, nhung mo bang trinh duyet thi binh thuong -> luu 12 trang
+`https://www.bls.gov/schedule/2027/MM_sched.htm` bang Chrome cua bot (cong 9333):
+`node cong_cu/lay_html.mjs <url> du_lieu/tin_tuc/_goc/bls_2027_MM_sched.html`, roi chay lai `_xay_dung_2027.py`.
+Ket qua: 92 su kien (them 12 ky JOLTS, gio 10:00 ET); 36 dong CPI / PPI / NFP lay tu trang BLS trung khop tung ngay voi ban
+dung tu lich OMB truoc do (0 dong doi) -> hai nguon xac nhan nhau. Con thieu: bien ban FOMC. Nam sau lam y nhu vay.

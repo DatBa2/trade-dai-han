@@ -1,81 +1,93 @@
 su_kien,ngay_gio_et,ngay_gio_vn,ky,nguon_url,ghi_chu
-NFP,2027-01-08 08:30,2027-01-08 20:30,Th12/2026,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-01-13 08:30,2027-01-13 20:30,Th12/2026,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-01-14 08:30,2027-01-14 20:30,Th12/2026,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+JOLTS,2027-01-05 10:00,2027-01-05 22:00,Th11/2026,https://www.bls.gov/schedule/2027/01_sched.htm,
+NFP,2027-01-08 08:30,2027-01-08 20:30,Th12/2026,https://www.bls.gov/schedule/2027/01_sched.htm,
+CPI,2027-01-13 08:30,2027-01-13 20:30,Th12/2026,https://www.bls.gov/schedule/2027/01_sched.htm,
+PPI,2027-01-14 08:30,2027-01-14 20:30,Th12/2026,https://www.bls.gov/schedule/2027/01_sched.htm,
 FOMC,2027-01-27 14:00,2027-01-28 02:00,Hop 26-27/01,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-01-27 14:30,2027-01-28 02:30,Hop bao FOMC 26-27/01,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
 GDP,2027-01-28 08:30,2027-01-28 20:30,Q4/2026,https://www.bea.gov/news/schedule/next-year,GDP Advance Estimate
 PCE,2027-01-28 08:30,2027-01-28 20:30,Th12/2026,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-khac,2027-01-29 08:30,2027-01-29 20:30,Q4/2026,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Employment Cost Index; Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-NFP,2027-02-05 08:30,2027-02-05 20:30,Th1/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-02-11 08:30,2027-02-11 20:30,Th1/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-02-12 08:30,2027-02-12 20:30,Th1/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+khac,2027-01-29 08:30,2027-01-29 20:30,Q4/2026,https://www.bls.gov/schedule/2027/01_sched.htm,Employment Cost Index
+JOLTS,2027-02-02 10:00,2027-02-02 22:00,Th12/2026,https://www.bls.gov/schedule/2027/02_sched.htm,
+NFP,2027-02-05 08:30,2027-02-05 20:30,Th1/2027,https://www.bls.gov/schedule/2027/02_sched.htm,
+CPI,2027-02-11 08:30,2027-02-11 20:30,Th1/2027,https://www.bls.gov/schedule/2027/02_sched.htm,
+PPI,2027-02-12 08:30,2027-02-12 20:30,Th1/2027,https://www.bls.gov/schedule/2027/02_sched.htm,
 GDP,2027-02-25 08:30,2027-02-25 20:30,Q4/2026,https://www.bea.gov/news/schedule/next-year,GDP Second Estimate
 PCE,2027-02-25 08:30,2027-02-25 20:30,Th1/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-03-05 08:30,2027-03-05 20:30,Th2/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-03-10 08:30,2027-03-10 20:30,Th2/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-03-12 08:30,2027-03-12 20:30,Th2/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+NFP,2027-03-05 08:30,2027-03-05 20:30,Th2/2027,https://www.bls.gov/schedule/2027/03_sched.htm,
+JOLTS,2027-03-09 10:00,2027-03-09 22:00,Th1/2027,https://www.bls.gov/schedule/2027/03_sched.htm,
+CPI,2027-03-10 08:30,2027-03-10 20:30,Th2/2027,https://www.bls.gov/schedule/2027/03_sched.htm,
+PPI,2027-03-12 08:30,2027-03-12 20:30,Th2/2027,https://www.bls.gov/schedule/2027/03_sched.htm,
 FOMC,2027-03-17 14:00,2027-03-18 01:00,Hop 16-17/03,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-03-17 14:30,2027-03-18 01:30,Hop bao FOMC 16-17/03,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
+JOLTS,2027-03-30 10:00,2027-03-30 21:00,Th2/2027,https://www.bls.gov/schedule/2027/03_sched.htm,
 GDP,2027-03-31 08:30,2027-03-31 19:30,Q4/2026,https://www.bea.gov/news/schedule/next-year,GDP Third Estimate
 PCE,2027-03-31 08:30,2027-03-31 19:30,Th2/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-04-02 08:30,2027-04-02 19:30,Th3/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-04-13 08:30,2027-04-13 19:30,Th3/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-04-14 08:30,2027-04-14 19:30,Th3/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+NFP,2027-04-02 08:30,2027-04-02 19:30,Th3/2027,https://www.bls.gov/schedule/2027/04_sched.htm,
+CPI,2027-04-13 08:30,2027-04-13 19:30,Th3/2027,https://www.bls.gov/schedule/2027/04_sched.htm,
+PPI,2027-04-14 08:30,2027-04-14 19:30,Th3/2027,https://www.bls.gov/schedule/2027/04_sched.htm,
 FOMC,2027-04-28 14:00,2027-04-29 01:00,Hop 27-28/04,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-04-28 14:30,2027-04-29 01:30,Hop bao FOMC 27-28/04,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
 GDP,2027-04-29 08:30,2027-04-29 19:30,Q1/2027,https://www.bea.gov/news/schedule/next-year,GDP Advance Estimate
 PCE,2027-04-29 08:30,2027-04-29 19:30,Th3/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-khac,2027-04-30 08:30,2027-04-30 19:30,Q1/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Employment Cost Index; Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-NFP,2027-05-07 08:30,2027-05-07 19:30,Th4/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-05-12 08:30,2027-05-12 19:30,Th4/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-05-13 08:30,2027-05-13 19:30,Th4/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+khac,2027-04-30 08:30,2027-04-30 19:30,Q1/2027,https://www.bls.gov/schedule/2027/04_sched.htm,Employment Cost Index
+JOLTS,2027-05-04 10:00,2027-05-04 21:00,Th3/2027,https://www.bls.gov/schedule/2027/05_sched.htm,
+NFP,2027-05-07 08:30,2027-05-07 19:30,Th4/2027,https://www.bls.gov/schedule/2027/05_sched.htm,
+CPI,2027-05-12 08:30,2027-05-12 19:30,Th4/2027,https://www.bls.gov/schedule/2027/05_sched.htm,
+PPI,2027-05-13 08:30,2027-05-13 19:30,Th4/2027,https://www.bls.gov/schedule/2027/05_sched.htm,
 GDP,2027-05-27 08:30,2027-05-27 19:30,Q1/2027,https://www.bea.gov/news/schedule/next-year,GDP Second Estimate
 PCE,2027-05-27 08:30,2027-05-27 19:30,Th4/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-06-04 08:30,2027-06-04 19:30,Th5/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+JOLTS,2027-06-02 10:00,2027-06-02 21:00,Th4/2027,https://www.bls.gov/schedule/2027/06_sched.htm,
+NFP,2027-06-04 08:30,2027-06-04 19:30,Th5/2027,https://www.bls.gov/schedule/2027/06_sched.htm,
 FOMC,2027-06-09 14:00,2027-06-10 01:00,Hop 8-9/06,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-06-09 14:30,2027-06-10 01:30,Hop bao FOMC 8-9/06,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
-CPI,2027-06-10 08:30,2027-06-10 19:30,Th5/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-06-11 08:30,2027-06-11 19:30,Th5/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+CPI,2027-06-10 08:30,2027-06-10 19:30,Th5/2027,https://www.bls.gov/schedule/2027/06_sched.htm,
+PPI,2027-06-11 08:30,2027-06-11 19:30,Th5/2027,https://www.bls.gov/schedule/2027/06_sched.htm,
 GDP,2027-06-25 08:30,2027-06-25 19:30,Q1/2027,https://www.bea.gov/news/schedule/next-year,GDP Third Estimate
 PCE,2027-06-25 08:30,2027-06-25 19:30,Th5/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-07-02 08:30,2027-07-02 19:30,Th6/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-07-14 08:30,2027-07-14 19:30,Th6/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-07-15 08:30,2027-07-15 19:30,Th6/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+JOLTS,2027-06-29 10:00,2027-06-29 21:00,Th5/2027,https://www.bls.gov/schedule/2027/06_sched.htm,
+NFP,2027-07-02 08:30,2027-07-02 19:30,Th6/2027,https://www.bls.gov/schedule/2027/07_sched.htm,
+CPI,2027-07-14 08:30,2027-07-14 19:30,Th6/2027,https://www.bls.gov/schedule/2027/07_sched.htm,
+PPI,2027-07-15 08:30,2027-07-15 19:30,Th6/2027,https://www.bls.gov/schedule/2027/07_sched.htm,
 FOMC,2027-07-28 14:00,2027-07-29 01:00,Hop 27-28/07,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-07-28 14:30,2027-07-29 01:30,Hop bao FOMC 27-28/07,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
 GDP,2027-07-29 08:30,2027-07-29 19:30,Q2/2027,https://www.bea.gov/news/schedule/next-year,GDP Advance Estimate
 PCE,2027-07-29 08:30,2027-07-29 19:30,Th6/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-khac,2027-07-30 08:30,2027-07-30 19:30,Q2/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Employment Cost Index; Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-NFP,2027-08-06 08:30,2027-08-06 19:30,Th7/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-08-10 08:30,2027-08-10 19:30,Th7/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-08-11 08:30,2027-08-11 19:30,Th7/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+khac,2027-07-30 08:30,2027-07-30 19:30,Q2/2027,https://www.bls.gov/schedule/2027/07_sched.htm,Employment Cost Index
+JOLTS,2027-08-03 10:00,2027-08-03 21:00,Th6/2027,https://www.bls.gov/schedule/2027/08_sched.htm,
+NFP,2027-08-06 08:30,2027-08-06 19:30,Th7/2027,https://www.bls.gov/schedule/2027/08_sched.htm,
+PPI,2027-08-10 08:30,2027-08-10 19:30,Th7/2027,https://www.bls.gov/schedule/2027/08_sched.htm,
+CPI,2027-08-11 08:30,2027-08-11 19:30,Th7/2027,https://www.bls.gov/schedule/2027/08_sched.htm,
 GDP,2027-08-25 08:30,2027-08-25 19:30,Q2/2027,https://www.bea.gov/news/schedule/next-year,GDP Second Estimate
 PCE,2027-08-25 08:30,2027-08-25 19:30,Th7/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-09-03 08:30,2027-09-03 19:30,Th8/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-09-10 08:30,2027-09-10 19:30,Th8/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-09-14 08:30,2027-09-14 19:30,Th8/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+JOLTS,2027-08-31 10:00,2027-08-31 21:00,Th7/2027,https://www.bls.gov/schedule/2027/08_sched.htm,
+NFP,2027-09-03 08:30,2027-09-03 19:30,Th8/2027,https://www.bls.gov/schedule/2027/09_sched.htm,
+PPI,2027-09-10 08:30,2027-09-10 19:30,Th8/2027,https://www.bls.gov/schedule/2027/09_sched.htm,
+CPI,2027-09-14 08:30,2027-09-14 19:30,Th8/2027,https://www.bls.gov/schedule/2027/09_sched.htm,
 FOMC,2027-09-15 14:00,2027-09-16 01:00,Hop 14-15/09,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-09-15 14:30,2027-09-16 01:30,Hop bao FOMC 14-15/09,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
 GDP,2027-09-30 08:30,2027-09-30 19:30,Q2/2027,https://www.bea.gov/news/schedule/next-year,GDP Third Estimate
 PCE,2027-09-30 08:30,2027-09-30 19:30,Th8/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-10-08 08:30,2027-10-08 19:30,Th9/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-10-14 08:30,2027-10-14 19:30,Th9/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-10-15 08:30,2027-10-15 19:30,Th9/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+JOLTS,2027-10-05 10:00,2027-10-05 21:00,Th8/2027,https://www.bls.gov/schedule/2027/10_sched.htm,
+NFP,2027-10-08 08:30,2027-10-08 19:30,Th9/2027,https://www.bls.gov/schedule/2027/10_sched.htm,
+CPI,2027-10-14 08:30,2027-10-14 19:30,Th9/2027,https://www.bls.gov/schedule/2027/10_sched.htm,
+PPI,2027-10-15 08:30,2027-10-15 19:30,Th9/2027,https://www.bls.gov/schedule/2027/10_sched.htm,
 FOMC,2027-10-27 14:00,2027-10-28 01:00,Hop 26-27/10,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,"Quyet dinh lai suat 14:00 ET; trang Fed ghi them 'Monetary Policy Strategy Meeting' - chua ro co quyet dinh lai suat hay khong, kiem lai truoc ky hop"
 khac,2027-10-27 14:30,2027-10-28 01:30,Hop bao FOMC 26-27/10,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,"Hop bao Chu tich Fed 14:30 ET; trang Fed ghi them 'Monetary Policy Strategy Meeting' - chua ro co quyet dinh lai suat hay khong, kiem lai truoc ky hop"
 GDP,2027-10-28 08:30,2027-10-28 19:30,Q3/2027,https://www.bea.gov/news/schedule/next-year,GDP Advance Estimate
 PCE,2027-10-28 08:30,2027-10-28 19:30,Th9/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-khac,2027-10-29 08:30,2027-10-29 19:30,Q3/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Employment Cost Index; Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-NFP,2027-11-05 08:30,2027-11-05 19:30,Th10/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-11-10 08:30,2027-11-10 20:30,Th10/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-11-12 08:30,2027-11-12 20:30,Th10/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+khac,2027-10-29 08:30,2027-10-29 19:30,Q3/2027,https://www.bls.gov/schedule/2027/10_sched.htm,Employment Cost Index
+JOLTS,2027-11-02 10:00,2027-11-02 21:00,Th9/2027,https://www.bls.gov/schedule/2027/11_sched.htm,
+NFP,2027-11-05 08:30,2027-11-05 19:30,Th10/2027,https://www.bls.gov/schedule/2027/11_sched.htm,
+CPI,2027-11-10 08:30,2027-11-10 20:30,Th10/2027,https://www.bls.gov/schedule/2027/11_sched.htm,
+PPI,2027-11-12 08:30,2027-11-12 20:30,Th10/2027,https://www.bls.gov/schedule/2027/11_sched.htm,
 FOMC,2027-11-17 14:00,2027-11-18 02:00,Hop 16-17/11,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Quyet dinh lai suat 14:00 ET
 khac,2027-11-17 14:30,2027-11-18 02:30,Hop bao FOMC 16-17/11,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,Hop bao Chu tich Fed 14:30 ET
 GDP,2027-11-24 08:30,2027-11-24 20:30,Q3/2027,https://www.bea.gov/news/schedule/next-year,GDP Second Estimate
 PCE,2027-11-24 08:30,2027-11-24 20:30,Th10/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
-NFP,2027-12-03 08:30,2027-12-03 20:30,Th11/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-CPI,2027-12-10 08:30,2027-12-10 20:30,Th11/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
-PPI,2027-12-15 08:30,2027-12-15 20:30,Th11/2027,https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf,Ngay theo lich OMB PFEI 2027; gio 08:30 ET theo thong le BLS (nguon khong ghi gio)
+JOLTS,2027-12-01 10:00,2027-12-01 22:00,Th10/2027,https://www.bls.gov/schedule/2027/12_sched.htm,
+NFP,2027-12-03 08:30,2027-12-03 20:30,Th11/2027,https://www.bls.gov/schedule/2027/12_sched.htm,
+CPI,2027-12-10 08:30,2027-12-10 20:30,Th11/2027,https://www.bls.gov/schedule/2027/12_sched.htm,
+PPI,2027-12-15 08:30,2027-12-15 20:30,Th11/2027,https://www.bls.gov/schedule/2027/12_sched.htm,
 GDP,2027-12-22 08:30,2027-12-22 20:30,Q3/2027,https://www.bea.gov/news/schedule/next-year,GDP Third Estimate
 PCE,2027-12-22 08:30,2027-12-22 20:30,Th11/2027,https://www.bea.gov/news/schedule/next-year,Personal Income and Outlays (gom PCE)
