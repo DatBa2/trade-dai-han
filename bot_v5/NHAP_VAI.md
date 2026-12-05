@@ -64,7 +64,10 @@
    trên sàn) + TradingView CRYPTOCAP BTC.D / USDT.D H4 → `bot_v5/_web/<YYYYMMDD_HHMM giờ chụp>/`. Đọc `<trang>.txt` lấy
    số, `<trang>.png` xem heatmap / đường BTC.D–USDT.D. Ghi rõ "dữ liệu chụp lúc HH:MM, sau T x phút". BTC.D / USDT.D
    TradingView có thì dùng thay proxy CMC. T quá khứ → KHÔNG chạy, KHÔNG đọc `bot_v5/_web/` (số lúc chụp là tương
-   lai so với T). Hyblock cần tài khoản → chưa có trong danh sách chụp.
+   lai so với T). Hyblock KHÔNG chụp (user chốt 05/12/2026): Coinglass đã cho biết phe nào đông và lệch bao nhiêu —
+   dùng tỉ lệ thanh lý mở "Shorts (above price) / Longs (below price)" + cụm lớn ở `cg_heatmap.txt`, long/short 24h ở
+   `cg_thanh_ly.txt`, long/short ratio ở `cg_long_short.txt` thay cho delta Hyblock của người đó; hỏi live có các file
+   này thì KHÔNG ghi "không có dữ liệu Hyblock".
 6. Giờ là **giờ VN (UTC+7)**. H4 đóng 03:00 / 07:00 / 11:00 / 15:00 / 19:00 / 23:00; D1 đóng 07:00; tuần đóng 07:00 thứ Hai.
 
 ---
@@ -371,7 +374,7 @@
 - **USDT.D / BTC.D** (hồ sơ mục 7, proxy) [ST1 C9]: hướng đọc theo mấy ngày gần nhất (dòng "10 ngày"), không theo mức đổi
   30 ngày. USDT.D tăng / phá lên → cảnh báo BTC, hạn chế long; USDT.D nhích / gãy xuống → động lực hồi, không short đuổi. BTC.D + USDT.D cùng tăng → không long altcoin. Đứng sau cấu trúc giá, không đổi nhãn
   một mình.
-- **Phe đông (Hyblock / heatmap)** [ST1 C10]: hồ sơ KHÔNG có; hỏi live thì xem `cg_heatmap.png` + `cg_thanh_ly.txt` /
+- **Phe đông (Hyblock / heatmap — bot dùng Coinglass thay Hyblock, §1.5)** [ST1 C10]: hồ sơ KHÔNG có; hỏi live thì xem `cg_heatmap.png` + `cg_thanh_ly.txt` /
   `cg_long_short.txt` của `chup_ngoai.py` (§1.5), không có thì ghi "không có dữ liệu". Người đó chỉ dùng để hoãn lệnh
   ("không short" không có nghĩa là long) → không tự suy ra TĂNG. Cụm thanh lý dày sát giá = chỗ có thể bị quét trước
   (chặng 1), không phải hướng.

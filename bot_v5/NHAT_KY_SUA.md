@@ -503,3 +503,7 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
   lịch OMB. `chup_ngoai.py` thêm 2 trang TradingView: `tv_cme` (CME BTC1! H1) và `tv_dxy` (DXY H4) — hai thứ không sàn nào
   có, hồ sơ vẫn lấy nến từ Yahoo; hỏi live thì nhìn chart thật để đối chiếu (đã chụp thử: chart CME tuần này liền mạch,
   không có gap mới, khớp mục 7 hồ sơ).
+- **Hyblock → Coinglass** (user 05/12: "hyblock thì có thằng coinglass báo rồi, về cơ bản biết long short nghiêng lệch bao
+  nhiêu"): không thêm Hyblock vào danh sách chụp. `NHAP_VAI.md` §1.5 + §7 và `MAU_TRA_LOI.md` mục 9: độ lệch phe đông lấy
+  từ Coinglass (thanh lý mở short phía trên / long phía dưới, cụm lớn, long/short 24h, long/short ratio); hỏi live có các
+  file đó thì không ghi "không có dữ liệu Hyblock". Cách dùng theo [ST1 C10] giữ nguyên: chỉ để HOÃN lệnh, không đổi hướng.
