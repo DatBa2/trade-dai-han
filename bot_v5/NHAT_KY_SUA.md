@@ -513,3 +513,13 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
   lại và chịu trách nhiệm cuối. T quá khứ giữ nguyên cấm. Sửa `.claude/commands/nhan-dinh.md` (mục "Agent phụ khi hỏi
   LIVE") và `CLAUDE.md` mục Bất biến. Cần theo dõi: nhận định của mã do agent làm có lệch chất lượng so với phiên chính
   không (bộ chấm tách theo mã sẵn).
+- **Công cụ hỗ trợ** (user 05/12: "được làm đi"; không đổi luật nhận định):
+  - `bot_v5/chuan_bi.py` — một lệnh thay các bước 3 → 4b của `/nhan-dinh`: sổ tay lọc, nối Polymarket, hồ sơ từng mã (mã
+    đầu trước, còn lại song song) + vàng, chụp web chạy nền, tự chờ sàn chốt nến khi `live`, lưu bản hồ sơ đã dùng vào
+    `_so_tay_T/`. Thử T 04/12 11:00 với BTC + ETH + vàng: 6 giây (không web).
+  - `ngu_canh.py --gon` — bản đọc nhanh: bảng nến Tháng 6 / W1 8 / D1 14 / khung hỏi 20 dòng cuối, mọi thứ khác giữ nguyên
+    (BTC 41,5KB → 34,1KB). Bản mặc định không đổi một byte.
+  - `.claude/hooks/chan_file_khoa.py` + `.claude/settings.json` — chặn Edit / Write lên file khoá sha256 (thử 8 / 8 đường
+    dẫn đúng; thử thật: sửa `cong_cu/chi_bao.py` bị từ chối). `settings.json` cũng cho chạy sẵn 12 script chỉ đọc.
+  - `.claude/agents/doc-web-chup.md` (sonnet) và `nhan-dinh-ma-phu.md` (opus) — brief cố định, kèm danh sách cấm, cho hai
+    việc được giao khi hỏi live.

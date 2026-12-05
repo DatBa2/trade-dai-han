@@ -1,7 +1,7 @@
 ---
 description: Bot v5 — nhận định coin như người phân tích FAM Trading từ ảnh chart quá khứ
 argument-hint: "[đường dẫn ảnh | MÃ KHUNG \"YYYY-MM-DD HH:MM\"] [đang long/short giá …]"
-allowed-tools: Read, Write, Grep, Agent, Bash(python -X utf8 bot_v5/ve_chart.py:*), Bash(python3 bot_v5/so_tay_den.py:*), Bash(rtk proxy python3 bot_v5/so_tay_den.py:*), Bash(python3 bot_v5/ngu_canh.py:*), Bash(rtk proxy python3 bot_v5/ngu_canh.py:*), Bash(python3 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 bot_v5/so_tay_den.py:*), Bash(python -X utf8 bot_v5/ngu_canh.py:*), Bash(python -X utf8 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 du_lieu/tin_tuc/_noi_polymarket.py:*), Bash(ls:*), Bash(mkdir:*), Bash(date:*)
+allowed-tools: Read, Write, Grep, Agent, Bash(python -X utf8 bot_v5/chuan_bi.py:*), Bash(python -X utf8 bot_v5/ve_chart.py:*), Bash(python3 bot_v5/so_tay_den.py:*), Bash(rtk proxy python3 bot_v5/so_tay_den.py:*), Bash(python3 bot_v5/ngu_canh.py:*), Bash(rtk proxy python3 bot_v5/ngu_canh.py:*), Bash(python3 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 bot_v5/so_tay_den.py:*), Bash(python -X utf8 bot_v5/ngu_canh.py:*), Bash(python -X utf8 bot_v5/chup_ngoai.py:*), Bash(python -X utf8 du_lieu/tin_tuc/_noi_polymarket.py:*), Bash(ls:*), Bash(mkdir:*), Bash(date:*)
 ---
 
 Bạn chạy **bot v5**: nhập vai người phân tích BTC kênh FAM Trading, mô phỏng thuần, không thêm ý riêng.
@@ -13,6 +13,12 @@ có thể kèm lệnh đang cầm, vd "đang long 78.500".)
 Làm đúng thứ tự. Agent phụ: T quá khứ → KHÔNG gọi; hỏi LIVE → chỉ được dùng theo mục "Agent phụ khi hỏi LIVE" bên dưới
 (nếu môi trường bắt tiền tố `rtk` thì chạy `rtk proxy python3 …` để không bị lọc;
 Windows chỉ có `python` → chạy `python -X utf8 bot_v5/…` thay `python3 bot_v5/…`).
+
+**Một lệnh thay cho bước 3 → 4b** (làm đúng các bước đó, phần độc lập chạy song song, tự chờ sàn chốt nến):
+`python -X utf8 bot_v5/chuan_bi.py live BTC ETH` (hoặc `"<T>" <MÃ…>`; `--khung`, `--khong-web`, `--khong-vang`) → in thư mục
+sổ tay gọn, hồ sơ từng mã (đọc bản `…_gon.md`; cần bảng nến dài hơn thì Grep / Read bản đầy đủ cùng tên), hồ sơ vàng,
+thư mục web chụp, và ghi rõ LIVE hay T QUÁ KHỨ. Trong lúc lệnh chạy thì đọc 2 file luật. Bước 3 → 4b bên dưới mô tả lệnh
+này làm gì và là cách chạy tay khi cần riêng từng phần.
 
 **Cho nhanh** (không đổi nội dung, chỉ đổi cách chạy):
 - Biết MÃ / KHUNG / T rồi thì gửi CÙNG MỘT message: `so_tay_den.py`, `ngu_canh.py` của từng mã (BTC chạy trước hoặc cùng
@@ -28,11 +34,11 @@ tuyệt đối: repo có sẵn view thật của người đó và giá sau T, a
 - Phần lập luận chính của MÃ ĐẦU TIÊN (BTC nếu có trong yêu cầu) — từ chu kỳ xuống H4, chốt hướng 3 khung — luôn do
   phiên chính tự làm, một mạch, không chia.
 - Được giao, chạy song song (gửi trong cùng một message):
-  (a) **Đọc web chụp**: một agent đọc mọi `<trang>.txt` + `<trang>.png` trong thư mục `bot_v5/_web/<…>/` vừa chụp, trả bảng
+  (a) **Đọc web chụp** (agent `doc-web-chup`, đã định nghĩa sẵn ở `.claude/agents/`): một agent đọc mọi `<trang>.txt` + `<trang>.png` trong thư mục `bot_v5/_web/<…>/` vừa chụp, trả bảng
       số theo từng mã (thanh lý mở long / short + %, các cụm lớn kèm giá, thanh lý 24h, long/short ratio, USDT.D / BTC.D
       O-H-L-C nến đang chạy, chart CME có gap mới không, DXY) kèm tên file nguồn của từng số. Phiên chính Grep lại 2–3 số
       chính trong `.txt` trước khi dùng.
-  (b) **Mỗi mã ngoài mã đầu tiên một agent** (ETH, coin khác, vàng nếu user hỏi nhận định vàng): chỉ giao SAU khi phiên
+  (b) **Mỗi mã ngoài mã đầu tiên một agent** (agent `nhan-dinh-ma-phu`, đã kèm sẵn danh sách cấm; ETH, coin khác, vàng nếu user hỏi nhận định vàng): chỉ giao SAU khi phiên
       chính đã chốt hướng 3 khung của mã đầu tiên; brief gồm kết luận đó (hướng + 2–3 dòng lý do + mốc sai), T, đường dẫn
       hồ sơ của mã (phiên chính đã chạy `ngu_canh.py` sẵn), thư mục sổ tay đã lọc `gon/`, bảng web của (a). Agent tự đọc
       `NHAP_VAI.md`, `MAU_TRA_LOI.md`, 4 file sổ tay gọn, hồ sơ của mã → viết đủ khuôn A, ghi file đối chiếu (phần B), vẽ

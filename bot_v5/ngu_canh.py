@@ -6,6 +6,7 @@ Cách dùng (T là giờ VN, nến cuối dùng = nến ĐÃ ĐÓNG có giờ đ
   python3 bot_v5/ngu_canh.py ETH 1D "2026-10-01 07:00" --json
   python3 bot_v5/ngu_canh.py VANG 4H "2026-09-21 11:00" --so-nen 20
 Tuỳ chọn: --json (in JSON thay Markdown) · --so-nen N (số nến mỗi bảng, mặc định 30) · --utc (T là giờ UTC)
+          --gon (bản đọc nhanh: bảng nến Tháng 6 / W1 8 / D1 14 / khung hỏi 20 dòng cuối; mọi thứ khác giữ nguyên)
           --cache DIR (thư mục cache, mặc định bot_v5/cache) · --offline (chỉ đọc cache, không gọi mạng)
 MÃ: coin Binance USDT-M perp `<MÃ>USDT` (không có → Binance spot → OKX); VANG / DAU / NASDAQ = perp OKX (XAU / CL / US100);
     DXY qua Yahoo (không sàn nào có).
@@ -31,6 +32,8 @@ UTC, VN, NGAY = NG.UTC, NG.VN, NG.NGAY
 MOC_NHO = dt.datetime(2026, 7, 1, tzinfo=VN)
 FNG_URL = "https://api.alternative.me/fng/?limit=0"
 K_FRACTAL = 3
+GON_NEN = {"1M": 6, "1W": 8, "1D": 14}  # --gon: số nến cuối giữ lại ở bảng của khung lớn hơn khung hỏi
+GON_NEN_HOI = 20                        # --gon: số nến cuối của khung hỏi
 VOL_VUOT = 1.5
 FIBO_TL = (0.382, 0.5, 0.618, 0.786)
 FIBO_MR = (1.0, 1.618)
@@ -889,9 +892,11 @@ def _md_muc(m, d):
     return f"{fg(m['gia'], d)} ({fp(m['cach_pct'])})"
 
 
-def ve_markdown(hs):
+def ve_markdown(hs, gon=False):
     d = hs["so_le"]
     L = [f"# Hồ sơ ngữ cảnh — {hs['ma']} {hs['khung']} tại {hs['t_vn']} (giờ VN)", ""]
+    if gon:
+        L.append("- **BẢN GỌN**: bảng nến chỉ giữ các dòng cuối; chỉ báo, fractal, S/R, râu, Fibo, trendline, tin đủ như bản đầy đủ.")
     L.append(f"- **Mã**: {hs['ma']} · nguồn: {hs['nguon']} · **khung hỏi**: {hs['khung']}")
     L.append(f"- **T** = {hs['t_vn']} VN = {hs['t_utc']} UTC · {hs['thoi_gian']['thu']}")
     nc = hs["nen_cuoi"]
@@ -937,7 +942,8 @@ def ve_markdown(hs):
                      f" C {fg(dc['c'], d)} ({fp(pct(dc['c'], dc['o']))}) · vol {fv(dc['vol'])}")
             L += _md_gia_ht(m, d)
         L.append("")
-        L += _md_bang(m["bang"], d)
+        so = (GON_NEN_HOI if m["khung"] == hs["khung"] else GON_NEN.get(m["khung"], GON_NEN_HOI)) if gon else len(m["bang"])
+        L += _md_bang(m["bang"][-so:], d)
         fr = m["fractal"]
         L += ["", f"**Đỉnh/đáy fractal {K_FRACTAL}-{K_FRACTAL} đã xác nhận** (râu = giá cực trị; thân = đỉnh/đáy thân nến pivot):"]
         for kieu, ten in (("dinh", "Đỉnh"), ("day", "Đáy")):
@@ -1250,6 +1256,7 @@ def main(argv=None):
     ap.add_argument("--utc", action="store_true")
     ap.add_argument("--cache", default=None)
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--gon", action="store_true")
     a = ap.parse_args(argv)
     t = doc_t(a.t, a.utc)
     try:
@@ -1257,7 +1264,7 @@ def main(argv=None):
     except NG.LoiDuLieu as e:
         print(f"LỖI: {e}", file=sys.stderr)
         return 2
-    print(json.dumps(hs, ensure_ascii=False, indent=1) if a.json else ve_markdown(hs))
+    print(json.dumps(hs, ensure_ascii=False, indent=1) if a.json else ve_markdown(hs, a.gon))
     return 0
 
 

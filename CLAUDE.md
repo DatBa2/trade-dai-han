@@ -35,8 +35,10 @@ python -X utf8 bot_v5/cham_thi_truong.py --kiem   # bộ chấm theo thị trư�
 ```
 
 ```
+python -X utf8 bot_v5/chuan_bi.py live BTC ETH                    # MỘT lệnh cho /nhan-dinh: sổ tay lọc + Polymarket +
+                                                                  # hồ sơ từng mã (+ bản _gon) + vàng + chụp web; hoặc "<T>"
 python -X utf8 bot_v5/so_tay_den.py "2026-09-21 11:00"            # → bot_v5/_so_tay_T/20260921_1100/
-python -X utf8 bot_v5/ngu_canh.py BTC 4H "2026-08-14 11:00"       # --json · --so-nen N · --utc · --offline
+python -X utf8 bot_v5/ngu_canh.py BTC 4H "2026-08-14 11:00"       # --json · --so-nen N · --utc · --offline · --gon
 python -X utf8 bot_v5/cham_thi_truong.py                          # chấm mọi bot_v5/doi_chieu/*.md: hướng sau 72h vs
                                                                   # luôn TĂNG / luôn GIẢM / giữ view, lệnh theo plan,
                                                                   # mốc sai nào đã bị đóng qua · --ma · --tu · --csv
@@ -113,7 +115,9 @@ tầng đầu, sổ tay / quy tắc còn dẫn làm nguồn số liệu nên gi�
   mã đầu tiên luôn do phiên chính làm, phiên chính soát lại mọi kết quả. Luôn: không WebSearch/WebFetch, không đọc file cấm ở `NHAP_VAI.md` §1.4
   (`bot_v5/so_tay/` gốc, `so_tay/SO_TAY_TINH_HOA.md`, `transcripts/`, `phieu/`, `moc/`, `bang_chung/`, `hoc_v5/`, `thi/`,
   `so_tay/ghi_chu/`, `so_tay/khung/`, `nhan_dinh_bot/`, `doi_chieu/`, `bot_v5/doi_chieu/`) — đọc là thấy đáp án.
-- **File khoá sha256 — không sửa** (sửa = kết quả cũ mất hiệu lực); cần đổi thì báo user, làm bản mới:
+- **File khoá sha256 — không sửa** (sửa = kết quả cũ mất hiệu lực); cần đổi thì báo user, làm bản mới. Hook
+  `.claude/hooks/chan_file_khoa.py` (khai trong `.claude/settings.json`) chặn Edit / Write lên các file này; lệnh shell
+  thì không bị chặn nên vẫn phải tự giữ. Thêm file khoá mới → thêm vào danh sách `KHOA` của hook:
   - `hoc_v5/KHOA_NHAN.md` (bộ nhãn), `hoc_v5/giu_lat/LUAT_KHOA.md` (gồm `dac_trung.py`, `phan_tich.py`).
   - `cong_cu/cham_dich.py`, `cong_cu/dieu_kien.py`, `thi/dap_an_v2/nhan/` (từng khoá trong `thi/KHOA_CHAM.md` đã gỡ;
     kết quả `hoc_v5/giu_lat/` dựa vào chúng).
@@ -125,6 +129,13 @@ tầng đầu, sổ tay / quy tắc còn dẫn làm nguồn số liệu nên gi�
   người đó. Phản biện độc lập bằng Codex: prompt `GUI_CODEX_*.md`, kết quả `CODEX_NHAN_XET.md`, `kiem_cheo/`.
 - **Thu transcript** (`cong_cu/lay_transcript.py`): giữ giãn cách 60 giây/lần gọi YouTube, dừng khi bị chặn, Whisper
   luôn `--vad`; không đụng `transcripts/_cu/`, phụ đề gốc, schema `transcripts/danh_sach.tsv`.
+
+## Cấu hình Claude Code của repo (`.claude/`)
+
+- `commands/nhan-dinh.md`: lệnh `/nhan-dinh`. `agents/doc-web-chup.md` (sonnet, đọc web chụp → bảng số) và
+  `agents/nhan-dinh-ma-phu.md` (opus, nhận định một mã ngoài mã đầu tiên) — chỉ dùng khi hỏi LIVE.
+- `settings.json`: cho chạy sẵn các script chỉ đọc / chuẩn bị dữ liệu (`python -X utf8 bot_v5/…`), và hook chặn file khoá.
+- `hooks/chan_file_khoa.py`: xem mục Bất biến.
 
 ## Commit
 

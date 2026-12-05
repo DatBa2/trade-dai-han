@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -X utf8 bot_v5/chuan_bi.py *)",
+      "Bash(python -X utf8 bot_v5/ngu_canh.py *)",
+      "Bash(python -X utf8 bot_v5/so_tay_den.py *)",
+      "Bash(python -X utf8 bot_v5/chup_ngoai.py *)",
+      "Bash(python -X utf8 bot_v5/ve_chart.py *)",
+      "Bash(python -X utf8 bot_v5/cham_thi_truong.py *)",
+      "Bash(python -X utf8 bot_v5/kiem_tra_ngu_canh.py *)",
+      "Bash(python -X utf8 bot_v5/kiem_tra_so_tay_den.py *)",
+      "Bash(python -X utf8 hoc_v5/kiem_nhan.py *)",
+      "Bash(python -X utf8 hoc_v5/trendline/kiem_tra.py *)",
+      "Bash(python -X utf8 cong_cu/tin_tuc.py *)",
+      "Bash(python -X utf8 du_lieu/tin_tuc/_noi_polymarket.py *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -X utf8 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/chan_file_khoa.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
