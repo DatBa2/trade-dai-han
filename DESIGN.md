@@ -1,14 +1,18 @@
-# Bot nhận định BTC bắt chước 1 trader (hình mẫu)
+# Bot nhận định BTC — học công cụ từ 1 trader, chấm bằng thị trường
 
 > Giai đoạn: brainstorming xong 29/10/2026. **Hiện trạng 31/10/2026:** đã có 180 transcript + 180 phiếu nhận định +
 > 180 file mốc (`moc/`, 3.368 mốc), 232 ảnh khung chart trích từ video (`so_tay/khung/`), sổ tay tinh hoa, bộ thi v3
 > (`thi/`, đang phản biện), bot v4 luật máy đang làm (`bot_v4/`). Các yêu cầu user đã chốt bên dưới giữ nguyên.
 > Mọi bổ sung của user ghi tiếp vào đây.
+> **Đổi mục tiêu 24/11/2026 (user chốt):** thắng thị trường là thước đo chính; độ giống người đó chỉ còn là phụ (xem
+> "Mục tiêu", "Thước đo thành công").
 
 ## Mục tiêu
-Tái tạo **tư duy + thói quen** nhận định BTC của 1 người (livestream, giả định kênh FAM Trading 00:30).
-Người đó là **hình mẫu ban đầu** — bot học tư duy + thói quen của họ, đồng thời học từ kết quả
-thực tế để sửa sai, kể cả khi bot và người đó cùng sai (user chốt 29/10).
+**User chốt 24/11/2026:** áp vào thị trường phải **thắng**. Người đó (livestream kênh FAM Trading) cũng sai, nên **không
+phải đáp án để chấm**: học từ họ cách nhìn, tầm nhìn, khung thời gian, công cụ, tham số (EMA34/89/200/610, fractal,
+Fibo, mốc vô hiệu, tin tức...), nhưng **đích để học trọng số và để chấm là diễn biến giá thật**.
+~~Tái tạo tư duy + thói quen nhận định BTC của 1 người; người đó là hình mẫu ban đầu~~ (29/10, thay bởi dòng trên):
+vẫn giữ ý học từ kết quả thực tế để sửa sai, kể cả khi bot và người đó cùng sai.
 Bot đưa ra nhận định **khi user yêu cầu**, đối chiếu **theo từng ngày**.
 Đầu vào học phải có **lời nói + hình chart đồng bộ trong video**, đủ ngữ cảnh để hiểu người đó
 đang chỉ vào đâu và lập luận dựa trên hình nào (user chốt 29/10).
@@ -23,7 +27,8 @@ Bot đưa ra nhận định **khi user yêu cầu**, đối chiếu **theo từn
 - GIỮ VIEW (user 31/10): mặc định giữ view buổi trước; chỉ đổi khi có tác động (nến đóng qua mốc sai, chạm đích, tin/biến động
   lớn, đầu tuần/đầu tháng view lại khung lớn). PHÂN VÂN chỉ khi giá lấp lửng ở mốc quyết định, phải chờ nến xác nhận.
   Phải chỉ ra PHÁ VỠ GIẢ (break trap / fake out) khi thấy.
-- CHẤM (user 31/10): KHÔNG chấm theo 24h. ĐÚNG = chạm đích (râu cũng tính) trong hạn (vài ngày–2 tuần) TRƯỚC khi chạm SL /
+- ~~CHẤM (user 31/10)~~ → thay bởi "Thước đo thành công" (user 24/11: đúng hướng sau 72h); cách chấm cũ dưới đây
+  giữ làm thước PHỤ. CHẤM (user 31/10): KHÔNG chấm theo 24h. ĐÚNG = chạm đích (râu cũng tính) trong hạn (vài ngày–2 tuần) TRƯỚC khi chạm SL /
   nến đóng qua mốc sai; SAI chỉ khi chạm SL/mốc sai trước. `cong_cu/cham_dich.py`.
 - BẮT BUỘC thêm (user chốt 30/10): **(1) Râu nến** — râu trên/dưới gần nhất (giá, nến nào), có test lại không và vì sao;
   **(2) Vùng ổn** để vào lệnh (short và/hoặc long) — khoảng giá + LÝ DO vì sao ổn = các căn cứ hội tụ (râu, EMA Sonic R,
@@ -66,10 +71,21 @@ không dùng một trường cho cả ba:
 Thiếu giờ thật thì ghi rõ nguồn giờ (tên file / mặc định 10:00) và cờ "giờ không chắc", không tự điền.
 
 ## Thước đo thành công
-Theo dõi **độ giống người đó** để đánh giá việc học hình mẫu, đồng thời đo **độ đúng với thị trường
-và khả năng giảm lỗi sau khi sửa**. Bắt chước đúng nhưng cùng sai vẫn là lỗi cần học để sửa.
+**Chính (user chốt 24/11/2026): đúng hướng sau 72h.** TĂNG đúng khi giá 72h sau `gio_phat_hanh` cao hơn giá lúc phát
+hành, GIẢM ngược lại; kèm lãi/lỗ % theo hướng đó sau phí. PHÂN VÂN = không vào lệnh, đếm riêng (tỉ lệ đứng ngoài).
+Luôn so trên cùng thời điểm với các mốc: luôn TĂNG, luôn GIẢM, giữ view cũ, view của người đó. Thắng = hơn các mốc
+một cách có ý nghĩa thống kê, trên dữ liệu mới theo thời gian (walk-forward / live sau ngày khoá).
 
-| Thành phần | Chấm giống khi |
+**Cách cầm lệnh khi chấm lệnh (user 24/11/2026):** view trung hạn — vào rồi giữ ("vững tay chèo"), đánh theo H4 hoặc
+D1 tuỳ lúc; chỉ thoát khi râu chạm TP, hoặc khi sai: chờ nến ĐÚNG KHUNG đóng xác nhận rõ qua mốc sai rồi mới cắt (ở giá
+đóng), KHÔNG đặt lệnh SL sẵn. Chỉ chấm trong giai đoạn người đó live, cùng lắm 12–15 tháng gần nhất. Công cụ:
+`hoc_v5/lenh/lenh.py`.
+
+Phụ: chạm đích trước SL (`cong_cu/cham_dich.py`, cách chấm 31/10) và **độ giống người đó** (bảng dưới) — chỉ để chẩn
+đoán bot đọc công cụ của họ đúng chưa, không phải mục tiêu. ~~Theo dõi độ giống người đó để đánh giá việc học hình mẫu~~
+(29/10).
+
+| Thành phần (phụ) | Chấm giống khi |
 |---|---|
 | Hướng | trùng TĂNG / GIẢM / PHÂN VÂN |
 | Vùng giá chính (hỗ trợ/kháng cự) | lệch ≤ ngưỡng % (chốt sau khi xem dữ liệu) |
@@ -96,7 +112,7 @@ và kết quả lệnh nếu có; dùng kết quả này cho vòng học sửa s
    kịch bản, lệnh, lý do, tham chiếu đoạn nói và ảnh nguồn)
 3. Phiếu → sổ tay thói quen + huấn luyện bộ não số
 4. Sau nến đóng / khi user yêu cầu → bot ra 1 nhận định dứt khoát + ảnh chart có chú thích
-5. Hằng ngày: bot ra nhận định trước live → live xong lấy phiếu thật → bảng so độ giống
+5. Hằng ngày: bot ra nhận định → sau 72h chấm với giá thật (so các mốc + view người đó); độ giống chỉ tham khảo
 6. Đối chiếu giá thực tế → ghi **sổ sai** → học và sửa bot, kể cả khi cùng sai với người đó
 7. Kiểm tra bản sửa trên dữ liệu mới theo thời gian trước khi áp dụng
 

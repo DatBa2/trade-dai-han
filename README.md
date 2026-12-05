@@ -1,8 +1,10 @@
 # trade_dai_han — Bot bắt chước một người phân tích BTC
 
-Tái tạo **tư duy + thói quen** nhận định thị trường của một người phân tích BTC (kênh YouTube FAM Trading) từ 180 buổi
-livestream (06/01 → 30/10/2026), rồi dựng bot nhận định **giống người đó** (không chèn ý riêng). Thước đo chính là độ giống;
-lãi/lỗ là phụ. Thiết kế + mọi yêu cầu đã chốt: [`DESIGN.md`](DESIGN.md).
+Bot nhận định BTC học **công cụ / tham số / tầm nhìn** của một người phân tích (kênh YouTube FAM Trading, 180 buổi
+livestream 06/01 → 30/10/2026) và nhận định bằng đúng cách của người đó (không chèn ý riêng), nhưng **chấm bằng thị
+trường**: từ 24/11/2026 thước đo chính là đúng hướng sau 72h + lãi/lỗ sau phí so với các mốc luôn TĂNG / luôn GIẢM / giữ
+view (`python -X utf8 bot_v5/cham_thi_truong.py`); độ giống người đó chỉ còn là phụ. Thiết kế + mọi yêu cầu đã chốt:
+[`DESIGN.md`](DESIGN.md); hướng dẫn làm việc với repo: [`CLAUDE.md`](CLAUDE.md).
 
 ## Dùng ngay: bot v5 (nhận định từ ảnh chart)
 

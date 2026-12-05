@@ -4,8 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Dự án
 
-Tái tạo tư duy + thói quen nhận định BTC của một người phân tích (kênh YouTube FAM Trading) từ 180 buổi livestream
-(06/01 → 30/10/2026). Thước đo chính là **độ giống người đó**, lãi/lỗ là phụ. Yêu cầu user đã chốt: `DESIGN.md`.
+Bot nhận định BTC học **công cụ / tham số / tầm nhìn** của một người phân tích (kênh YouTube FAM Trading, 180 buổi
+livestream 06/01 → 30/10/2026) nhưng **chấm bằng thị trường**: từ 24/11/2026 thước đo chính là **đúng hướng sau 72h**
+(+ lãi/lỗ sau phí, so với mốc luôn TĂNG / luôn GIẢM / giữ view / view người đó). Người đó cũng sai — không phải đáp án;
+độ giống họ chỉ còn là phụ. Yêu cầu user đã chốt: `DESIGN.md`.
 
 **Base để phát triển: bot v5** (`bot_v5/`, lệnh `/nhan-dinh`). v1, v2, v3 (bộ thi `thi/`), v4 đã gỡ khỏi repo ngày
 02/11/2026 — đừng dựng lại; cần tra thì `git show c19482b:<đường dẫn>`. Của v3 chỉ còn `thi/du_lieu/btc_*_bo_sung.csv`
@@ -29,11 +31,15 @@ python -X utf8 bot_v5/kiem_tra_so_tay_den.py     # sổ tay lọc theo T không 
 python -X utf8 bot_v5/kiem_tra_ngu_canh.py       # xoá / đầu độc dữ liệu sau T → hồ sơ giống hệt
 python -X utf8 hoc_v5/kiem_nhan.py               # 180 file nhãn, trích dẫn phải nguyên văn trong transcripts/
 python -X utf8 hoc_v5/trendline/kiem_tra.py
+python -X utf8 bot_v5/cham_thi_truong.py --kiem   # bộ chấm theo thị trường tự kiểm
 ```
 
 ```
 python -X utf8 bot_v5/so_tay_den.py "2026-09-21 11:00"            # → bot_v5/_so_tay_T/20260921_1100/
 python -X utf8 bot_v5/ngu_canh.py BTC 4H "2026-08-14 11:00"       # --json · --so-nen N · --utc · --offline
+python -X utf8 bot_v5/cham_thi_truong.py                          # chấm mọi bot_v5/doi_chieu/*.md: hướng sau 72h vs
+                                                                  # luôn TĂNG / luôn GIẢM / giữ view, lệnh theo plan,
+                                                                  # mốc sai nào đã bị đóng qua · --ma · --tu · --csv
 ```
 
 ## Kiến trúc
@@ -46,24 +52,52 @@ nhãn v5 rút mù (`hoc_v5/nhan/`) → phân tích hành vi (`hoc_v5/giu_lat/`, 
 định nghĩa TĂNG/GIẢM/PHÂN VÂN, giữ view) + `bot_v5/MAU_TRA_LOI.md` (khuôn 11 mục + file đối chiếu). `/nhan-dinh`: đọc 2
 file luật → MÃ/KHUNG/T → `so_tay_den.py` → đọc 4 file sổ tay đã lọc → `ngu_canh.py` → phân tích → lưu
 `bot_v5/doi_chieu/<ngày T>_<MÃ>.md` (user tự điền "Kết quả thật"). Mọi sửa ghi vào `bot_v5/NHAT_KY_SUA.md`.
-- `nen.py`: nến crypto Binance USDT-M perp (`<MÃ>USDT`, như chart người đó) → Binance spot → OKX; VANG = OKX
-  `XAU-USDT-SWAP` (từ 04/2025, thiếu EMA200 tuần); Yahoo (DAU, DXY, NASDAQ, CME = BTC=F) + proxy
-  BTC.D / USDT.D từ CoinMarketCap (`lay_dom`, lưu cache dạng nến để phép thử đầu độc phủ luôn); cache `bot_v5/cache/`
-  giờ UTC; cửa sổ cố định theo T nên kết quả chỉ phụ thuộc T.
+- `nen.py`: nến crypto Binance USDT-M perp (`<MÃ>USDT`, như chart người đó) → Binance spot → OKX; tài sản truyền thống
+  lấy perp OKX (user chốt 05/12: ưu tiên dữ liệu sàn): VANG = `XAU-USDT-SWAP` (từ 04/2025), DAU = `CL-USDT-SWAP` (từ
+  03/2026), NASDAQ = `US100-USDT-SWAP` (từ 09/2026) — lịch sử ngắn nên khung lớn thiếu EMA dài; Yahoo chỉ còn DXY và
+  CME = BTC=F (gap CME) + proxy BTC.D / USDT.D từ CoinMarketCap (`lay_dom`, lưu cache dạng nến để phép thử đầu độc phủ luôn); cache `bot_v5/cache/`
+  giờ UTC; cửa sổ cố định theo T nên kết quả chỉ phụ thuộc T. Yahoo / CMC trả giá nến cũ khác nhau giữa các lần tải →
+  nến đã đóng hơn 1 ngày ở lần tải trước không bị ghi đè (`_nhap_moi`). Ghi cache bằng file tạm riêng từng tiến trình
+  (chạy nhiều mã song song được).
 - `ngu_canh.py`: EMA34/89/200/610, RSI, fractal, Fibo, trendline, râu chưa test, lịch tin + FOMC + Polymarket
-  (`du_lieu/tin_tuc/*.csv`), F&G, tóm tắt BTC; mục 7 (chỉ crypto): gap CME chưa lấp + BTC.D / USDT.D proxy.
-- `so_tay_den.py`: bỏ mọi dòng sổ tay có mốc ngày ≥ ngày của T để chặn lộ view thật của người đó.
+  (`du_lieu/tin_tuc/*.csv`), F&G, tóm tắt BTC; mục 7 (chỉ crypto): gap CME chưa lấp + BTC.D / USDT.D proxy. Chỉ báo / L01
+  tính trên nến đã đóng của từng khung; khung lớn hơn khung hỏi có thêm dòng "So với giá hiện tại" (định vị, không tính
+  là phá). Hỏi trong 120 giây sau khi nến đóng → báo lỗi kèm giờ chạy lại (không lặng lẽ dùng nến trước). Hồ sơ tự cảnh
+  báo khi Polymarket cũ hơn T quá 24 giờ / lịch tin sắp hết.
+- `du_lieu/tin_tuc/`: lịch + kết quả FOMC theo năm (`lich_kinh_te_<năm>.csv`, `fomc_ket_qua_<năm>.csv` — thêm năm mới chỉ
+  cần thêm file; 2027 đã có, thiếu JOLTS), Polymarket (`_noi_polymarket.py` nối điểm mới, chỉ thêm dòng, chạy trước khi
+  hỏi live; `--them <kỳ> <slug>` khởi tạo kỳ mới). Sau mỗi kỳ FOMC phải thêm tay kết quả + thông cáo: xem `NGUON.md`.
+- `so_tay_den.py`: bỏ mọi dòng sổ tay có mốc ngày ≥ ngày của T để chặn lộ view thật của người đó (mốc không ghi năm lấy
+  năm theo buổi live mới nhất trong `transcripts/danh_sach.tsv`; ghi chú mới viết ngày 2 chữ số `MM-DD` / `DD/MM` hoặc
+  `YYYY-MM-DD`); kèm bản gọn `gon/`
+  (bỏ ví dụ / trích dẫn, ~50% dung lượng) mà `/nhan-dinh` đọc mặc định.
 - `chup_ngoai.py`: dữ liệu không có API (Coinglass heatmap / thanh lý / ETF / số dư sàn, TradingView BTC.D / USDT.D) chụp
   bằng Chrome thật (hồ sơ riêng `%LOCALAPPDATA%/trade-dai-han/chrome`, cổng 9333, `cong_cu/chup_web.mjs`) → ảnh + chữ ở
   `bot_v5/_web/`. Chỉ cho hỏi live (lúc chụp − T ≤ 4h).
 
-**Đo độ giống**: chưa có công cụ chấm trong repo (bộ chấm v3 đã gỡ). Nhãn hướng H4 cuối buổi của người đó: `hoc_v5/nhan/`
-(180 buổi). Lần đo gần nhất (02/11/2026, 20 buổi T7–T10, bản trước/sau, trong mẫu) + thiết kế chốt trước: `bot_v5/NHAT_KY_SUA.md`.
+**Đo với thị trường** (thước chính từ 24/11/2026): hướng đúng sau 72h. Nhãn hướng H4 cuối buổi của người đó
+(`hoc_v5/nhan/`, 180 buổi) là một mốc so sánh / nguồn đặc trưng, không phải đáp án. Thử học trọng số theo nhãn người đó
+(24/11): `hoc_v5/hoi_quy/` — không hơn giữ view. 22 công cụ của người đó vs giá thật 72h, nến Binance perp 2019→nay,
+logistic walk-forward (24/11): `hoc_v5/thi_truong/` (`--tai` để nối nến) — không có lợi thế. Lệnh theo view người đó, giữ tới TP / nến
+đóng qua mốc sai, không SL (24/11): `hoc_v5/lenh/` — +15,4% / 38 lệnh, chưa có ý nghĩa thống kê. Lấy người đó làm
+tham khảo + tự chỉnh trọng số, học T1–T6 / kiểm T7–T10 (24/11): `hoc_v5/dieu_chinh/` — không cải thiện; plan người đó
++28% ở T1–T6 nhưng −4,5% / 20 lệnh ở T7–T10. Màu nến D1 lúc 07:00 VN từ nhãn video + 22 công cụ nến, logistic
+walk-forward (25/11): `hoc_v5/mau_d1/` — λ chọn = lớn nhất (mọi trọng số ≈ 0), kiểm 46,6% / 118 ngày, video không thêm gì. Luật ngược dải EMA34 H4 cho màu D1, kiểm độc lập 08–12/2025 (25/11):
+`hoc_v5/nguoc_h4/` — 52,5% / 122 lệnh, lỗ −0,18%/lệnh, không đứng được. Lệnh máy móc theo sổ tay (phe EMA, vào Fibo
+0.5, TP mở rộng 1.0, cắt khi nến đóng qua đáy/đỉnh sóng), 09/2025 → 11/2026 (25/11): `hoc_v5/lenh_may/` — H4 −4,5% / 29
+lệnh, D1 −44,7% / 10 lệnh, trong khi giữ SHORT +44,7%. Nhận định của bot v5 chấm bằng `bot_v5/cham_thi_truong.py`
+(05/12): 57 nhận định đã tới hạn — H4 đúng 79,2% / 53 lệnh, luôn GIẢM 82,5%; không chồng lấn 78,3% vs 82,6% (n = 23) —
+chưa hơn "luôn GIẢM" trong tháng giá rơi ~40%. Lệnh theo plan của bot (vào ở vùng "Chỗ VÀO", TP đích H4, cắt khi nến
+H4 đóng qua mốc sai): +35,7% / 35 lệnh, thua vào thẳng giữ 72h (+156%) — 13 / 13 lệnh không khớp là giá đi thẳng tới đích. Đo độ giống gần nhất (02/11/2026, thước cũ): `bot_v5/NHAT_KY_SUA.md`.
 Kết luận thật cần buổi live MỚI (sau 30/10/2026), dự báo lưu trước khi xem đáp án.
 
-**Thư viện chung `cong_cu/`**: `chi_bao.py`, `trendline.py`, `tin_tuc.py`, `dieu_kien.py`, `cham_dich.py`, `lay_nen.py` —
-dùng chung cho hoc_v5, bot_v5. `trendline.py` đọc nến từ `bot_v4/du_lieu/`, `dieu_kien.py` đọc thêm
-`thi/du_lieu/btc_*_bo_sung.csv` — hai chỗ sót lại của bản cũ, không xoá.
+**Thư viện chung `cong_cu/`**: `chi_bao.py`, `trendline.py`, `tin_tuc.py`, `chup_web.mjs` (bot_v5 + hoc_v5 dùng);
+`dieu_kien.py` (file khoá `hoc_v5/giu_lat/dac_trung.py` dùng), `cham_dich.py` + `lay_nen.py` (thước phụ cũ, khoá). Dữ liệu
+bản cũ còn được đọc, không xoá: `bot_v4/du_lieu/` (`trendline.py` mặc định, `kiem_tra_ngu_canh.py`, `dac_trung.py`),
+`thi/du_lieu/btc_*_bo_sung.csv` (`dieu_kien.py`), `du_lieu/btc_{5m,1H,4H,1Dutc,1m_cache}.csv`, `phieu/`. Công cụ dựng các
+tầng đầu, sổ tay / quy tắc còn dẫn làm nguồn số liệu nên giữ: `lay_transcript.py`, `chup_khung.py`, `soat_lam_sach.py`,
+`ve_sinh_moc.py` + `chon_moc.py`, `gan_bang_chung.py`, `kiem_can_cu.py` + `truy_fibo.py` + `truy_nguoc.py`. Đã gỡ 05/12/2026
+(7 script bản v1 không ai gọi + ảnh thử): tra bằng `git show <commit trước đó>:cong_cu/<tên>.py`.
 
 ## Bất biến
 

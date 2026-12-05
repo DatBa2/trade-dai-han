@@ -261,3 +261,220 @@ NHAP_VAI: bỏ ngoại lệ "được đọc `thi/SO_TAY_T1_T6.md` khi T sau 06-
 - Chỉ dùng cho hỏi live (lúc chụp − T ≤ 4h) — NHAP_VAI §1.5, §7 C10, `/nhan-dinh` bước 4b. Backtest T quá khứ không đọc.
 - **Hệ quả**: hồ sơ crypto từ nay lệch vài chục giá so với các bản OKX cũ (`doi_chieu/` trước 03/11 14:00); vàng đổi hẳn
   sản phẩm. Chưa có: Hyblock (cần tài khoản — đăng nhập một lần trong cửa sổ Chrome riêng rồi thêm URL vào `TRANG`).
+
+## Buổi live kiểm sạch: 05/11/2026 (bot trả lời 09:20, TRƯỚC buổi live 10:11)
+
+- Bot: `doi_chieu/2026-11-05_BTC.md`, `_ETH.md` (T 07:00 = nến D1 04/11 đóng). Transcript
+  [gGf5XeFmMiE](https://www.youtube.com/watch?v=gGf5XeFmMiE) lấy bằng `lay_transcript.py --moi-nhat 1`. Chưa trích khung hình
+  chart. Bảng so từng mục ở phần "Đối chiếu buổi live 05/11" của 2 file.
+- **Khớp**: chặng 1 BTC = Fibo 0.5 ~81,4k trong ngày (bot 81.400–81.550, Fibo 0.5 nhịp ngược D1 81.538 — dòng `nhip_sau_lon`
+  thêm 03/11); chưa short lúc này, chờ quét lên rồi mới tính short; D1 chỉ đổi cấu trúc khi đóng > 81,5–82k (bot 81.954);
+  râu trên 81.188 sẽ được test; USDT.D H4 gãy, D1 chưa; NFP / CPI / FOMC; không cản vàng. ETH: cùng nhận xét "phá trendline
+  giảm, D1 đóng khỏe"; ngoài ra người đó không nói gì riêng về ETH.
+- **Lệch**:
+  1. Nhãn H4: người đó nói hướng hôm nay là lên ("vẫn còn cái nhịp tăng… chưa gãy"), bot ghi GIẢM (nhịp hồi để short) theo
+     §4.1. Cùng đường đi, khác chữ nhãn.
+  2. Mốc sai W1: bot 80.600 (đáy tuần cũ đổi vai), người đó 82k (tuần đóng trên 82k mới tính sóng lên 90k).
+  3. Trendline H4 + EMA200 H4: người đó coi trendline đã phá và H4 lên trên MA200 là cò lên 0.618 ~83k; bot coi cả hai là
+     cản đang giữ.
+  4. Nhánh vượt: người đó để ngỏ quét lên 0.618 ~83k, cảnh báo SL đám đông ở 81,5k có thể bị quét; bot chỉ có mốc sai
+     H4 81.954, vùng short trùng đúng chỗ SL đám đông.
+  5. Đích dưới: người đó "ngày mai quay về 76 cũng không bất ngờ", thanh lý 77,7k; bot D1 78.000–78.450, H4 79.850–79.950.
+  6. BTC.D: người đó "tăng khá mạnh", bot "đi ngang". Spot: người đó "không dành để lướt" trong downtrend, bot viết "spot
+     lướt tới 50 là phải chốt".
+- Không sửa luật (một buổi, user chưa yêu cầu). Buổi 05/11 chưa dùng để sửa luật.
+
+## Buổi live kiểm sạch: 06/11 và 09/11/2026
+
+- Bot: 06/11 ← `doi_chieu/2026-11-05_BTC_2.md`, `_ETH_2.md`, `_ZEC.md` (T 05/11 23:00, trả lời 23:19, trước live 10:07 ~11
+  giờ); 09/11 ← `doi_chieu/2026-11-09_BTC.md`, `_ETH.md` (T 07:00, trả lời 09:37, trước live 10:07). Transcript
+  [qbadZQQNOdc](https://www.youtube.com/watch?v=qbadZQQNOdc) (06/11) và [W3INbFmep1Q](https://www.youtube.com/watch?v=W3INbFmep1Q)
+  (09/11) lấy bằng `lay_transcript.lay_phu_de()` theo đúng 2 ID user đưa. Chưa trích khung hình chart. Bảng so từng mục ở phần
+  "Đối chiếu buổi live" của từng file. ETH 06/11 không được nhắc; ZEC 06/11 chỉ có "con Z" (nhiều khả năng là ZEC).
+- **Khớp**: hướng GIẢM BTC cả 3 khung (cả hai buổi); không short đuổi ở hỗ trợ; có nhịp hồi trước rồi mới xuống; né NFP;
+  BTC.D; thanh lý ~1 tỷ/ngày; chốt short từng phần quanh 74k (09/11). 09/11 khớp rất sát: đích W1 69,2–70,1k (người đó Fibo 69k
+  + MA200 tuần ~70,2k), râu 73,333 sẽ test vào giữa tuần (hạn H4 bot 11/11 07:00), USDT.D về test dưới → BTC hồi rồi quay
+  về, short chủ lực "trên 77k" (bot 78,0–78,3k). ETH 09/11: trung hạn về ~2.000 (bot D1 1.945–1.985).
+- **Lệch** (đánh số tiếp từ buổi 05/11):
+  7. Đích dưới 06/11: người đó 72–73k (MA200 D1 70–72k), bot H4/D1/W1 73,7–75,5k → lần thứ hai người đó đặt đích sâu hơn
+     bot (05/11: 76k so với 78–79,9k).
+  8. Vùng short: 06/11 người đó tính từ ~76,6–78k, bot chủ lực 79,1–79,8k (cao hơn ~2k) và cấm vào giữa 76,5–79,1k. 09/11
+     bot short lướt 75,5–76,2k, người đó "hôm nay mình không sót" cho tới khi "kill hết cái đám ở 76.000 trở lên".
+  9. Phe đông 09/11: người đó dùng Hyblock delta (short dồn 600k BTC → không short, chờ kill short); bot không có Hyblock,
+     dùng L/S retail 2,82 → "long đông" — kết luận ngược chiều.
+  10. Long ngược trend: người đó cho long nhỏ "để test" ở vùng test râu 72–73k (09/11); bot cấm long tuyệt đối.
+  11. Mốc sai: 06/11 người đó dùng mốc ngắn hạn rất gần (nến đóng qua ~76,3–77k), bot H4 81.188. 09/11 ngược lại: bot D1
+     76,270 / W1 76,560, người đó coi D1 đóng 77k là bẫy kéo đám đông, tăng bền vững chỉ khi > 87k.
+  12. RSI: người đó lấy "RSI H4/D1 chưa quá bán" làm lý do còn nhịp giảm, khung nhỏ quá bán → hồi ngắn (06/11, 09/11).
+  13. Râu trên gần (06/11): người đó "quét lên cái râ này" trước khi xuống; bot chỉ xét râu 81.188.
+  14. Tin 09/11: bot nhấn CPI 10/11, người đó không nhắc CPI (nói vụ hack Binance / MEXC / NVIDIA là cớ để xả). Vàng 06/11:
+     người đó "xấu ác rồi", bot "chưa gãy, bỏ qua". F&G 29: người đó "hoảng loạn", bot "vùng giữa, bỏ qua".
+  15. ZEC 06/11 (nếu "con Z" = ZEC): người đó "không nghĩ nó xu hướng tăng", quét lên rồi sập; bot TĂNG cả 3 khung, long
+     1.210–1.230. Thực tế: lên 1.388 (06/11 21:00) rồi sập về 1.152 (10/11).
+- Không sửa luật (user chưa yêu cầu). Mục 7, 8 và mục 4 buổi 05/11 (vùng short trùng chỗ SL đám đông) đã lặp lại qua 2–3
+  buổi → ứng viên khi user muốn sửa.
+
+## Buổi live 26/11/2026 (bot trả lời 17:18, SAU giờ live 10:04 nhưng TRƯỚC khi mở transcript)
+
+- Bot: `doi_chieu/2026-11-26_BTC.md`, `_ETH.md` (T 07:00 = nến H4 cuối trước live; sha256 lúc lưu BTC f1823e02…8dce, ETH
+  140f1735…a1, ghi trong file). Giờ live lấy bằng `yt-dlp --print release_timestamp` (không in tiêu đề). Transcript
+  [PJv2TRB0bcc](https://www.youtube.com/watch?v=PJv2TRB0bcc) lấy 17:21 bằng `lay_transcript.py --moi-nhat 2` (phụ đề, 8.061 từ).
+  Không chạy `chup_ngoai.py` vì giờ hỏi − T > 4h → bot không có heatmap / Hyblock / USDT.D TradingView.
+- **Khớp**: W1 vẫn giảm; không short đuổi ở 60k; F&G 11; vàng chỉ hồi rồi rơi tiếp; spot gom nhỏ. Mức giá phía trên trùng
+  sát: BTC 63–65k và 70–72k (bot 64,1–65,0k và 69,5–70,2k), ETH 1.900–2.000 (bot 1.980–2.005) — nhưng vai ngược (xem 17).
+- **Lệch** (đánh số tiếp từ buổi 09/11):
+  16. Người đó lật sang hồi ("trên Fibo 0.5 thì… không có sale nữa", kỳ vọng 63–64k) vì: tin PCE **xấu** mà giá quét 57k rồi
+      rút chân D1, hai đáy D1 (55.127 → 57.256), RSI D1 vượt đường trung bình RSI, H4 đóng lại trên Fibo 0.5 nhịp vừa bán. Bot
+      thấy đúng cú quét-rút chân nhưng hồ sơ chỉ có lịch tin, không có kết quả PCE → áp [ST1 C3] "tin là cái cớ, GIỮ"; luật
+      §4.2 (c) / [ST1 C6] "tin xấu mà giá vẫn hồi → thôi short" chỉ được dùng tới mức "thôi short đuổi"; [ST2 D3] "hai đáy…
+      đừng có short" không được xét; H4 trong dải EMA34 → "kẹp giữa → GIỮ" thắng.
+  17. Cùng vùng giá, ngược phe: người đó lấy 63–65k / 70–72k (ETH 1.900–2.000) làm TP long, bot lấy làm vùng short. Bot còn
+      cho short lướt 61,6–62,3k (ETH 1.722–1.736) ngay dưới đích hồi của người đó.
+  18. USDT.D ngược kết luận: người đó xem TradingView live (quét 8,91 rồi rụng, khung ngày điều chỉnh → BTC hưởng lợi); bot
+      dùng proxy CMC ảnh chụp 25/11 07:00 (trễ 24h so với T, trước cú quét) → "nhích lại, hạn chế long".
+  19. Heatmap: người đó thấy cụm thanh lý mới 62–62,5k + khối bắt đáy SL ~57,0k → nghiêng lên quét trên; bot không có dữ liệu.
+  20. Long theo xác nhận: người đó vào long khi nến 30m đóng qua ~60,9–61k hoặc chờ về 58k, SL dưới 56k; ETH giữ long 1.650.
+      Bot cấm long (lặp mục 10).
+  21. Vùng 57k: người đó coi là đã test xong (thiếu 300 giá); bot coi râu 57.256 "sẽ test lại" và đặt làm đích H4.
+- Giá tới 15:00 (8h sau T): BTC H4 11:00 râu 61.603 (chạm mép dưới vùng short lướt của bot) rồi đóng 60.757, H4 15:00 đóng
+  60.498; ETH râu 1.729,4 rồi đóng 1.689,1. Chưa chạm đích bên nào. Thước chính: hướng lúc 29/11 07:00 so với 60.430 / 1.691,8.
+- Không sửa luật (user chưa yêu cầu). Ứng viên: (c) "tin xấu mà vẫn rút chân" + [ST2 D3] hai đáy khi giá ở trong dải EMA34
+  (mục 16); thêm kết quả tin (thực tế vs dự báo) vào `du_lieu/tin_tuc/`; USDT.D proxy trễ 1 ngày (mục 18).
+
+## 30/11/2026 — nhận định BTC + ETH live, chấm lại 34 nhận định cũ, tăng tốc
+
+- Bot: `doi_chieu/2026-11-30_BTC.md`, `_ETH.md` (T 07:00 = nến H4 + D1 + tuần vừa đóng; hỏi 10:38, trả lời 10:46). Cả hai
+  GIỮ GIẢM 3 khung; SHORT BTC 60,6–60,95k + 61,35–61,8k, ETH 1.689–1.699. Lưu file TRƯỚC khi sửa luật bên dưới.
+- **Chấm 34 nhận định 04–26/11 bằng giá Binance perp** (nến 5m, phí khứ hồi 0,1%; script tạm ở scratchpad, không vào repo):
+  - Đúng hướng 72h: bot 31/34 = 91% · luôn GIẢM 85% · luôn TĂNG 15% · giữ hướng nhận định trước 87%. Bot GIẢM 32/34 lần →
+    gần như trùng "luôn GIẢM" trong một tháng giá rơi ~80k → 60k; chưa chứng minh được lợi thế.
+  - Lệnh theo plan (vào ở vùng gần nhất của "Chỗ VÀO", TP = mép gần đích H4, cắt khi nến H4 đóng qua mốc sai): 14 khớp
+    (9 TP +30,0%, 4 cắt −8,0%, 1 mở), **20 không khớp** vì giá đi thẳng tới TP không hồi về vùng. Tổng +24,1%.
+    Biến thể vào thẳng ở giá đóng T: +49,9% (nhờ thị trường một chiều, KHÔNG lấy làm luật).
+  - 4 lệnh cắt đều tối 04/11: mốc sai = đỉnh H4 gần nhất nằm sát trên vùng vào (vd ETH vào 2.310, mốc 2.317,6) → cắt 1–4h
+    sau khi khớp rồi giá vẫn giảm. Chưa sửa (4 ca, cùng một buổi).
+  - 3 lần sai 72h: BTC 05/11 23h, BTC + ETH 24/11 15h — giá đi ngang quanh hỗ trợ sau cú rơi / sau khi chạm đích H4.
+- **Sửa luật** (khoá từ 30/11, chấm tiếp trên dữ liệu MỚI): NHAP_VAI §6.1 thêm "không để cụm xa là chỗ vào duy nhất" —
+  cụm D1 cách giá > ~3% thành phần 2, thêm phần 1 = cụm ≥ 3 căn cứ gần nhất trong ~1–2,5%; vùng vào phải nằm phía an
+  toàn của mốc sai D1. Nguồn: hành vi người đó [ST3 C đo: vùng vào cách giá trung vị ~2%, chạm 69%; ST3 C2 chia entry].
+- **Tăng tốc** (nội dung hồ sơ không đổi — so từng byte `ngu_canh.py BTC/ETH 4H "2026-11-30 07:00" --offline` cả text lẫn
+  `--json`, và BTC "2026-08-14 11:00", trước/sau giống hệt):
+  - `cong_cu/tin_tuc.py` đọc `polymarket_fed.csv` bằng `fromisoformat` thay `strptime`; `bot_v5/nen.py tu_s_utc` cắt chuỗi
+    tay. Hồ sơ offline BTC 2,1s → 1,4s, ETH 3,2s → 1,9s.
+  - `chup_ngoai.py` chụp song song (`--luong 4`, `--luong 1` = như cũ); `chup_web.mjs` bật focus emulation + `bringToFront`
+    trước khi chụp. 8 trang ~4 phút → 57 giây, đủ 8 trang, cỡ chữ / ảnh tương đương bản tuần tự.
+  - `so_tay_den.py` ghi thêm `gon/` (bỏ mục Ví dụ, <details>, dòng trích dẫn): 3 sổ tay 245KB → 123KB. `/nhan-dinh` đọc bản
+    gọn, cần ví dụ thì Grep bản đầy đủ. `kiem_tra_so_tay_den.py` thêm kiểm: mọi dòng của `gon/` phải có trong bản đã lọc.
+  - `.claude/commands/nhan-dinh.md`: chạy các script trong cùng message, `chup_ngoai` chạy nền, nhiều mã đọc luật + sổ tay
+    một lần; whitelist thêm `python -X utf8 bot_v5/…`.
+- Kiểm: `kiem_tra_so_tay_den.py` PASS hết. `kiem_tra_ngu_canh.py` 1 FAIL **có từ trước** (chạy với `nen.py` / `tin_tuc.py`
+  bản HEAD cũng FAIL): test ghi cứng gap CME 20/01 = 92.075–92.730, cache Yahoo hiện cho 92.075–92.755 (Yahoo sửa giá đóng
+  trước kỳ nghỉ). Chưa sửa test — chờ user quyết.
+- Dữ liệu cũ cần biết: Polymarket trong `du_lieu/tin_tuc/` dừng ở 31/10 (Δ luôn 0); CMC lỗi `WinError 5` khi hai tiến trình
+  cùng ghi `cmc_BTCD_1D.csv` (đổi tên .tmp) → chạy BTC trước rồi mới tới mã khác.
+- 10:58: đăng nhập Google (tài khoản riêng user cấp) + Coinglass "Continue with Google" trong hồ sơ Chrome riêng
+  (`%LOCALAPPDATA%/trade-dai-han/chrome`) → `cg_heatmap.txt` giờ có "Key liquidation levels" + tổng long/short mở. Mất
+  phiên thì file lại hiện "Sign in to view the liquidation heatmap". Mật khẩu không lưu trong repo.
+- 11:07: bản cập nhật `doi_chieu/2026-11-30_BTC_2.md` / `_ETH_2.md` (T 11:00, heatmap Coinglass BTC + ETH) + ảnh `_2.png`
+  vẽ bằng `bot_v5/ve_chart.py` mới (nến ≤ T từ cache, dải EMA34 / EMA89 / EMA200, vùng, mốc, heatmap; chụp HTML/SVG bằng
+  Chrome 9333). H4 cả hai đổi sang PHÂN VÂN (CHỜ): kẹp trong dải EMA34 + phe short đông ngay trên (BTC 59%, ETH 58%
+  thanh lý mở) → theo yêu cầu user "chưa chắc thì vẽ vùng chờ, không ép hướng": không vẽ đường đi, không ghi đích H4;
+  D1 / W1 giữ GIẢM. `chup_ngoai.py` thêm trang `cg_heatmap_eth` (link `?coin=ETH&type=pair&symbol=Binance_ETHUSDT`).
+
+## 05/12/2026 — nhận định BTC live + rà lại code (Fable), sửa độ tin cậy dữ liệu
+
+- Bot: `doi_chieu/2026-12-05_BTC.md` (T 11:00, hỏi 10:56, lưu 11:08; sha256 lúc lưu 3f45bcc9…92bd). GIỮ GIẢM 3 khung, hành
+  động KHÔNG LỆNH (không short đuổi ở 41,7–45k, không long); SHORT 48,9–49,5k + 51,6–52,0k. Hồ sơ đã dùng (bản TRƯỚC khi
+  sửa code bên dưới): `_so_tay_T/BTC_20261205_1100.md`, `VANG_20261205_1100.md`. Web chụp 10:57 (trước T 3 phút).
+- **Sửa SAU khi lưu nhận định** (không đổi luật NHAP_VAI / MAU_TRA_LOI; chỉ đổi code chuẩn bị dữ liệu):
+  1. `nen.py` — **nến Yahoo / CMC cũ không còn bị lần tải sau ghi đè** (`_nhap_moi`): Yahoo trả giá khác nhau cho nến ít
+     giao dịch giữa các lần tải (cache CME 1h lệch 516 dòng so với bản đã commit; gap 20/01 lúc 92.730 lúc 92.755) → hồ sơ
+     của cùng một T đổi theo ngày chạy, trái bất biến "kết quả chỉ phụ thuộc T". Nay nến đã đóng hơn 1 ngày tính tới lần
+     tải trước thì giữ nguyên. Đây cũng là nguyên nhân 1 FAIL "có từ trước" của `kiem_tra_ngu_canh.py` — giờ PASS.
+  2. `nen.py` — ghi cache bằng file tạm riêng từng tiến trình + thử lại khi `PermissionError` (`_thay`), cả `.json`. Thử 4
+     tiến trình × 40 lần ghi cùng file: bản cũ lỗi 159/160 lần (WinError 32), bản mới 0 lỗi → chạy BTC + ETH song song được.
+  3. `ngu_canh.py` — hỏi live trong 120 giây sau khi nến đóng: trước đây LẶNG LẼ dùng nến trước đó (hồ sơ ghi T 11:00 nhưng
+     nến cuối là 07:00); nay báo lỗi kèm giờ chạy lại. Hằng số `nen.TRE_CHOT`.
+  4. `ngu_canh.py` — khung lớn hơn khung hỏi thêm dòng **"So với giá hiện tại"** (+ "S/R gần giá hiện tại" khi khác bậc
+     thang cũ). Lý do: "cách %", vị trí EMA và bậc thang S/R của W1 / Tháng tính theo giá ĐÓNG của nến khung đó; hôm nay
+     giá 44,1k mà tuần đóng 59,98k → hồ sơ ghi EMA200 tuần "−14%" (thật −36,7%), S/R tuần "phía dưới" toàn mức trên giá
+     và không liệt kê mức nào dưới giá (42.126 · 41.413 · 40.889 · 39.504 · 38.545). L01 và mọi chỉ báo vẫn tính trên nến
+     đã đóng; dòng mới chỉ để định vị, nến chưa đóng không tính là phá.
+  5. `ngu_canh.py` / `tin_tuc.py` — bỏ năm ghi cứng (`"2026-%02d"`, `lich_kinh_te_2026.csv`): đọc mọi `lich_kinh_te_*.csv`,
+     `fomc_ket_qua_*.csv`; cảnh báo khi Polymarket cũ hơn T quá 24 giờ, khi lịch tin hết trong 7 ngày tới (lịch hiện dừng
+     23/12/2026), khi không có kỳ FOMC kế tiếp trong lịch.
+  6. `du_lieu/tin_tuc/_noi_polymarket.py` (mới) — nối giá Polymarket của kỳ FOMC chưa quyết định, chỉ THÊM dòng (đã nối
+     31/10 → 05/12: +3.991 dòng; tăng 25bps 70% → 96,6%). `/nhan-dinh` chạy file này trước `ngu_canh.py` khi hỏi live.
+- So từng byte 7 ca hồ sơ offline trước / sau: chỉ thêm dòng mới của mục 4; ca T 30/11 đổi thêm bảng Polymarket (dữ liệu
+  01–29/11 trước đây chưa tải, Δ luôn 0); 3 ca đổi 92.755 → 92.730 (mục 1, do lần tải Yahoo lúc 11:02 chứ không do code).
+- Kiểm: `kiem_tra_ngu_canh.py` PASS hết (69), `kiem_tra_so_tay_den.py` PASS hết, `cong_cu/tin_tuc.py` kiem_thu OK.
+- Đo tốc độ: hồ sơ offline ~1,0 giây, nửa thời gian ở `cong_cu/trendline.py` (`liet_ke_duong`). KHÔNG tối ưu file đó vì
+  sha256 của nó ghi trong `hoc_v5/trendline/CHON.md`; lợi ~0,3 giây không đáng làm mất mốc khoá.
+- **Bộ chấm theo thị trường** `bot_v5/cham_thi_truong.py` (mới, Opus viết theo thiết kế chốt trước ở DESIGN "Thước đo thành
+  công"; `--kiem` 26 PASS): đọc bảng "Tóm tắt để chấm" của mọi `doi_chieu/*.md`, giá vào / ra = close nến 15m cuối đóng
+  ≤ `gio_phat_hanh` / + 72h, phí 0,1%, so luôn TĂNG / luôn GIẢM / giữ view, khoảng tin cậy Wilson, tập không chồng lấn 72h.
+  Kết quả 05/12 (72 file, parse 62, tới hạn 57): **H4 bot 79,2% (42/53, +165,1%) · luôn GIẢM 82,5% (47/57, +200,7%) ·
+  giữ view 77,6%**; không chồng lấn n = 23: bot 78,3% (+83,5%) vs luôn GIẢM 82,6% (+82,1%); D1 82,5% = luôn GIẢM; W1 86,0%.
+  Bot GIẢM 46 · TĂNG 7 · PV 4 trong tháng BTC −42%. 4 lần PHÂN VÂN (30/11–01/12) đều rơi vào lúc giá giảm. Từ ngày khoá
+  30/11 mới có 2 lệnh H4 tới hạn → chưa kết luận được gì. 8 file bỏ qua vì không có mục "Tóm tắt để chấm" (4 file 03/11,
+  4 bản ngắn 03/12), 13 nhận định chạy bù (phát hành > 24h sau `gio_cat`) có lát cắt riêng.
+- **Nguồn dữ liệu — user chốt 05/12: lấy từ sàn / nơi uy tín, bỏ nguồn cũ và chậm.** `nen.py`: DAU = OKX `CL-USDT-SWAP`
+  (từ 03/2026), NASDAQ = OKX `US100-USDT-SWAP` (từ 09/2026), cùng kiểu VANG = `XAU-USDT-SWAP` (perp 24/7, nến chốt ngay, lịch
+  sử không bị sửa). Đổi lại lịch sử ngắn: NASDAQ D1 chưa có EMA89 / EMA200, khung tháng thiếu nến. Yahoo chỉ còn DXY
+  (không sàn nào có) và CME BTC=F cho gap CME (gap là của riêng chart CME). BTC.D / USDT.D lịch sử vẫn là proxy CMC theo
+  ngày; hỏi live dùng TradingView chụp H4.
+- **Sửa theo lượt rà lỗi độc lập (Opus)** — đã kiểm lại từng điểm trước khi sửa:
+  - Yahoo 1d lưu phần tử "đang chạy" thành nến ngày đã đóng, giờ đóng TRƯỚC giờ mở (bằng chứng: 1 dòng trong
+    `cache/yahoo_VANG_1d.csv`, đã bỏ) → `_yahoo_tai` bỏ phần tử có `dong ≤ mo`.
+  - Yahoo 4H gộp nến 1h theo giờ MỞ → nến mở lệch :30 lọt vào nến 4H đóng sớm hơn nó (nhìn trước 30 phút) → gộp theo giờ đóng.
+  - Lỗi mạng sau 5 lần thử ném `URLError` làm hồ sơ chết bằng traceback → nay là `LoiDuLieu` (in "LỖI: …", exit 2).
+  - `fng.json` ghi nguyên tử + đọc hỏng thì tải lại; kết quả FOMC khoá theo (năm, tên kỳ); `ve_chart.so_tien` hiểu hậu tố
+    M / B; `chup_ngoai.py` hết giờ từng trang (chờ + 90 giây) thay vì treo vô hạn.
+  - `kiem_tra_ngu_canh.py` thêm mục (f): mọi dòng cache phải có giờ đóng > giờ mở (bắt đúng dòng sai trên trước khi bỏ) +
+    ca Yahoo 4H lệch :30. Tổng 71 PASS.
+- **Bộ lọc sổ tay `so_tay_den.py`** (user 05/12: "làm đầy đủ các ý"):
+  - Bỏ `NAM = 2026`. Mốc không ghi năm lấy năm gần nhất mà mốc đó không muộn hơn buổi live mới nhất trong
+    `transcripts/danh_sach.tsv` (`moc_cuoi()`, hiện 2026-12-03); năm lớn hơn năm của `moc_cuoi()` mới là dự báo. Thử với
+    buổi mới nhất giả định 2027-02-10, T 2027-01-10: `[01-12]`, `2027-01-12`, `12/01/2027`, ô `T1`, "tháng 2", `T1/2027` đều
+    bị lọc; `[03-12]` (2026), `2026-12-20`, "halving 4/2028", "Q3/2027" được giữ.
+  - Nhận thêm: chữ "tháng N" / `**Tháng N**` ở bất kỳ đâu trong dòng nhưng NGOÀI lời trích (trong lời trích là điều người
+    đó nói vào ngày của câu trích — ngày đó đã tính riêng), `MM-DD:` (trước đây dấu hai chấm làm sót), `MM-DD–DD`,
+    `T10/2026` đã qua (trước đây mọi `Tn/20xx` bị coi là dự báo).
+  - Đo trước / sau ở 8 mốc T (02/2026 → 01/2027), bản đầy đủ: chỉ MẤT thêm 3 dòng của người tổng hợp — "tỉ trọng mốc có
+    trendline: tháng 1 2%, tháng 7 5%, tháng 8 8%, tháng 10 5%" (T ≤ 10/2026), "lên 22% mốc tháng 10" (T ≤ 10/2026), "chỉ 1
+    lô (cuối tháng 6 – đầu tháng 7) thấy họ dùng vàng…" (T ≤ 07/2026); không dòng nào được giữ thêm; T từ 11/2026 và T
+    live không đổi. Các nhận định T trước 11/2026 làm trước hôm nay đã đọc 3 dòng đó (lộ nhẹ: tần suất, không phải hướng).
+  - Chưa nhận (ghi trong docstring): ngày / tháng một chữ số không kèm chữ "ngày" (`4/11`, lẫn với phân số `8/9`) → ghi chú
+    mới viết hai chữ số hoặc `YYYY-MM-DD`.
+  - `kiem_tra_so_tay_den.py`: bộ quét độc lập cũng bắt "tháng N" ngoài lời trích; thêm ca nhận dạng mới + phép thử sang
+    năm 2027. PASS hết (68).
+- **Dọn code chết** (`git rm`, tra lại bằng `git show <commit trước>:<đường dẫn>`): 7 script bản v1 không ai import, không
+  tài liệu sống nào dẫn — `cong_cu/{anh_thi_truong,thong_tin_them,cham_gia,lay_gia,tong_hop_phieu,do_giong,kiem_phieu}.py`
+  (605 dòng) — cùng đầu ra / đầu vào chỉ chúng dùng: `du_lieu/anh/`, `du_lieu/anh_web/` (ảnh thử 9,2M), `du_lieu/btc_15m.csv`,
+  và `codex_nhan_xet.log`. GIỮ những thứ lượt rà gọi là "chết" nhưng sổ tay / quy tắc còn dẫn làm nguồn số liệu:
+  `kiem_can_cu.py`, `truy_fibo.py`, `truy_nguoc.py` (+ `du_lieu/cme_btc_1h.csv`), `ve_sinh_moc.py`, `chon_moc.py`,
+  `gan_bang_chung.py` (+ `bang_chung/`), `soat_lam_sach.py`, `hoc_v5/_lo/` (21 lô đọc lại), `transcripts_clean.zip` (nguồn
+  gốc 131 buổi). `cong_cu/chi_bao.py` không sửa cả docstring: sha256 của nó khoá trong 4 file `KHOA_THIET_KE.md`.
+- **Còn lại chưa sửa** (lượt rà nêu, đã xác nhận có thật, ít gặp): offline không kiểm `phu`; cửa sổ Yahoo 1W / 1M dài hơn
+  10 năm Yahoo trả (chỉ còn DXY dùng); hai tiến trình tải hai khoảng khác nhau của cùng một file có thể làm lệch csv / meta;
+  nhãn mốc neo trendline D1 của DXY lệch 1 ngày; `chup_web.mjs` báo ok cả khi trang là trang đăng nhập.
+- **Lịch tin 2027** (Opus nhập, chỉ từ nguồn chính thức, HTML / PDF gốc lưu ở `du_lieu/tin_tuc/_goc/`): `lich_kinh_te_2027.csv`
+  80 sự kiện — 8 kỳ FOMC + họp báo (trang Fed bản cập nhật 18/11/2026: 27/01, 17/03, 28/04, 09/06, 28/07, 15/09, 27/10,
+  17/11 giờ ET; năm 2027 không còn kỳ tháng 12), CPI / PPI / NFP / ECI (lịch OMB PFEI 2027, giờ 08:30 ET theo thông lệ vì
+  PDF không ghi giờ), PCE / GDP (BEA). Dựng bằng `_xay_dung_2027.py`; file 2026 không đổi. **Thiếu**: JOLTS cả năm (bls.gov
+  trả 403, Wayback 429) và biên bản FOMC; kỳ 26–27/10/2027 có ghi chú "Monetary Policy Strategy Meeting" — chưa rõ có quyết
+  định lãi suất. Polymarket: khởi tạo 3 kỳ đã mở market (2027-01 / 03 / 04, +23.387 dòng, chỉ thêm) bằng
+  `_noi_polymarket.py --them <kỳ> <slug>`. Việc tay sau mỗi kỳ FOMC ghi ở `du_lieu/tin_tuc/NGUON.md` (kỳ 8–9/12/2026: sau
+  10/12 02:00 VN thêm dòng kết quả + tải thông cáo + chạy `_noi_polymarket.py`).
+- **Bộ chấm thêm "Lệnh theo plan" + "Theo dõi mốc sai"** (`cham_thi_truong.py`, `--kiem` 59 PASS). Luật chấm plan (chốt
+  trước khi chạy, theo DESIGN "Cách cầm lệnh"): lệnh = vùng đầu tiên bị chạm ở dòng "Chỗ VÀO", vào ở mép gần, TP = mép gần
+  đích H4, cắt ở giá ĐÓNG của nến H4 đầu tiên đóng qua mốc sai H4, chờ khớp ≤ 7 ngày, phí 0,1%. Kết quả 05/12:
+  - 51 plan chấm được: khớp 35 (TP 24, cắt 11), không khớp 13 — **cả 13 đều là giá đi thẳng tới đích H4 mà không hồi về
+    vùng vào**. Tổng **+35,7% / 35 lệnh**, trong khi trên cùng 48 nhận định: vào thẳng theo hướng H4 giữ 72h +156,0%,
+    luôn GIẢM +165,4%. Không chồng lấn (23): plan +27,7% · vào thẳng +82,6% · luôn GIẢM +85,8%.
+  - TP trung bình +3,36%, cắt trung bình −4,08%: đích H4 gần, mốc sai xa hơn → một lệnh cắt xoá hơn một lệnh TP.
+  - Cần đọc kèm: 8 / 11 lệnh cắt là "khớp ảo" (giá lúc phát hành đã ở trong / vượt vùng vào, hoặc bot ghi điều kiện "chỉ
+    vào sau khi nến … đóng" mà luật chấm không đọc); bỏ chạy bù + khớp ảo (32 nhận định) plan vẫn thua: +67,3% vs +97,9%.
+  - Từ ngày sửa luật 30/11 ("không để cụm xa là chỗ vào duy nhất") mới có 2 lệnh (cả 2 TP, +7,0%) → chưa kết luận được.
+  - "Theo dõi mốc sai": in mốc sai H4 / D1 / W1 của nhận định mới nhất mỗi mã và nến nào đã đóng qua. Hôm nay: VANG D1
+    (mốc 3.776,1 của nhận định 19/11) đã bị nến D1 04/12 đóng qua (3.787,8); các mốc khác còn nguyên.

@@ -46,6 +46,8 @@
 3. **Sổ tay = cách làm, không phải dữ liệu thị trường.** Chỉ đọc sổ tay ở `bot_v5/_so_tay_T/<YYYYMMDD_HHMM của T>/` — bản do
    `python3 bot_v5/so_tay_den.py "<T>"` tạo, đã bỏ mọi ví dụ / trích dẫn / hàng bảng (bảng đợt view, bảng pha theo tháng)
    / dòng **"Đo:"** có ngày từ NGÀY của T trở đi; dòng đầu mỗi file ghi T đã lọc → phải khớp T đang hỏi, lệch thì chạy lại.
+   Đọc bản gọn ở thư mục con `gon/` (chỉ bỏ dòng của bản đã lọc: mục "Ví dụ", bảng <details>, dòng trích dẫn); cần ví dụ
+   của case nào thì Grep case đó trong bản đầy đủ.
    Ví dụ còn lại vẫn có ngày + giá thật (đều trước T): chỉ học CÁCH xử lý, cấm lấy giá/diễn biến trong ví dụ làm thông tin
    về thị trường tại T. Số [đo] / tần suất tổng hợp (không kèm ngày) giữ nguyên: là hành vi, không phải giá.
 4. **Không đọc** khi nhận định: `bot_v5/so_tay/` (bản gốc của sổ tay) và `so_tay/SO_TAY_TINH_HOA.md` (cả phần C) — bản
@@ -304,9 +306,15 @@
 - **Vùng vào CHÍNH đo trên nhịp D1** [ST3 C2]: Fibo 0.5–0.618 của nhịp giữa hai pivot fractal D1 gần nhất (hồ sơ: "Fibo
   D1 · Nhịp gần nhất") + EMA89 H4 / EMA34 D1 + đỉnh/đáy cũ đổi vai. Nhịp H4 con vừa sinh sau đó (hồi vài nghìn giá rồi gãy)
   chỉ cho chỗ lướt / chốt bớt, không thay vùng vào chính. Vì nhịp D1 ít đổi, vùng này giữ nguyên qua nhiều buổi khi giá
-  chưa tới — không hạ vùng short (nâng vùng long) theo giá. Hai cụm cùng phía → ghi cụm D1 là chỗ VÀO, cụm gần ở mục TRÁNH
-  hoặc "chỉ lướt". Hồi xa hơn (nhịp lớn đã chạy xong, giá đang ở cuối một đợt ngược) → Fibo 0.5–0.618 của dòng "Nhịp
+  chưa tới — không hạ vùng short (nâng vùng long) theo giá. Hai cụm cùng phía → cụm D1 vẫn là chỗ VÀO; cụm gần: đủ ≥ 3
+  căn cứ thì ghi là phần 1 (gạch kế tiếp), không đủ thì ở mục TRÁNH hoặc "chỉ lướt". Hồi xa hơn (nhịp lớn đã chạy xong, giá đang ở cuối một đợt ngược) → Fibo 0.5–0.618 của dòng "Nhịp
   ngược sau nhịp lớn" D1 (cả đợt từ đỉnh/đáy của nhịp lớn).
+- **Không để cụm xa là chỗ vào duy nhất** (từ 30/11/2026): vùng vào của người đó cách giá lúc nói trung vị ~2% và giá về
+  chạm 69% [ST3 C, đo]; swing thì "chia entry trong vùng" [ST3 C2]. Cụm D1 ở trên cách giá > ~3% → ghi thành **phần 2**,
+  và ghi **phần 1** = cụm ≥ 3 căn cứ gần nhất thuận view trong khoảng ~1–2,5% (mép dải EMA34 H4, Fibo 0.5 nhịp D1 / Fibo
+  H4, trendline chính H4, đỉnh/đáy H4 đổi vai). Không có cụm gần đủ 3 căn cứ → chỉ ghi cụm xa. Vùng vào phải nằm phía
+  dưới (lệnh short) / phía trên (lệnh long) mốc sai D1 của chính view đó; Fibo D1 rơi qua bên kia mốc sai thì bỏ.
+  Lý do sửa: chấm 34 nhận định 04–26/11 bằng giá thật — 20/34 lệnh không khớp vì chỉ chờ cụm xa, giá đi thẳng tới TP.
 - Đường đi nhiều chặng: chặng 1 ngược chặng 2 (quét rồi mới đi) → **vào ở đích chặng 1** [ST3 C4, E1].
 - Lệnh ngược khung lớn = "cản tàu" [ST3 D5]: họ chỉ scalp nhỏ, chốt sớm → với user trung hạn ghi rõ "chỉ lướt", không phải
   chỗ vào chính.
